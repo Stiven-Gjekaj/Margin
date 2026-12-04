@@ -17,7 +17,7 @@ data class LayoutPrefs(
     val navStyle: NavStyle = NavStyle.AUTO,
     val tabs: List<AppTab> = listOf(AppTab.DASHBOARD, AppTab.NOTES, AppTab.CALENDAR, AppTab.SETTINGS),
     val weekStartsOnMonday: Boolean = true,
-    val use24Hour: Boolean = true,
+    val use24Hour: Boolean = true
 ) {
     /** Settings is always visible, so that the user cannot lock themself out. */
     val visibleTabs: List<AppTab>

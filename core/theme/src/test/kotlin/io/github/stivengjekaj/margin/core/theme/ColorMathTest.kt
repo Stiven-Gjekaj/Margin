@@ -52,7 +52,10 @@ class ColorMathTest {
                 assertTrue("${p.id} $fg on background", ColorMath.meetsAa(c, bg))
                 assertTrue("${p.id} $fg on surface", ColorMath.meetsAa(c, surface))
             }
-            assertTrue("${p.id} onPrimary", ColorMath.meetsAa(ColorMath.parseHex(p.colors.onPrimary)!!, ColorMath.parseHex(p.colors.primary)!!))
+            assertTrue(
+                "${p.id} onPrimary",
+                ColorMath.meetsAa(ColorMath.parseHex(p.colors.onPrimary)!!, ColorMath.parseHex(p.colors.primary)!!)
+            )
         }
     }
 }

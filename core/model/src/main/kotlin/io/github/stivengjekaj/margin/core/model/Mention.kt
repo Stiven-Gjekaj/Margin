@@ -38,7 +38,7 @@ data class Mention(
     val userEnd: Long?,
     val zoneId: String,
     val createdAt: Long,
-    val updatedAt: Long,
+    val updatedAt: Long
 ) {
     /** The start that the calendar shows. A user date wins over the parsed date. */
     val effectiveStart: Long get() = userStart ?: resolvedStart

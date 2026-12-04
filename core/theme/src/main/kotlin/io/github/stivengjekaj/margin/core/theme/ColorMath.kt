@@ -19,8 +19,11 @@ object ColorMath {
                 val b = s[2].digitToInt(16) * 17
                 argb(255, r, g, b)
             }
+
             6 -> (0xFF000000L or s.toLong(16)).toInt()
+
             8 -> s.toLong(16).toInt()
+
             else -> null
         }
     }

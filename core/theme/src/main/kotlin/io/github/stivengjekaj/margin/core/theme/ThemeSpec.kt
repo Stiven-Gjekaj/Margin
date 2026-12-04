@@ -20,7 +20,7 @@ data class ThemeSpec(
     val typography: ThemeTypography = ThemeTypography(),
     val shape: ThemeShape = ThemeShape(),
     val backgrounds: ThemeBackgrounds = ThemeBackgrounds(),
-    val icons: ThemeIcons = ThemeIcons(),
+    val icons: ThemeIcons = ThemeIcons()
 )
 
 @Serializable
@@ -43,7 +43,7 @@ data class ThemeColors(
     val onError: String,
     val mentionHighlight: String,
     /** Five colors from the lowest to the highest calendar density. */
-    val densityRamp: List<String>,
+    val densityRamp: List<String>
 )
 
 /** A reference to a font. */
@@ -76,7 +76,7 @@ data class ThemeTypography(
     /** Multiplies all line heights. */
     val lineHeightScale: Float = 1f,
     /** Letter spacing in em, added to every style. */
-    val letterSpacing: Float = 0f,
+    val letterSpacing: Float = 0f
 )
 
 @Serializable
@@ -87,7 +87,7 @@ data class ThemeShape(
     val cornerRadiusDp: Float = 16f,
     val cardElevationDp: Float = 0f,
     val cardBorder: Boolean = true,
-    val density: Density = Density.COMFORTABLE,
+    val density: Density = Density.COMFORTABLE
 )
 
 @Serializable
@@ -106,14 +106,14 @@ data class BackgroundSpec(
     val dim: Float = 0f,
     val tint: String? = null,
     val tintStrength: Float = 0f,
-    val parallax: Boolean = false,
+    val parallax: Boolean = false
 )
 
 @Serializable
 data class ThemeBackgrounds(
     val notes: BackgroundSpec = BackgroundSpec(),
     val calendar: BackgroundSpec = BackgroundSpec(),
-    val dashboard: BackgroundSpec = BackgroundSpec(),
+    val dashboard: BackgroundSpec = BackgroundSpec()
 )
 
 @Serializable
@@ -123,5 +123,5 @@ enum class IconStyle { OUTLINED, FILLED, ROUNDED }
 data class ThemeIcons(
     val style: IconStyle = IconStyle.ROUNDED,
     /** The package name of an installed launcher icon pack, or null. */
-    val iconPackPackage: String? = null,
+    val iconPackPackage: String? = null
 )

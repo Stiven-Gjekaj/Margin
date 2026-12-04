@@ -47,7 +47,7 @@ data class MarginColors(
     val onError: Color,
     val mentionHighlight: Color,
     val densityRamp: List<Color>,
-    val isDark: Boolean,
+    val isDark: Boolean
 ) {
     /** The ramp color for [level] in 0..4. Values out of range clamp. */
     fun density(level: Int): Color = densityRamp[level.coerceIn(0, densityRamp.lastIndex)]
@@ -69,7 +69,7 @@ data class MarginType(
     val mono: TextStyle,
     val editorFamily: FontFamily,
     val headingFamily: FontFamily,
-    val monoFamily: FontFamily,
+    val monoFamily: FontFamily
 )
 
 /** The resolved shapes and sizes of the active theme. */
@@ -81,7 +81,7 @@ data class MarginShapes(
     val pill: RoundedCornerShape,
     val cardElevation: Dp,
     val cardBorder: Boolean,
-    val radius: Dp,
+    val radius: Dp
 )
 
 /** The spacing scale. It changes with the density of the theme. */
@@ -93,7 +93,7 @@ data class MarginSpacing(
     val lg: Dp,
     val xl: Dp,
     val listItemVertical: Dp,
-    val screenGutter: Dp,
+    val screenGutter: Dp
 )
 
 /** The values that every themed composable reads. */
@@ -116,7 +116,7 @@ val LocalThemeSpec = staticCompositionLocalOf { ThemePresets.Light }
 fun MarginTheme(
     spec: ThemeSpec,
     fontResolver: FontResolver = FontResolver.Default,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
     val colors = remember(spec, context) {
@@ -137,7 +137,7 @@ fun MarginTheme(
         LocalMarginColors provides colors,
         LocalMarginType provides type,
         LocalMarginShapes provides shapes,
-        LocalMarginSpacing provides spacing,
+        LocalMarginSpacing provides spacing
     ) {
         MaterialTheme(
             colorScheme = scheme,
@@ -147,9 +147,9 @@ fun MarginTheme(
                 small = shapes.small,
                 medium = shapes.medium,
                 large = shapes.large,
-                extraLarge = shapes.large,
+                extraLarge = shapes.large
             ),
-            content = content,
+            content = content
         )
     }
 }
@@ -175,7 +175,7 @@ fun resolveColors(c: ThemeColors, isDark: Boolean): MarginColors = MarginColors(
     onError = hex(c.onError),
     mentionHighlight = hex(c.mentionHighlight),
     densityRamp = c.densityRamp.ifEmpty { listOf(c.surfaceHigh, c.primary) }.map(::hex),
-    isDark = isDark,
+    isDark = isDark
 )
 
 /** Builds theme colors from a wallpaper scheme. The ramp is a mix from surface to primary. */
@@ -202,7 +202,7 @@ fun fromMaterialScheme(s: ColorScheme, fallback: ThemeColors, isDark: Boolean): 
         error = s.error,
         onError = s.onError,
         mentionHighlight = s.tertiary,
-        densityRamp = ramp,
+        densityRamp = ramp
     )
 }
 
@@ -245,7 +245,7 @@ fun toMaterialScheme(c: MarginColors): ColorScheme {
         onError = c.onError,
         errorContainer = c.surfaceHighest,
         onErrorContainer = c.error,
-        scrim = Color(ColorMath.argb(255, 0, 0, 0)),
+        scrim = Color(ColorMath.argb(255, 0, 0, 0))
     )
 }
 
@@ -259,7 +259,7 @@ fun resolveType(t: ThemeTypography, fonts: FontResolver): MarginType {
         fontWeight = weight,
         fontSize = (size * t.sizeScale).sp,
         lineHeight = (line * t.sizeScale * t.lineHeightScale).sp,
-        letterSpacing = t.letterSpacing.em,
+        letterSpacing = t.letterSpacing.em
     )
     return MarginType(
         display = style(heading, 32f, 40f, FontWeight.SemiBold),
@@ -275,7 +275,7 @@ fun resolveType(t: ThemeTypography, fonts: FontResolver): MarginType {
         mono = style(mono, 14f, 20f),
         editorFamily = editor,
         headingFamily = heading,
-        monoFamily = mono,
+        monoFamily = mono
     )
 }
 
@@ -296,7 +296,7 @@ fun toMaterialTypography(t: MarginType): Typography {
         bodySmall = t.caption,
         labelLarge = t.label,
         labelMedium = t.caption.copy(fontWeight = FontWeight.Medium),
-        labelSmall = t.caption,
+        labelSmall = t.caption
     )
 }
 
@@ -309,7 +309,7 @@ fun resolveShapes(s: ThemeShape): MarginShapes {
         pill = RoundedCornerShape(50),
         cardElevation = s.cardElevationDp.coerceIn(0f, 12f).dp,
         cardBorder = s.cardBorder,
-        radius = r.dp,
+        radius = r.dp
     )
 }
 
@@ -326,6 +326,6 @@ fun resolveSpacing(d: Density): MarginSpacing {
         lg = (16 * f).dp,
         xl = (24 * f).dp,
         listItemVertical = (10 * f).dp,
-        screenGutter = 16.dp,
+        screenGutter = 16.dp
     )
 }

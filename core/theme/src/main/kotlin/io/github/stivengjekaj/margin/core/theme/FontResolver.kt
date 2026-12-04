@@ -16,7 +16,9 @@ class FontResolver(private val importedFontDir: File?) {
             "cursive" -> FontFamily.Cursive
             else -> FontFamily.SansSerif
         }
+
         is FontRef.Bundled -> BundledFonts.family(ref.id) ?: FontFamily.SansSerif
+
         is FontRef.Imported -> {
             val file = importedFontDir?.let { File(it, ref.fileName) }
             if (file != null && file.isFile) {

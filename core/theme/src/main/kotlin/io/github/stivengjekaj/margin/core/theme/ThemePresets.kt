@@ -24,8 +24,8 @@ object ThemePresets {
             error = "#B3261E",
             onError = "#FFFFFF",
             mentionHighlight = "#C2410C",
-            densityRamp = listOf("#E8EEF9", "#C6D4EE", "#94AEDD", "#5F84C5", "#3A5BA0"),
-        ),
+            densityRamp = listOf("#E8EEF9", "#C6D4EE", "#94AEDD", "#5F84C5", "#3A5BA0")
+        )
     )
 
     val Dark = ThemeSpec(
@@ -50,8 +50,8 @@ object ThemePresets {
             error = "#F2B8B5",
             onError = "#601410",
             mentionHighlight = "#FB923C",
-            densityRamp = listOf("#1E2633", "#27395A", "#36528A", "#5476BE", "#9DB5F0"),
-        ),
+            densityRamp = listOf("#1E2633", "#27395A", "#36528A", "#5476BE", "#9DB5F0")
+        )
     )
 
     val Amoled = Dark.copy(
@@ -62,9 +62,9 @@ object ThemePresets {
             surface = "#000000",
             surfaceHigh = "#0E0E0F",
             surfaceHighest = "#1A1A1C",
-            border = "#262628",
+            border = "#262628"
         ),
-        shape = ThemeShape(cardBorder = true, cardElevationDp = 0f),
+        shape = ThemeShape(cardBorder = true, cardElevationDp = 0f)
     )
 
     /** Uses the wallpaper colors on Android 12 and newer. On older devices it shows as [Light] or [Dark]. */
@@ -93,13 +93,13 @@ object ThemePresets {
             error = "#A1281C",
             onError = "#FFFFFF",
             mentionHighlight = "#A23B2A",
-            densityRamp = listOf("#EADCC3", "#DBC09A", "#C69C6D", "#A8754A", "#7A4E2D"),
+            densityRamp = listOf("#EADCC3", "#DBC09A", "#C69C6D", "#A8754A", "#7A4E2D")
         ),
         typography = ThemeTypography(
             editor = FontRef.Bundled("lora"),
-            headings = FontRef.Bundled("lora"),
+            headings = FontRef.Bundled("lora")
         ),
-        shape = ThemeShape(cornerRadiusDp = 6f, cardBorder = true),
+        shape = ThemeShape(cornerRadiusDp = 6f, cardBorder = true)
     )
 
     val Fjord = ThemeSpec(
@@ -124,9 +124,9 @@ object ThemePresets {
             error = "#E58A8A",
             onError = "#3A0B0B",
             mentionHighlight = "#E5B566",
-            densityRamp = listOf("#2A3644", "#2F4D5C", "#3C6B7D", "#5B97AB", "#8CC4D8"),
+            densityRamp = listOf("#2A3644", "#2F4D5C", "#3C6B7D", "#5B97AB", "#8CC4D8")
         ),
-        shape = ThemeShape(cornerRadiusDp = 12f),
+        shape = ThemeShape(cornerRadiusDp = 12f)
     )
 
     val Moss = ThemeSpec(
@@ -151,10 +151,10 @@ object ThemePresets {
             error = "#F0A39B",
             onError = "#3D0E09",
             mentionHighlight = "#E8C170",
-            densityRamp = listOf("#202B21", "#2B4229", "#3E6239", "#68945F", "#A6D49F"),
+            densityRamp = listOf("#202B21", "#2B4229", "#3E6239", "#68945F", "#A6D49F")
         ),
         typography = ThemeTypography(mono = FontRef.Bundled("jetbrains_mono")),
-        shape = ThemeShape(cornerRadiusDp = 20f, cardBorder = false, cardElevationDp = 1f),
+        shape = ThemeShape(cornerRadiusDp = 20f, cardBorder = false, cardElevationDp = 1f)
     )
 
     val Lilac = ThemeSpec(
@@ -179,10 +179,10 @@ object ThemePresets {
             error = "#B3261E",
             onError = "#FFFFFF",
             mentionHighlight = "#B4237A",
-            densityRamp = listOf("#EEE8F8", "#D6C9F0", "#B39DE2", "#8D72CB", "#6A4FB0"),
+            densityRamp = listOf("#EEE8F8", "#D6C9F0", "#B39DE2", "#8D72CB", "#6A4FB0")
         ),
         typography = ThemeTypography(ui = FontRef.Bundled("nunito"), headings = FontRef.Bundled("nunito")),
-        shape = ThemeShape(cornerRadiusDp = 24f, density = Density.SPACIOUS),
+        shape = ThemeShape(cornerRadiusDp = 24f, density = Density.SPACIOUS)
     )
 
     val all: List<ThemeSpec> = listOf(MaterialYouLight, MaterialYouDark, Light, Dark, Amoled, Paper, Fjord, Moss, Lilac)

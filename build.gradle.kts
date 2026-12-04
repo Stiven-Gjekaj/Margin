@@ -17,6 +17,10 @@ plugins {
 
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
+    configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        version.set("1.8.0")
+        filter { exclude { it.file.path.contains("/build/") } }
+    }
 
     // All modules compile for Java 17 bytecode. The JDK that runs Gradle can be newer.
     tasks.withType<KotlinCompilationTask<*>>().configureEach {
@@ -31,3 +35,4 @@ subprojects {
         targetCompatibility = "17"
     }
 }
+
