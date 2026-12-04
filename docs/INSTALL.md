@@ -92,6 +92,48 @@ A build server can use environment variables in place of the file:
 `MARGIN_STORE_FILE`, `MARGIN_STORE_PASSWORD`, `MARGIN_KEY_ALIAS` and
 `MARGIN_KEY_PASSWORD`.
 
+### Let GitHub build the release
+
+The CI workflow builds the signed release APKs after each push, when the
+repository has the release key in its secrets. Set the four secrets one
+time. Run these commands in the project folder, after you make the key.
+Each command asks for the value, so the password does not go into the shell
+history.
+
+```bash
+base64 -i margin-release.jks | gh secret set MARGIN_KEYSTORE_BASE64
+```
+
+```bash
+gh secret set MARGIN_STORE_PASSWORD
+```
+
+```bash
+gh secret set MARGIN_KEY_PASSWORD
+```
+
+```bash
+gh secret set MARGIN_KEY_ALIAS --body margin
+```
+
+Then:
+
+- After a push to a branch, open the run in the **Actions** tab. The APKs
+  are in the artifact `margin-release-apks`.
+- After a push of a version tag, GitHub makes a release with the APKs.
+  Raise `versionCode` first, then run:
+
+```bash
+git tag v1.0.1
+```
+
+```bash
+git push origin v1.0.1
+```
+
+Without the secrets, the release job builds nothing and shows a warning. An
+APK with a random CI key cannot update the app on a phone.
+
 ### Build the release
 
 ```bash
