@@ -231,7 +231,7 @@ private fun ModeBar(state: CalendarUiState, vm: CalendarViewModel) {
 private fun DayList(date: LocalDate, items: List<CalItem>, use24Hour: Boolean, vm: CalendarViewModel, onOpen: (Long) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = Margin.spacing.md)) {
         Text(
-            date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())),
+            date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) },
             style = Margin.type.label,
             color = Margin.colors.primary,
             modifier = Modifier.padding(horizontal = Margin.spacing.lg).semantics { heading() }
@@ -292,7 +292,7 @@ private fun AgendaView(state: CalendarUiState, vm: CalendarViewModel) {
         groups.forEach { (day, list) ->
             item(key = "h$day") {
                 Text(
-                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())) + if (day == today) " · $todayLabel" else "",
+                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) } + if (day == today) " · $todayLabel" else "",
                     style = Margin.type.label,
                     color = if (day == today) Margin.colors.accent else Margin.colors.primary,
                     modifier = Modifier.padding(start = Margin.spacing.lg, top = Margin.spacing.lg, bottom = Margin.spacing.xs).semantics { heading() }
