@@ -122,7 +122,20 @@ class NotesRepository @Inject constructor(
             ?: all.firstOrNull { it.title.lowercase() == t }?.path
     }
 
-    suspend fun scan(): ScanReport? = provider.store.value?.let { indexer.scan(it) }
+    suspend fun scan(): ScanReport? {
+        val store = provider.store.value ?: return null
+        val report = indexer.scan(store)
+        if (settings.current().extractionVersion < EXTRACTION_VERSION) {
+            indexer.reextractAll(store)
+            settings.update { it.copy(extractionVersion = EXTRACTION_VERSION) }
+        }
+        return report
+    }
+
+    /** Scans all notes for dates again, for example after the user changed the date order. */
+    suspend fun reextractAll() {
+        provider.store.value?.let { indexer.reextractAll(it) }
+    }
 
     suspend fun read(path: String): NoteContent {
         val s = store()
@@ -334,6 +347,9 @@ class NotesRepository @Inject constructor(
         return unique(s, folder, name.removeSuffix(ext), ext)
     }
 }
+
+/** Raise this number when the date finder changes in a way that needs a new scan of all notes. */
+const val EXTRACTION_VERSION = 1
 
 internal fun NoteEntity.toMeta(tags: List<String> = emptyList()) = NoteMeta(
     path = path,

@@ -107,7 +107,24 @@ class Indexer(
     /** Indexes one note after the app wrote it. Changed blocks get the time [editedAt]. */
     suspend fun indexAfterWrite(file: StoredFile, text: String) = lock.withLock { index(file, text, clock()) }
 
-    private suspend fun index(file: StoredFile, text: String, editedAt: Long) {
+    /**
+     * Reads every note again and gives all blocks to the listeners as changed.
+     * The app uses it when the date finder changes, for example a new version or a new date order.
+     */
+    suspend fun reextractAll(store: NoteStore) = lock.withLock {
+        val files = store.scan().filter { !it.isFolder }
+        _progress.value = IndexProgress(running = true, done = 0, total = files.size)
+        try {
+            files.forEachIndexed { i, f ->
+                runCatching { store.read(f.path) }.getOrNull()?.let { index(f, it, f.modifiedAt, allChanged = true) }
+                _progress.value = IndexProgress(running = true, done = i + 1, total = files.size)
+            }
+        } finally {
+            _progress.value = IndexProgress.Idle
+        }
+    }
+
+    private suspend fun index(file: StoredFile, text: String, editedAt: Long, allChanged: Boolean = false) {
         val parsed = NoteParser.parse(text, file.name)
         val old = notes.blocks(file.path).map { PreviousBlock(it.blockId, it.idx, it.hash, it.editedAt) }
         val tracked = BlockTracker.track(old, BlockSplitter.split(text), editedAt) { UUID.randomUUID().toString().take(12) }
@@ -129,7 +146,8 @@ class Indexer(
             links = parsed.links.map { it.lowercase() },
             blocks = tracked.map { BlockEntity(file.path, it.id, it.index, it.hash, it.start, it.end, it.kind.name, it.editedAt) }
         )
-        listeners.forEach { it.onNoteIndexed(file.path, text, tracked) }
+        val forListeners = if (allChanged) tracked.map { it.copy(changed = true) } else tracked
+        listeners.forEach { it.onNoteIndexed(file.path, text, forListeners) }
     }
 
     suspend fun remove(path: String) {

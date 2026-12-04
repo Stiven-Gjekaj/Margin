@@ -61,5 +61,7 @@ data class AppSettings(
     val noteSort: NoteSort = NoteSort.NAME,
     val notesTreeView: Boolean = true,
     val widgetsFollowDynamicColor: Boolean = false,
-    val appIconAlias: String = "default"
+    val appIconAlias: String = "default",
+    /** The version of the date finder that made the mentions. A new version scans all notes again. */
+    val extractionVersion: Int = 0
 )
