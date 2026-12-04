@@ -332,3 +332,44 @@ Evidence:
   - Layout, "Side rail": the navigation moved to a rail.
 - Not checked on the device: icon pack icons (no icon pack on the
   emulator), font file import, background image import, pinned shortcut.
+
+## Phase 7: Dashboard and widgets
+
+Plan:
+1. Dashboard of nine card kinds: today, next 7 days, review inbox count,
+   recent notes, pinned notes, quick capture, mini month, tag cloud, this
+   day last year. Edit mode: add, remove, change width (1 or 2 columns),
+   move by drag and drop, and move with buttons for TalkBack. The layout is
+   JSON in the settings.
+2. Glance widgets: agenda (today and the next N days), month, quick
+   capture (opens a small sheet that adds to the daily note), pinned note.
+3. Widgets follow the app theme, or the wallpaper colors with the setting.
+4. Updates: on mention changes, pinned changes and theme changes, and every
+   hour with WorkManager.
+
+Decisions:
+- D36. A tap on a tag in the tag cloud opens search with that tag.
+- D37. "This day last year" shows mentions on that date and notes that
+  changed on that date or have that date in the path (daily notes).
+- D38. Widgets can use only system fonts. They take the text sizes and the
+  colors from the theme. The theme guard caught fixed sizes in the first
+  version of the widgets.
+
+Status: done.
+
+Evidence:
+- Unit tests: 522, 0 failures (new: dashboard layout move, resize, remove,
+  add, JSON). Lint and theme guard pass.
+- On the emulator:
+  - The dashboard showed quick capture, today ("02:47 Stretch break"), the
+    inbox count (11), the mini month with density colors, and the next 7
+    days.
+  - Edit mode, a drag of "This month" onto "Review inbox" swapped them. The
+    first try crashed (the drag layer read a state that was gone). The fix
+    reads the offset before the layer block.
+  - The launcher widget picker listed four Margin widgets. The month widget
+    showed the month with busy days in the theme colors (the first version
+    showed one column, fixed). The agenda widget showed today and tomorrow.
+  - The "+" of the agenda widget opened the capture sheet. "Water plants at
+    6pm" went to `Daily/2026-12-04.md`, and the agenda widget showed
+    "18:00 Water plants" without a manual refresh.
