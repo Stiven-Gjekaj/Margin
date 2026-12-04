@@ -10,6 +10,7 @@ _Write as usual. Margin finds the dates in your notes and puts them in the calen
 ![Kotlin](https://img.shields.io/badge/kotlin-3a5ba0?style=for-the-badge&logo=kotlin&logoColor=f4efe4)
 ![Jetpack Compose](https://img.shields.io/badge/jetpack_compose-3a5ba0?style=for-the-badge&logo=jetpackcompose&logoColor=f4efe4)
 ![English and Albanian](https://img.shields.io/badge/english_%C2%B7_shqip-c2410c?style=for-the-badge&logoColor=f4efe4)
+[![MIT licence](https://img.shields.io/badge/mit_licence-1a1b1d?style=for-the-badge&logoColor=f4efe4)](LICENSE)
 
 <p align="center">
   <a href="https://github.com/Stiven-Gjekaj/Margin/releases/latest"><img src="https://img.shields.io/github/v/release/Stiven-Gjekaj/Margin?style=for-the-badge&color=c2410c&labelColor=1a1b1d&label=Download" alt="Download the newest release"/></a>
@@ -168,14 +169,19 @@ languages on each note.
 
 ## Documentation
 
-- [PROGRESS.md](PROGRESS.md): each phase, its evidence, and each decision
 - [docs/INSTALL.md](docs/INSTALL.md): install, update, and the release key
+- [docs/architecture.md](docs/architecture.md): how the parts fit together
+- [docs/decisions.md](docs/decisions.md): each choice of the owner, and its reason
+- [PROGRESS.md](PROGRESS.md): each build phase, its evidence, and each engineering decision
+- [docs/releasing.md](docs/releasing.md): how to cut a release
 - [docs/LISTING.md](docs/LISTING.md): the text for a download page
+- [CHANGELOG.md](CHANGELOG.md): what changed, and when
+- [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md), and [TERMS.md](TERMS.md)
 - [AGENTS.md](AGENTS.md): the rules for an agent that works here
 
-## Licenses
+## License
 
-The bundled fonts use the SIL Open Font License 1.1. The license files are in
-[core/theme/src/main/assets/licenses/](core/theme/src/main/assets/licenses/).
+MIT. See [LICENSE](LICENSE). The bundled fonts use the SIL Open Font License
+1.1, in [core/theme/src/main/assets/licenses/](core/theme/src/main/assets/licenses/).
 The app shows each library and its license in
 **Settings > About and privacy**.
