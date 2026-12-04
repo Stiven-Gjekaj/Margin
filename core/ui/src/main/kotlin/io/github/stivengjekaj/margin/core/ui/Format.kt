@@ -5,3 +5,17 @@ import android.text.format.DateUtils
 /** A short relative time, such as "5 minutes ago", in the language of the device. */
 fun relativeTime(epochMs: Long, now: Long = System.currentTimeMillis()): String =
     DateUtils.getRelativeTimeSpanString(epochMs, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+
+/** A short date and time, such as "Fri 19 Mar, 15:00", in the language of the device. */
+fun formatMoment(epochMs: Long, withTime: Boolean, use24Hour: Boolean, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
+    val t = java.time.Instant.ofEpochMilli(epochMs).atZone(zone)
+    val date = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.getDefault()).format(t)
+    if (!withTime) return date
+    val time = java.time.format.DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(t)
+    return "$date, $time"
+}
+
+/** A time of day, such as "15:00" or "3:00 PM". */
+fun formatTime(epochMs: Long, use24Hour: Boolean, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
+    java.time.format.DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", java.util.Locale.getDefault())
+        .format(java.time.Instant.ofEpochMilli(epochMs).atZone(zone))
