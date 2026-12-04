@@ -22,6 +22,7 @@ android {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.androidx.activity.compose)
     implementation(project(":core:ui"))
     implementation(project(":core:data"))
     implementation(libs.androidx.lifecycle.viewmodel.compose)

@@ -22,6 +22,7 @@ android {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.androidx.activity.compose)
     implementation(project(":core:data"))
     implementation(project(":core:theme"))
     implementation(libs.androidx.glance.appwidget)

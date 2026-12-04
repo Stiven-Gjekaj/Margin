@@ -30,6 +30,8 @@ subprojects {
             }
         }
     }
+    // Some modules have no unit tests yet. That is not a fault.
+    tasks.withType<Test>().configureEach { failOnNoDiscoveredTests.set(false) }
     tasks.withType<JavaCompile>().configureEach {
         sourceCompatibility = "17"
         targetCompatibility = "17"
