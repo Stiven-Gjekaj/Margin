@@ -26,6 +26,8 @@ fun MarginRoot(openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {},
     }
     // The splash screen stays until the first state arrives.
     val s = state ?: return
+    // Tells the system that the first real screen is on display. Startup measurements use this moment.
+    androidx.activity.compose.ReportDrawn()
     val spec = s.themes.pick(isSystemInDarkTheme())
     // The status bar and navigation bar icons follow the brightness of the theme, not of the system.
     val activity = LocalContext.current as? ComponentActivity
