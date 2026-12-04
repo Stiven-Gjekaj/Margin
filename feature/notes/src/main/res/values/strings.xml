@@ -101,4 +101,6 @@
     <string name="date_back">Back</string>
     <string name="date_with_time">Add a time</string>
     <string name="notes_just_now">Just now</string>
+    <string name="notes_more_actions">Show the actions</string>
+    <string name="notes_hold_hint">Touch and hold a note to pin, rename, move, or delete it. Touch and hold a folder to make a note or a folder in it, or to rename, move, or delete it.</string>
 </resources>

@@ -325,6 +325,14 @@ private fun NoteList(
         } else {
             items(state.flat, key = { it.path }) { note -> NoteRow(note, 0, true, onOpen, onAction) }
         }
+        item(key = "hint") {
+            Text(
+                stringResource(R.string.notes_hold_hint),
+                style = Margin.type.caption,
+                color = Margin.colors.textSecondary,
+                modifier = Modifier.padding(horizontal = Margin.spacing.lg, vertical = Margin.spacing.md)
+            )
+        }
     }
 }
 
@@ -351,12 +359,13 @@ private fun FolderRow(f: FolderNode, depth: Int, open: Boolean, onToggle: (Strin
     var menu by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val label = stringResource(if (open) R.string.notes_close_folder else R.string.notes_open_folder, f.name)
+    val actionsLabel = stringResource(R.string.notes_more_actions)
     Box {
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 52.dp)
-                .combinedClickable(onClickLabel = label, onClick = { onToggle(f.path) }, onLongClick = {
+                .combinedClickable(onClickLabel = label, onClick = { onToggle(f.path) }, onLongClickLabel = actionsLabel, onLongClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     menu = true
                 })
@@ -385,12 +394,13 @@ private fun NoteRow(note: NoteMeta, depth: Int, showFolder: Boolean, onOpen: (St
         append(relativeTime(note.modifiedAt, justNow = justNow))
     }
     val openLabel = stringResource(R.string.notes_open_note)
+    val actionsLabel = stringResource(R.string.notes_more_actions)
     Box {
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .combinedClickable(onClickLabel = openLabel, onClick = { onOpen(note.path) }, onLongClick = {
+                .combinedClickable(onClickLabel = openLabel, onClick = { onOpen(note.path) }, onLongClickLabel = actionsLabel, onLongClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     menu = true
                 })

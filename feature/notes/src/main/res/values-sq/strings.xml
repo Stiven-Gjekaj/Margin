@@ -98,4 +98,6 @@
     <string name="date_back">Mbrapa</string>
     <string name="date_with_time">Shto një orë</string>
     <string name="notes_just_now">Tani</string>
+    <string name="notes_more_actions">Shfaq veprimet</string>
+    <string name="notes_hold_hint">Mbaj të shtypur një shënim për ta fiksuar, riemërtuar, zhvendosur ose fshirë. Mbaj të shtypur një dosje për të krijuar një shënim ose dosje brenda saj, ose për ta riemërtuar, zhvendosur ose fshirë.</string>
 </resources>
