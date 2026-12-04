@@ -77,10 +77,18 @@ class ThemeRepository @Inject constructor(
         }
     }
 
-    /** Makes [theme] the active one for its brightness. */
-    suspend fun apply(theme: ThemeSpec) {
+    /**
+     * Makes [theme] visible now. With "follow the system", a theme that matches the current mode goes into
+     * the slot of that mode. A theme that does not match turns "follow the system" off, so the user sees it at once.
+     */
+    suspend fun apply(theme: ThemeSpec, systemDark: Boolean) {
         settings.update { s ->
-            if (theme.isDark && s.followSystemDarkMode) s.copy(darkThemeId = theme.id) else s.copy(activeThemeId = theme.id)
+            when {
+                !s.followSystemDarkMode -> s.copy(activeThemeId = theme.id)
+                theme.isDark && systemDark -> s.copy(darkThemeId = theme.id)
+                !theme.isDark && !systemDark -> s.copy(activeThemeId = theme.id)
+                else -> s.copy(followSystemDarkMode = false, activeThemeId = theme.id)
+            }
         }
     }
 
