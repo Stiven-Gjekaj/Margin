@@ -349,7 +349,7 @@ class NotesRepository @Inject constructor(
 }
 
 /** Raise this number when the date finder changes in a way that needs a new scan of all notes. */
-const val EXTRACTION_VERSION = 4
+const val EXTRACTION_VERSION = 5
 
 internal fun NoteEntity.toMeta(tags: List<String> = emptyList()) = NoteMeta(
     path = path,
