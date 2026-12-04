@@ -197,4 +197,16 @@ class MentionSyncTest {
         val f = db.mentions().feedback("tomorrow")!!
         assertEquals(1, f.dismisses)
     }
+
+    @Test
+    fun dailyNoteItemsBelongToTheirDay() = runTest {
+        write("Daily/2027-03-20.md", "# Day\n\n- [ ] Buy flowers\n- Call Bob tomorrow at 3")
+        val m = db.mentions().forNote("Daily/2027-03-20.md").sortedBy { it.spanStart }
+        assertEquals(2, m.size)
+        assertEquals("Buy flowers", m[0].originalText)
+        assertEquals("2027-03-20", day(m[0].resolvedStart))
+        // "tomorrow" in a daily note counts from the date of the note.
+        assertEquals("tomorrow at 3", m[1].originalText)
+        assertEquals("2027-03-21", day(m[1].resolvedStart))
+    }
 }

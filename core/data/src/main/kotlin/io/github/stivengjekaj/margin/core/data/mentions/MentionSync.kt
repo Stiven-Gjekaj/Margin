@@ -1,5 +1,6 @@
 package io.github.stivengjekaj.margin.core.data.mentions
 
+import io.github.stivengjekaj.margin.core.data.calendar.DailyNotes
 import io.github.stivengjekaj.margin.core.data.db.MentionDao
 import io.github.stivengjekaj.margin.core.data.db.NoteDao
 import io.github.stivengjekaj.margin.core.data.notes.IndexListener
@@ -59,9 +60,15 @@ class MentionSync @Inject constructor(
 
     private suspend fun sync(path: String, blocks: List<TrackedBlock>, changed: Set<String>, prefs: ExtractionPrefs) {
         val z = zone()
+        // In a daily note, relative dates count from the date of the note, and each item without a date belongs to that day.
+        val dailyDate = DailyNotes.dateOf(path, settings.current().daily)
         val ml = mlKit.orElse(null)?.takeIf { prefs.useMlKit }
         val pipeline = ExtractionPipeline(MergingExtractor(rules, ml), classifier, ml)
-        val inputs = blocks.filter { it.id in changed }.map { BlockInput(it.id, it.text, it.kind, Instant.ofEpochMilli(it.editedAt).atZone(z)) }
+        val inputs = blocks.filter { it.id in changed }.map { b ->
+            val edited = Instant.ofEpochMilli(b.editedAt).atZone(z)
+            val ref = dailyDate?.atTime(edited.toLocalTime())?.atZone(z) ?: edited
+            BlockInput(b.id, b.text, b.kind, ref)
+        }
         val found = if (inputs.isEmpty()) {
             emptyList()
         } else {
@@ -89,11 +96,39 @@ class MentionSync @Inject constructor(
                 zoneId = z.id
             )
         }
+        val daily = if (dailyDate == null) emptyList() else dailyItems(blocks, changed, findings, dailyDate, z)
         val existing = mentions.forNote(path)
-        val plan = MentionReconciler.reconcile(path, existing, blocks.map { BlockPosition(it.id, it.start) }, changed, findings, clock())
+        val plan = MentionReconciler.reconcile(path, existing, blocks.map { BlockPosition(it.id, it.start) }, changed, findings + daily, clock())
         if (plan.inserts.isEmpty() && plan.updates.isEmpty() && plan.deletes.isEmpty()) return
         mentions.apply(plan.inserts, plan.updates, plan.deletes)
         _changes.tryEmit(path)
+    }
+
+    /** Each list item or task in a daily note without its own date becomes an entry on the day of the note. */
+    private fun dailyItems(blocks: List<TrackedBlock>, changed: Set<String>, findings: List<Finding>, date: java.time.LocalDate, z: ZoneId): List<Finding> {
+        val dated = findings.map { it.blockId }.toSet()
+        val marker = Regex("""^\s*(?:[-*+]|\d{1,3}[.)])\s+(?:\[[ xX]]\s+)?""")
+        return blocks.filter { it.id in changed && it.id !in dated && (it.kind.name == "TASK" || it.kind.name == "LIST_ITEM") }.mapNotNull { b ->
+            val m = marker.find(b.text) ?: return@mapNotNull null
+            val body = b.text.substring(m.range.last + 1).trim()
+            if (body.isEmpty()) return@mapNotNull null
+            val start = b.text.indexOf(body, m.range.last + 1)
+            Finding(
+                blockId = b.id,
+                relStart = start,
+                relEnd = start + body.length,
+                text = body,
+                normalized = ExtractionPipeline.normalize(body),
+                sentence = tools.sentence(b.text, start until start + body.length),
+                start = date.atStartOfDay(z).toInstant().toEpochMilli(),
+                end = null,
+                granularity = "DAY",
+                confidence = 0.95f,
+                isPlan = true,
+                source = "RULES",
+                zoneId = z.id,
+            )
+        }
     }
 
     /** Tells the listeners that the mentions of [path] changed, for example after a user action. */
