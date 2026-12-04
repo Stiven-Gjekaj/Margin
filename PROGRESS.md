@@ -176,3 +176,54 @@ Evidence:
 - Screen checked: the editor underlines "next Friday at 3pm" in the accent
   color. A tap on it shows "Fri 11 Dec, 15:00, Suggestion" with calendar,
   edit, confirm and dismiss buttons.
+
+## Phase 4: Calendar
+
+Plan:
+1. Month view with chips, a density color per day, and drag to another day.
+2. Week and day timelines with an all-day section, and an agenda list.
+3. Detail sheet: the source sentence with the date marked, open the note at
+   that place, confirm, dismiss, change date, time and title.
+4. Review inbox with swipe to confirm or dismiss.
+5. Quick add writes to the daily note (`Daily/yyyy-MM-dd.md` by default).
+6. Read-only device calendars, off by default.
+
+Decisions:
+- D21. In a daily note, each list item or task with no date of its own
+  belongs to the day of the note. Relative dates in a daily note count from
+  the date of the note. The heading of a daily note is not scanned.
+- D22. The rule parser runs all languages for each block. ML Kit language
+  detection called a mixed note "English", and that hid an Albanian date.
+  The detected language now only selects the ML Kit model.
+- D23. The plan classifier reads the line of the date, not the full block.
+  A Markdown list item can hold many lines (lazy continuation).
+- D24. A drag in the month view keeps the time of day. The snackbar offers to
+  write the new date into the note as `yyyy-MM-dd` (with `HH:mm` when the
+  entry has a time). The app writes only when the old date text is still at
+  the same place in the file.
+- D25. Headings score lower as plans, because "# This week" names a topic.
+
+Status: done. The device calendar overlay was checked up to the permission
+and the menu state. The emulator has no calendar account, so no device
+events were shown.
+
+Evidence:
+- `./gradlew ktlintCheck checkThemeTokens :extraction:test :core:model:test
+  testDebugUnitTest`: pass, 514 tests, 0 failures. New tests: daily note
+  items and dates, mixed language tags, plan score by line, density levels.
+- On the emulator, with a note of nine lines in English and Albanian:
+  - Month view: chips on the right days, the workshop on 21 to 23 December,
+    density colors.
+  - Week view: "Team sync" at 09:00, "Lunch with Ana" at 12:00, "Takim me
+    Bledin" on Thursday at 17:00, "Gym" on Tuesday at 18:00.
+  - Detail sheet showed "Lunch with Ana next Wednesday at noon" with the date
+    marked. Confirm worked. "Open the note" opened the editor at the date,
+    and the editor chip said "Confirmed".
+  - Inbox: a swipe to the right confirmed the item and removed it.
+  - Quick add "Buy flowers at 5pm" wrote `- [ ] Buy flowers at 5pm` to
+    `Daily/2026-12-04.md` (checked with `adb shell cat`).
+  - Drag with `adb shell input draganddrop` moved the entry to another day.
+    "Change the note text too" wrote `Buy flowers 2026-12-10 17:00` to the
+    file.
+  - "Show device calendars" asked for READ_CALENDAR. After Allow, the menu
+    said "Hide device calendars".
