@@ -106,3 +106,73 @@ Evidence:
     the app came back.
   - Long press, "Move to trash" moved the file to `.trash/`. Restore moved
     it back.
+
+## Phase 3: Extraction
+
+Plan:
+1. `:extraction` API as in the spec (`DateExtractor`, `ExtractionContext`,
+   `Candidate`), plus `ExtractionOptions` for the date order and the hours
+   of day parts.
+2. Rule parser. The words and templates of each language are JSON files in
+   `extraction/src/main/resources/margin/lang/` (`en.json`, `sq.json`). The
+   code holds the grammar only. A new language is a new JSON file.
+3. A table of more than 300 test cases, written by
+   `scripts/gen_extraction_cases.py` with expected values from Python date
+   math, not from the Kotlin code.
+4. ML Kit adapter in `:extraction-mlkit`, bound as an optional part.
+5. Merge, plan classifier, sentences and titles.
+6. Mention table, reconciliation after each index, user corrections.
+7. Editor: underline mentions, chip with date and actions.
+
+Decisions:
+- D11. "next Friday" is the Friday of the next calendar week (weeks start on
+  Monday). "Friday", "on Friday" and "this Friday" are the next Friday,
+  today included. "last Friday" is the last Friday before today.
+- D12. A date with no year is in this year, unless that is more than 60 days
+  ago. Then it is in the next year. "the 12th" is in this month, or in the
+  next month when the day has passed.
+- D13. A bare hour from 1 to 6 ("at 3") means the afternoon. A time with a
+  colon and no am or pm ("9:30", "15:00") is a 24-hour time.
+- D14. Dotted dates (12.03) are always day first. Slash dates follow the
+  setting, or the locale. A bare "1/2" or "3.5" is not a date, unless a date
+  word such as "due", "by" or "afati" is in front of it.
+- D15. "end of week" is Friday, or Sunday on Saturday and Sunday. "eod" is
+  17:00. "tonight" is the evening hour (19:00 by default).
+- D16. The plan classifier is a weighted sum of signals: future or past,
+  time, plan verbs, unchecked task, imperative start, incidental words, and
+  the confirm and dismiss history of the same phrase. The words are in the
+  language files.
+- D17. ML Kit has no Albanian model. Albanian text uses the rule parser
+  only. ML Kit runs only when its model is on the device and the language
+  of the block is supported. Every ML Kit call fails softly.
+- D18. Mentions keep a `blockOffset`. When other blocks change, the app moves
+  the span without a new scan of the block. Database version 2 adds this
+  column with a migration.
+- D19. A mention whose text leaves the note: AUTO is deleted. CONFIRMED,
+  EDITED and DISMISSED stay as "not present". If the same text comes back,
+  also in another block, the old user values come back. A dismissed text
+  never comes back as a new mention.
+- D20. Android uses the ICU regex engine. It refuses an unescaped `}` that
+  the JVM accepts. A device test now runs the full parser table on Android.
+
+Status: done. The model download UI is in phase 8 (onboarding). The on-device
+LLM pass (spec item 7) is not built: it is optional, and the Gemini Nano APIs
+are available on few devices. See "Open items" at the end of this file.
+
+Evidence:
+- `./gradlew :extraction:test :core:model:test testDebugUnitTest`: 509
+  tests, 0 failures. They include 434 parser table cases (English and
+  Albanian, fixed reference times, summer time changes, month and year
+  rollover, leap years, day and month order, and 46 false positive traps),
+  the plan classifier, the merge, the sentence and title helpers, and 11
+  reconciliation tests on Room (edit, insert above, delete, dismiss then
+  edit, user values win, moved text keeps the confirmation, rename, deleted
+  note, feedback).
+- `./gradlew :core:data:connectedDebugAndroidTest` on the emulator: 3 tests,
+  0 failures. The full parser table passes on Android. The rule path took
+  83 ms for 5,000 words (budget 150 ms). The Room migration from 1 to 2 keeps
+  a user correction.
+- JVM benchmark: 21 ms for 5,000 words (fastest of 5 runs).
+- Screen checked: the editor underlines "next Friday at 3pm" in the accent
+  color. A tap on it shows "Fri 11 Dec, 15:00, Suggestion" with calendar,
+  edit, confirm and dismiss buttons.
