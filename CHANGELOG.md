@@ -12,6 +12,18 @@ number.
 A tag such as `v1.0.1` builds the signed APKs and attaches them to a release
 on GitHub. [docs/releasing.md](docs/releasing.md) has the steps.
 
+## 1.0.1 (2026-12-04)
+
+- A new app icon and a README banner: a letter M whose first stroke is the
+  margin rule, with one calendar day in the margin. All four launcher icons
+  and the themed icon use it.
+- A New theme button in Themes. A new theme starts as a copy of the theme in
+  use.
+- Settings, Tips lists the gestures and functions that are easy to miss.
+- Hints under the theme grid and the note list tell how to reach the actions
+  that a touch and hold opens. TalkBack names these actions too.
+- The splash screen keeps a light background behind the new icon.
+
 ## 1.0.0 (2026-12-04)
 
 The first release.
