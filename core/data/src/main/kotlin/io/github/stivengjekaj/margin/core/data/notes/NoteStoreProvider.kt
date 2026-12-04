@@ -8,6 +8,7 @@ import io.github.stivengjekaj.margin.core.data.settings.SettingsRepository
 import io.github.stivengjekaj.margin.core.data.storage.FileNoteStore
 import io.github.stivengjekaj.margin.core.data.storage.NoteStore
 import io.github.stivengjekaj.margin.core.data.storage.SafNoteStore
+import io.github.stivengjekaj.margin.core.data.storage.SubfolderNoteStore
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -23,7 +24,7 @@ import kotlinx.coroutines.flow.stateIn
 class NoteStoreProvider @Inject constructor(
     @ApplicationContext private val context: Context,
     settings: SettingsRepository,
-    @AppScope scope: CoroutineScope,
+    @AppScope scope: CoroutineScope
 ) {
     val store: StateFlow<NoteStore?> = settings.settings
         .map { it.notesRootUri }
@@ -31,13 +32,27 @@ class NoteStoreProvider @Inject constructor(
         .map { uri -> uri?.let(::open) }
         .stateIn(scope, SharingStarted.Eagerly, null)
 
+    /**
+     * Opens the store for [uri]. A fragment "sub=Name" selects a subfolder of the picked folder.
+     * The app adds it when the user asks for a new folder in a picked place.
+     */
     fun open(uri: String): NoteStore? = runCatching {
+        val sub = uri.substringAfter('#', "").takeIf { it.startsWith("sub=") }?.removePrefix("sub=")?.let(Uri::decode)
+        val base = openBase(uri.substringBefore('#')) ?: return@runCatching null
+        if (sub.isNullOrEmpty()) base else SubfolderNoteStore(base, sub)
+    }.getOrNull()
+
+    private fun openBase(uri: String): NoteStore? = runCatching {
         val parsed = Uri.parse(uri)
         when (parsed.scheme) {
             "file" -> FileNoteStore(File(requireNotNull(parsed.path)))
+
             else -> {
                 // The permission is gone if the user removed it in the system settings.
-                val granted = context.contentResolver.persistedUriPermissions.any { it.uri == parsed && it.isReadPermission && it.isWritePermission }
+                val granted = context.contentResolver.persistedUriPermissions.any {
+                    it.uri == parsed && it.isReadPermission &&
+                        it.isWritePermission
+                }
                 if (granted) SafNoteStore(context.contentResolver, parsed) else null
             }
         }
@@ -46,6 +61,7 @@ class NoteStoreProvider @Inject constructor(
     /** A short name of the folder, for the UI. */
     fun displayName(uri: String?): String? {
         if (uri == null) return null
+        uri.substringAfter('#', "").takeIf { it.startsWith("sub=") }?.let { return Uri.decode(it.removePrefix("sub=")) }
         val decoded = Uri.decode(uri)
         return decoded.substringAfterLast(':').substringAfterLast('/').ifEmpty { decoded }
     }

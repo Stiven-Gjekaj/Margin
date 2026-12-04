@@ -44,7 +44,7 @@ class NotesRepository @Inject constructor(
     private val noteDao: NoteDao,
     mentionDao: MentionDao,
     listeners: Set<@JvmSuppressWildcards IndexListener>,
-    private val settings: SettingsRepository,
+    private val settings: SettingsRepository
 ) {
     val indexer = Indexer(noteDao, mentionDao, listeners)
 
@@ -87,7 +87,7 @@ class NotesRepository @Inject constructor(
                 path = path,
                 name = path.substringAfterLast('/'),
                 folders = childFolders.map(::node).sortedBy { it.name.lowercase() },
-                notes = sorted(all.filter { it.folder == path }, sort),
+                notes = sorted(all.filter { it.folder == path }, sort)
             )
         }
         return node("")
@@ -103,7 +103,9 @@ class NotesRepository @Inject constructor(
         if (note == null) {
             flowOf(emptyList())
         } else {
-            val keys = listOf(path.substringAfterLast('/').substringBeforeLast('.'), note.title, path.substringBeforeLast('.')).map { it.lowercase() }.distinct()
+            val keys = listOf(path.substringAfterLast('/').substringBeforeLast('.'), note.title, path.substringBeforeLast('.')).map {
+                it.lowercase()
+            }.distinct()
             combine(noteDao.observeLinksTo(keys), notes) { links: List<LinkEntity>, all ->
                 val from = links.map { it.fromPath }.toSet() - path
                 all.filter { it.path in from }
@@ -209,7 +211,10 @@ class NotesRepository @Inject constructor(
         val s = store()
         val all = s.scan(includeHidden = setOf(NoteStore.TRASH)).filter { it.path.startsWith(NoteStore.TRASH + "/") }
         // A top-level item in the trash is one that the user deleted.
-        return all.filter { NoteStore.parentOf(it.path) == NoteStore.TRASH || (!it.isFolder && all.none { f -> f.isFolder && it.path.startsWith(f.path + "/") }) }
+        return all.filter {
+            NoteStore.parentOf(it.path) == NoteStore.TRASH ||
+                (!it.isFolder && all.none { f -> f.isFolder && it.path.startsWith(f.path + "/") })
+        }
             .map { TrashItem(it.path, it.path.removePrefix(NoteStore.TRASH + "/"), it.modifiedAt) }
             .sortedByDescending { it.modifiedAt }
     }
@@ -258,11 +263,13 @@ class NotesRepository @Inject constructor(
                     open = sb.length
                     i += 3
                 }
+
                 raw.startsWith("]]]", i) -> {
                     if (open >= 0 && sb.length > open) ranges += open until sb.length
                     open = -1
                     i += 3
                 }
+
                 else -> {
                     sb.append(if (raw[i] == '\n') ' ' else raw[i])
                     i++
@@ -286,9 +293,28 @@ class NotesRepository @Inject constructor(
         return path
     }
 
+    /**
+     * Uses the folder that the user picked. With [newFolderName], it creates that folder inside the picked one first.
+     * The caller must take the persistable permission before it calls this function.
+     */
+    suspend fun setRoot(treeUri: String, newFolderName: String? = null) {
+        var uri = treeUri
+        if (!newFolderName.isNullOrBlank()) {
+            val base = provider.open(treeUri) ?: throw StoreException("The app cannot use this folder.")
+            val name = sanitize(newFolderName)
+            base.createFolder(name)
+            uri = treeUri + "#sub=" + android.net.Uri.encode(name)
+        }
+        if (provider.open(uri) == null) throw StoreException("The app cannot use this folder.")
+        settings.update { it.copy(notesRootUri = uri) }
+    }
+
     suspend fun folderName(): String? = provider.displayName(settings.current().notesRootUri)
 
-    private fun sanitize(name: String) = name.trim().replace(Regex("""[\\/:*?"<>|\n\r\t]"""), " ").replace(Regex("\\s+"), " ").trim().trimStart('.')
+    private fun sanitize(name: String) = name.trim().replace(
+        Regex("""[\\/:*?"<>|\n\r\t]"""),
+        " "
+    ).replace(Regex("\\s+"), " ").trim().trimStart('.')
 
     private suspend fun unique(s: NoteStore, folder: String, base: String, ext: String): String {
         var n = 1
@@ -316,5 +342,5 @@ internal fun NoteEntity.toMeta(tags: List<String> = emptyList()) = NoteMeta(
     sizeBytes = sizeBytes,
     contentHash = contentHash,
     pinned = pinned,
-    tags = tags,
+    tags = tags
 )
