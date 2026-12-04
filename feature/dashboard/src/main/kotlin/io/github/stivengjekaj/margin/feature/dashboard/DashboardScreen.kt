@@ -94,7 +94,8 @@ fun DashboardScreen(
     var editing by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
-    LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(context.getString(it)) } }
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(resources.getString(it)) } }
 
     val bounds = remember { mutableStateMapOf<Int, Rect>() }
     var drag by remember { mutableStateOf<Pair<Int, Offset>?>(null) }
@@ -389,7 +390,7 @@ private fun MiniMonth(counts: Map<LocalDate, Int>, mondayFirst: Boolean, onOpen:
     val today = LocalDate.now()
     Column(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
         Text(
-            ym.format(DateTimeFormatter.ofPattern("LLLL", Locale.getDefault())).replaceFirstChar {
+            ym.format(DateTimeFormatter.ofPattern("LLLL", io.github.stivengjekaj.margin.core.ui.currentLocale())).replaceFirstChar {
                 it.uppercase()
             },
             style = Margin.type.caption,

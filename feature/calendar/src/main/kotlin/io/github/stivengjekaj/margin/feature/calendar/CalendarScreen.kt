@@ -77,6 +77,7 @@ fun CalendarScreen(
     val detail by viewModel.detail.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         viewModel.setShowSystem(granted)
     }
@@ -84,12 +85,12 @@ fun CalendarScreen(
     LaunchedEffect(Unit) {
         viewModel.eventFlow.collect { e ->
             when (e) {
-                is CalendarEvent.Message -> snackbar.showSnackbar(if (e.arg != null) context.getString(e.text, e.arg) else context.getString(e.text))
+                is CalendarEvent.Message -> snackbar.showSnackbar(if (e.arg != null) resources.getString(e.text, e.arg) else resources.getString(e.text))
 
                 is CalendarEvent.Moved -> {
                     val r = snackbar.showSnackbar(
-                        message = context.getString(R.string.cal_moved, e.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))),
-                        actionLabel = context.getString(R.string.cal_rewrite),
+                        message = resources.getString(R.string.cal_moved, e.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))),
+                        actionLabel = resources.getString(R.string.cal_rewrite),
                         duration = SnackbarDuration.Long
                     )
                     if (r == SnackbarResult.ActionPerformed) viewModel.rewriteInNote(e.entryId)
@@ -190,7 +191,7 @@ private fun open(item: CalItem, vm: CalendarViewModel) {
 
 @Composable
 private fun headerTitle(s: CalendarUiState): String {
-    val locale = Locale.getDefault()
+    val locale = io.github.stivengjekaj.margin.core.ui.currentLocale()
     return when (s.mode) {
         CalendarMode.DAY -> s.anchor.format(DateTimeFormatter.ofPattern("EEE d MMMM", locale))
         else -> YearMonth.from(s.anchor).format(DateTimeFormatter.ofPattern("LLLL yyyy", locale)).replaceFirstChar { it.uppercase() }
@@ -231,7 +232,9 @@ private fun ModeBar(state: CalendarUiState, vm: CalendarViewModel) {
 private fun DayList(date: LocalDate, items: List<CalItem>, use24Hour: Boolean, vm: CalendarViewModel, onOpen: (Long) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = Margin.spacing.md)) {
         Text(
-            date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) },
+            date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", io.github.stivengjekaj.margin.core.ui.currentLocale())).replaceFirstChar {
+                it.titlecase(io.github.stivengjekaj.margin.core.ui.currentLocale())
+            },
             style = Margin.type.label,
             color = Margin.colors.primary,
             modifier = Modifier.padding(horizontal = Margin.spacing.lg).semantics { heading() }
@@ -292,7 +295,9 @@ private fun AgendaView(state: CalendarUiState, vm: CalendarViewModel) {
         groups.forEach { (day, list) ->
             item(key = "h$day") {
                 Text(
-                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) } +
+                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", io.github.stivengjekaj.margin.core.ui.currentLocale())).replaceFirstChar {
+                        it.titlecase(io.github.stivengjekaj.margin.core.ui.currentLocale())
+                    } +
                         if (day == today) " · $todayLabel" else "",
                     style = Margin.type.label,
                     color = if (day == today) Margin.colors.accent else Margin.colors.primary,

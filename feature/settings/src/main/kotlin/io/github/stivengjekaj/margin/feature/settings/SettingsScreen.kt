@@ -54,11 +54,12 @@ fun SettingsScreen(
     val fonts = remember(vm.fontDir) { FontResolver(vm.fontDir) }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     vm.systemDark = androidx.compose.foundation.isSystemInDarkTheme()
     LaunchedEffect(Unit) {
         vm.messages.collect { m ->
             when (m) {
-                is SettingsMessage.Text -> snackbar.showSnackbar(context.getString(m.res, *listOfNotNull(m.arg, m.arg2).toTypedArray()))
+                is SettingsMessage.Text -> snackbar.showSnackbar(resources.getString(m.res, *listOfNotNull(m.arg, m.arg2).toTypedArray()))
 
                 is SettingsMessage.Share -> context.startActivity(
                     Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m.text), null)

@@ -86,6 +86,7 @@ fun NotesScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     var dialog by remember { mutableStateOf<NotesDialog?>(null) }
     var pendingNewFolder by rememberSaveable { mutableStateOf(false) }
     val defaultFolderName = stringResource(R.string.notes_new_folder_default)
@@ -102,7 +103,7 @@ fun NotesScreen(
         viewModel.eventFlow.collect { e ->
             when (e) {
                 is NotesEvent.Open -> onOpenNote(e.path)
-                is NotesEvent.Error -> snackbar.showSnackbar(context.getString(R.string.notes_error, e.message))
+                is NotesEvent.Error -> snackbar.showSnackbar(resources.getString(R.string.notes_error, e.message))
             }
         }
     }

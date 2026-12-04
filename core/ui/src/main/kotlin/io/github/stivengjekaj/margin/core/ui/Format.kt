@@ -24,3 +24,11 @@ fun formatMoment(epochMs: Long, withTime: Boolean, use24Hour: Boolean, zone: jav
 fun formatTime(epochMs: Long, use24Hour: Boolean, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
     java.time.format.DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", java.util.Locale.getDefault())
         .format(java.time.Instant.ofEpochMilli(epochMs).atZone(zone))
+
+/**
+ * The locale of the current configuration. A composable that formats a date reads it here, not with Locale.getDefault(),
+ * so that it composes again when the user changes the app language.
+ */
+@androidx.compose.runtime.Composable
+@androidx.compose.runtime.ReadOnlyComposable
+fun currentLocale(): java.util.Locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]

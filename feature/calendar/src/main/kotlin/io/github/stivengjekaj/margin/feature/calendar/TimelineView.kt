@@ -59,7 +59,7 @@ internal fun TimelineView(
                 days.forEach { d ->
                     Column(Modifier.weight(1f).clickable { onOpenDay(d) }.padding(vertical = 4.dp)) {
                         Text(
-                            d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                            d.dayOfWeek.getDisplayName(TextStyle.SHORT, io.github.stivengjekaj.margin.core.ui.currentLocale()),
                             style = Margin.type.caption,
                             color = Margin.colors.textTertiary,
                             textAlign = TextAlign.Center,

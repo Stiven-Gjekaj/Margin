@@ -91,7 +91,7 @@ internal fun MonthView(
                     (0 until 7).forEach { i ->
                         val d = first.plus(i.toLong())
                         Text(
-                            d.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                            d.getDisplayName(TextStyle.SHORT, io.github.stivengjekaj.margin.core.ui.currentLocale()),
                             style = Margin.type.caption,
                             color = Margin.colors.textTertiary,
                             textAlign = TextAlign.Center,
@@ -175,7 +175,7 @@ private fun DayCell(
     val label = buildString {
         append(date.dayOfMonth)
         append(' ')
-        append(date.month.getDisplayName(TextStyle.FULL, Locale.getDefault()))
+        append(date.month.getDisplayName(TextStyle.FULL, io.github.stivengjekaj.margin.core.ui.currentLocale()))
         if (items.isNotEmpty()) append(", ").append(items.size)
     }
     var origin by remember { mutableStateOf(Offset.Zero) }

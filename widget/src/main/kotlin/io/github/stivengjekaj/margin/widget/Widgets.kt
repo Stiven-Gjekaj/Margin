@@ -86,7 +86,7 @@ private fun AgendaContent(context: Context, entries: List<CalendarEntry>, use24:
                 groups.forEach { (day, list) ->
                     item {
                         Text(
-                            day.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())),
+                            day.format(DateTimeFormatter.ofPattern("EEE d MMM", androidx.glance.LocalContext.current.resources.configuration.locales[0])),
                             style = TextStyle(color = c.onSurfaceVariant, fontSize = tx.caption, fontWeight = FontWeight.Medium),
                             modifier = GlanceModifier.padding(top = 6.dp)
                         )
@@ -96,7 +96,7 @@ private fun AgendaContent(context: Context, entries: List<CalendarEntry>, use24:
                         val time = if (m.hasTime) {
                             DateTimeFormatter.ofPattern(
                                 if (use24) "HH:mm" else "h:mm a",
-                                Locale.getDefault()
+                                androidx.glance.LocalContext.current.resources.configuration.locales[0]
                             ).format(Instant.ofEpochMilli(m.effectiveStart).atZone(ZoneId.systemDefault()))
                         } else {
                             context.getString(R.string.w_all_day)
@@ -150,7 +150,9 @@ private fun MonthContent(context: Context, ym: YearMonth, counts: Map<LocalDate,
     val ramp: MarginColors = colors.light
     Column(GlanceModifier.fillMaxSize().background(c.background).cornerRadius(20.dp).padding(10.dp).clickable(actionStartActivity(context.openAppIntent()))) {
         Text(
-            ym.format(DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault())).replaceFirstChar { it.uppercase() },
+            ym.format(DateTimeFormatter.ofPattern("LLLL yyyy", androidx.glance.LocalContext.current.resources.configuration.locales[0])).replaceFirstChar {
+                it.uppercase()
+            },
             style = TextStyle(color = c.primary, fontWeight = FontWeight.Bold, fontSize = tx.body)
         )
         for (w in 0 until 6) {
