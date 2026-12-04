@@ -270,3 +270,65 @@ Evidence:
   - At 02:47:04 `dumpsys notification` showed the notification on the
     "reminders" channel with the title "Stretch break".
   - A tap on the notification opened the note with the cursor at the date.
+
+## Phase 6: Customization
+
+Plan:
+1. Settings with a small page stack: themes, layout, app icon, date finder,
+   notes folder and daily notes, reminders, battery guide.
+2. Theme gallery: presets and the themes of the user, apply, edit a copy,
+   export as a `.margintheme` file, share as text, import from a file or a
+   text with a preview first.
+3. Theme editor with a live preview (notes list, editor, calendar) and five
+   tabs: colors (with a WCAG AA check of eight text and background pairs),
+   text (four font roles, size, line height, letter spacing), shape (radius,
+   shadow, border, density), background (per screen: color, gradient,
+   image, blur, dim, tint, parallax) and icons (style and icon pack).
+4. Color picker: hue, saturation, brightness and opacity sliders, hex field,
+   contrast against the matching background.
+5. Eight bundled OFL font families, and import of .ttf and .otf files.
+6. Icon packs that follow the ADW and Nova `appfilter.xml` convention.
+7. Four launcher icons as `activity-alias`, and a pinned shortcut with a
+   picture of the user.
+8. Layout: start screen, bottom bar or side rail, tabs and their order, week
+   start, 24-hour clock, follow the system dark mode.
+
+Decisions:
+- D30. Fonts: Inter, Lora, Nunito, Fraunces, Space Grotesk, Atkinson
+  Hyperlegible, JetBrains Mono, IBM Plex Mono. All are SIL OFL 1.1. The
+  license texts are in `core/theme/src/main/assets/licenses/`. Variable font
+  files give each weight with a variation setting.
+- D31. Android lets an app change its launcher icon only among icons in the
+  app. The app ships four (Paper, Dark, Ink, Ember) as activity aliases, and
+  says so on the app icon page. A pinned shortcut is the way to use any
+  picture.
+- D32. An icon pack replaces an in-app icon when the pack has an icon for a
+  well-known app of the same kind, for example a calendar app for the
+  calendar tab.
+- D33. Parallax uses the gravity sensor, like a launcher wallpaper. The
+  background sits behind the screen, so a scroll offset of the content does
+  not reach it.
+- D34. A tap on a theme shows it at once. With "follow the system", a theme
+  that does not match the current mode turns that switch off.
+- D35. The status bar and navigation bar icons follow the brightness of the
+  theme, not of the system.
+
+Status: done.
+
+Evidence:
+- Unit tests: 519, 0 failures. Lint and the theme guard pass.
+- On the emulator:
+  - The gallery showed each preset in its own colors and fonts (Paper in
+    Lora, Lilac in Nunito).
+  - A tap on "Fjord" made the calendar dark with Fjord colors. The status
+    bar icons turned light.
+  - "Edit a copy" opened the editor with the live preview and all eight
+    contrast checks. A new accent (#7C3AED) changed the tag and the "Today"
+    chip in the preview at once. A new code font changed the code sample.
+    "Save and use" wrote `files/themes/user_62543e9e.json` with
+    `"accent": "#7C3AED"` (read with `run-as`).
+  - App icon "Ember": `dumpsys package` showed `.icon.Ember` enabled and the
+    other aliases disabled. The home screen showed the Ember icon.
+  - Layout, "Side rail": the navigation moved to a rail.
+- Not checked on the device: icon pack icons (no icon pack on the
+  emulator), font file import, background image import, pinned shortcut.
