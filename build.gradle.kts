@@ -36,3 +36,45 @@ subprojects {
     }
 }
 
+/*
+ * Colors, fonts and corner radii come from :core:theme only.
+ * This check fails the build when a Kotlin file in another module hard-codes one.
+ * Put "theme-guard: allow" in a comment on a line to accept that line.
+ */
+val themeGuardSources = fileTree(rootDir) {
+    include("**/src/main/**/*.kt")
+    exclude("core/theme/**", "**/build/**")
+}
+val checkThemeTokens by tasks.registering {
+    group = "verification"
+    description = "Fails when code outside :core:theme hard-codes a color, a font or a corner radius."
+    inputs.files(themeGuardSources)
+    val root = rootDir
+    doLast {
+        val rules = listOf(
+            Regex("""\bColor\(\s*0x""") to "a hex color",
+            Regex("""\bColor\(\s*(red\s*=|[0-9.]+f?\s*,)""") to "an RGB color",
+            Regex("""\bColor\.(Red|Blue|Green|White|Black|Gray|Yellow|Cyan|Magenta|DarkGray|LightGray)\b""") to "a named color",
+            Regex("""\bFontFamily\.(Serif|SansSerif|Monospace|Cursive|Default)\b""") to "a fixed font family",
+            Regex("""\bFontFamily\(""") to "a font family",
+            Regex("""\b(RoundedCornerShape|CutCornerShape)\(""") to "a corner shape",
+            Regex("""fontSize\s*=\s*[0-9.]+\.sp""") to "a fixed font size"
+        )
+        val faults = mutableListOf<String>()
+        inputs.files.forEach { file ->
+            file.readLines().forEachIndexed { i, line ->
+                if ("theme-guard: allow" in line ||
+                    line.trimStart().startsWith("//") ||
+                    line.trimStart().startsWith("*")
+                ) {
+                    return@forEachIndexed
+                }
+                rules.forEach { (regex, what) ->
+                    if (regex.containsMatchIn(line)) faults += "${file.relativeTo(root)}:${i + 1}: $what. Use a theme token."
+                }
+            }
+        }
+        if (faults.isNotEmpty()) throw GradleException("Hard-coded theme values:\n" + faults.joinToString("\n"))
+    }
+}
+tasks.register("check") { dependsOn(checkThemeTokens) }
