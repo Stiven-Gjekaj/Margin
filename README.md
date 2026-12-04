@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/icon.svg" alt="Margin" width="140">
-
-# Margin
+<img src="docs/assets/banner.svg" alt="Margin" width="100%">
 
 ### Markdown notes with a calendar that builds itself
 
