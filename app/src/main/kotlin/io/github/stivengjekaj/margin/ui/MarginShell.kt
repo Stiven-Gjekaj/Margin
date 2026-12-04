@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +45,7 @@ import io.github.stivengjekaj.margin.feature.notes.browser.NotesScreen
 import io.github.stivengjekaj.margin.feature.notes.editor.EditorScreen
 import io.github.stivengjekaj.margin.feature.notes.search.SearchScreen
 import io.github.stivengjekaj.margin.feature.notes.trash.TrashScreen
+import io.github.stivengjekaj.margin.feature.settings.BatteryGuideScreen
 import io.github.stivengjekaj.margin.feature.settings.SettingsScreen
 import kotlin.reflect.KClass
 
@@ -57,8 +59,14 @@ private val tabInfo = mapOf(
 )
 
 @Composable
-fun MarginShell(settings: AppSettings) {
+fun MarginShell(settings: AppSettings, openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {}) {
     val nav = rememberNavController()
+    LaunchedEffect(openRequest) {
+        openRequest?.let {
+            nav.navigate(Routes.Editor(it.path, it.offset))
+            onOpenHandled()
+        }
+    }
     val tabs = settings.layout.visibleTabs.mapNotNull { tabInfo[it] }
     val windowInfo = currentWindowAdaptiveInfo()
     val wide = windowInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
@@ -159,7 +167,10 @@ fun MarginShell(settings: AppSettings) {
                         InboxScreen(onBack = { nav.popBackStack() }, onOpenNote = { path, offset -> nav.navigate(Routes.Editor(path, offset)) })
                     }
                 }
-                composable<Routes.Settings> { MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen() } }
+                composable<Routes.Settings> {
+                    MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen(onOpenBattery = { nav.navigate(Routes.BatteryGuide) }) }
+                }
+                composable<Routes.BatteryGuide> { MarginBackground(BackgroundMode.DASHBOARD) { BatteryGuideScreen(onBack = { nav.popBackStack() }) } }
             }
         }
     }

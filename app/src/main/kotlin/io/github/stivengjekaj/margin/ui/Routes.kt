@@ -20,4 +20,6 @@ object Routes {
     @Serializable data object Trash
 
     @Serializable data object Inbox
+
+    @Serializable data object BatteryGuide
 }

@@ -11,7 +11,7 @@ import io.github.stivengjekaj.margin.core.theme.MarginTheme
 import io.github.stivengjekaj.margin.core.ui.LocalBackgroundDir
 
 @Composable
-fun MarginRoot(viewModel: MainViewModel = hiltViewModel()) {
+fun MarginRoot(openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {}, viewModel: MainViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleResumeEffect(Unit) {
         viewModel.rescan()
@@ -22,7 +22,10 @@ fun MarginRoot(viewModel: MainViewModel = hiltViewModel()) {
     val spec = s.themes.pick(isSystemInDarkTheme())
     MarginTheme(spec = spec, fontResolver = viewModel.fontResolver) {
         CompositionLocalProvider(LocalBackgroundDir provides viewModel.backgroundDir) {
-            MarginShell(settings = s.settings)
+            MarginShell(settings = s.settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
         }
     }
 }
+
+/** A request to open a note at an offset. */
+data class OpenRequest(val path: String, val offset: Int)
