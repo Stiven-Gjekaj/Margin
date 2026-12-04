@@ -62,6 +62,7 @@ class SampleNotesTest {
         val days = p.getValue("Plans.md")
         assertTrue("Tomorrow, in five days and next Friday: $days", days.containsAll(listOf(today.plusDays(1), today.plusDays(5), LocalDate.of(2027, 3, 19))))
         assertEquals("No plan in the notes with no plans: $p", emptyList<LocalDate>(), p.getValue("Ideas.md"))
+        assertEquals("The examples in the welcome note are code: $p", emptyList<LocalDate>(), p.getValue("Welcome to Margin.md"))
     }
 
     @Test
@@ -69,7 +70,9 @@ class SampleNotesTest {
         val sq = Locale.forLanguageTag("sq-AL")
         val notes = SampleNotes.forLocale(today, sq)
         assertTrue(notes.any { it.path == "Plane.md" })
-        val days = plans(notes, sq).getValue("Plane.md")
+        val p = plans(notes, sq)
+        assertEquals("The examples in the welcome note are code: $p", emptyList<LocalDate>(), p.getValue("Mirë se vjen në Margin.md"))
+        val days = p.getValue("Plane.md")
         assertTrue("Tomorrow, in five days and next Friday: $days", days.containsAll(listOf(today.plusDays(1), today.plusDays(5), LocalDate.of(2027, 3, 19))))
     }
 

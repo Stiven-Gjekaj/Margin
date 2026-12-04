@@ -28,7 +28,8 @@ object SampleNotes {
 
                 ## Dates make the calendar
                 Write a date in a note, and the note shows in the calendar. Look at [[Plans]] for examples.
-                Margin finds words such as "tomorrow at 10", "next Friday" and "${date.format(inFive)}".
+                A date in `code` stays out of the calendar.
+                Margin finds words such as `tomorrow at 10`, `next Friday` and `${date.format(inFive)}`.
                 Tap an entry in the calendar to confirm it, change it, or remove it. The note does not change.
 
                 ## Tips
@@ -82,7 +83,8 @@ object SampleNotes {
 
                 ## Datat bëjnë kalendarin
                 Shkruaj një datë në një shënim dhe shënimi del në kalendar. Shiko [[Plane]] për shembuj.
-                Margin gjen fjalë si "nesër në 10", "të premten tjetër" dhe "$date".
+                Një datë në `kod` nuk del në kalendar.
+                Margin gjen fjalë si `nesër në 10`, `të premten tjetër` dhe `$date`.
                 Prek një hyrje në kalendar për ta konfirmuar, ndryshuar ose hequr. Shënimi nuk ndryshon.
 
                 ## Këshilla
