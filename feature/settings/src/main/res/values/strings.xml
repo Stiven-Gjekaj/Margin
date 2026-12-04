@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_title">Settings</string>
+    <string name="set_back">Back</string>
+    <string name="bat_title">Reliable reminders</string>
+    <string name="bat_intro">Some phones stop apps in the background to save battery. Then reminders come late or do not come. Follow the steps for your phone.</string>
+    <string name="bat_status_ok">This app is not limited by battery optimization.</string>
+    <string name="bat_status_limited">Battery optimization can limit this app.</string>
+    <string name="bat_open_settings">Open the battery settings</string>
+    <string name="bat_your_phone">Your phone: %1$s</string>
+    <string name="bat_more">Detailed steps on dontkillmyapp.com</string>
+    <string name="bat_generic">Open Settings, then Apps, then Margin, then Battery. Choose "Unrestricted" or "Do not optimize".</string>
+    <string name="bat_samsung">Settings, Battery, Background usage limits: remove Margin from "Sleeping apps" and "Deep sleeping apps". Then Apps, Margin, Battery: choose "Unrestricted".</string>
+    <string name="bat_xiaomi">Settings, Apps, Manage apps, Margin: turn on "Autostart". Battery saver: choose "No restrictions".</string>
+    <string name="bat_huawei">Settings, Battery, App launch: set Margin to "Manage manually" and turn on all three switches.</string>
+    <string name="bat_oneplus">Settings, Battery, Battery optimization, Margin: choose "Don\'t optimize". Turn off "Advanced optimization".</string>
+    <string name="bat_oppo">Settings, Battery, More settings: turn off "Optimize battery use" for Margin. Allow "Auto launch".</string>
+    <string name="bat_vivo">Settings, Battery, Background power consumption management: allow Margin. Allow "Autostart" in i Manager.</string>
+    <string name="bat_google">Pixel phones seldom stop apps. If reminders are late, open Apps, Margin, Battery and choose "Unrestricted".</string>
+</resources>

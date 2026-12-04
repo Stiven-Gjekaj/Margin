@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_title">Cilësimet</string>
+    <string name="set_back">Mbrapa</string>
+    <string name="bat_title">Kujtesa të besueshme</string>
+    <string name="bat_intro">Disa telefona i ndalojnë aplikacionet në sfond për të kursyer baterinë. Atëherë kujtesat vonohen ose nuk vijnë. Ndiq hapat për telefonin tënd.</string>
+    <string name="bat_status_ok">Ky aplikacion nuk kufizohet nga optimizimi i baterisë.</string>
+    <string name="bat_status_limited">Optimizimi i baterisë mund ta kufizojë këtë aplikacion.</string>
+    <string name="bat_open_settings">Hap cilësimet e baterisë</string>
+    <string name="bat_your_phone">Telefoni yt: %1$s</string>
+    <string name="bat_more">Hapa të detajuar në dontkillmyapp.com</string>
+    <string name="bat_generic">Hap Cilësimet, pastaj Aplikacionet, pastaj Margin, pastaj Bateria. Zgjidh "Pa kufizime" ose "Mos optimizo".</string>
+    <string name="bat_samsung">Cilësimet, Bateria, Kufijtë e përdorimit në sfond: hiq Margin nga "Aplikacionet në gjumë". Pastaj Aplikacionet, Margin, Bateria: zgjidh "Pa kufizime".</string>
+    <string name="bat_xiaomi">Cilësimet, Aplikacionet, Menaxho aplikacionet, Margin: aktivizo "Nisja automatike". Kursyesi i baterisë: zgjidh "Pa kufizime".</string>
+    <string name="bat_huawei">Cilësimet, Bateria, Nisja e aplikacioneve: vendose Margin në "Menaxho manualisht" dhe aktivizo të tre çelësat.</string>
+    <string name="bat_oneplus">Cilësimet, Bateria, Optimizimi i baterisë, Margin: zgjidh "Mos optimizo". Çaktivizo "Optimizimi i avancuar".</string>
+    <string name="bat_oppo">Cilësimet, Bateria, Më shumë cilësime: çaktivizo "Optimizo përdorimin e baterisë" për Margin. Lejo "Nisja automatike".</string>
+    <string name="bat_vivo">Cilësimet, Bateria, Menaxhimi i konsumit në sfond: lejo Margin. Lejo "Nisja automatike" te i Manager.</string>
+    <string name="bat_google">Telefonat Pixel rrallë i ndalojnë aplikacionet. Nëse kujtesat vonohen, hap Aplikacionet, Margin, Bateria dhe zgjidh "Pa kufizime".</string>
+</resources>
