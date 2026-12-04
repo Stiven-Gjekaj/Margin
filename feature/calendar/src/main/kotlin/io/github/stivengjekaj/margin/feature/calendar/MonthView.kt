@@ -83,64 +83,67 @@ internal fun MonthView(
     val haptics = LocalHapticFeedback.current
     var boxOrigin by remember { mutableStateOf(Offset.Zero) }
 
-    Box(modifier.onGloballyPositioned { boxOrigin = it.boundsInRoot().topLeft }) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = Margin.spacing.sm)) {
-            Row(Modifier.fillMaxWidth()) {
-                (0 until 7).forEach { i ->
-                    val d = first.plus(i.toLong())
-                    Text(
-                        d.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                        style = Margin.type.caption,
-                        color = Margin.colors.textTertiary,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-            for (w in 0 until 6) {
+    // The cells have a fixed size, so the font scale has a limit here.
+    io.github.stivengjekaj.margin.core.ui.CappedFontScale {
+        Box(modifier.onGloballyPositioned { boxOrigin = it.boundsInRoot().topLeft }) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = Margin.spacing.sm)) {
                 Row(Modifier.fillMaxWidth()) {
-                    for (d in 0 until 7) {
-                        val date = start.plusDays((w * 7 + d).toLong())
-                        val dayItems = items.on(date)
-                        DayCell(
-                            date = date,
-                            inMonth = YearMonth.from(date) == ym,
-                            isToday = date == today,
-                            selected = date == anchor,
-                            dropTarget = drag?.let { ds -> cells[date]?.contains(ds.pointer) } == true,
-                            items = dayItems,
-                            onClick = { if (date == anchor) onOpenDay(date) else onSelect(date) },
-                            onPositioned = { cells[date] = it },
-                            onStartDrag = { item, at ->
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                drag = DragState(item, at, at)
-                            },
-                            onDrag = { delta -> drag = drag?.let { it.copy(pointer = it.pointer + delta) } },
-                            onEndDrag = {
-                                val ds = drag
-                                drag = null
-                                val target = ds?.let { s -> cells.entries.firstOrNull { it.value.contains(s.pointer) }?.key }
-                                if (ds != null && target != null) onMove(ds.item.entry.mention.id, target)
-                            },
+                    (0 until 7).forEach { i ->
+                        val d = first.plus(i.toLong())
+                        Text(
+                            d.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                            style = Margin.type.caption,
+                            color = Margin.colors.textTertiary,
+                            textAlign = TextAlign.Center,
                             modifier = Modifier.weight(1f)
                         )
                     }
                 }
+                for (w in 0 until 6) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (d in 0 until 7) {
+                            val date = start.plusDays((w * 7 + d).toLong())
+                            val dayItems = items.on(date)
+                            DayCell(
+                                date = date,
+                                inMonth = YearMonth.from(date) == ym,
+                                isToday = date == today,
+                                selected = date == anchor,
+                                dropTarget = drag?.let { ds -> cells[date]?.contains(ds.pointer) } == true,
+                                items = dayItems,
+                                onClick = { if (date == anchor) onOpenDay(date) else onSelect(date) },
+                                onPositioned = { cells[date] = it },
+                                onStartDrag = { item, at ->
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    drag = DragState(item, at, at)
+                                },
+                                onDrag = { delta -> drag = drag?.let { it.copy(pointer = it.pointer + delta) } },
+                                onEndDrag = {
+                                    val ds = drag
+                                    drag = null
+                                    val target = ds?.let { s -> cells.entries.firstOrNull { it.value.contains(s.pointer) }?.key }
+                                    if (ds != null && target != null) onMove(ds.item.entry.mention.id, target)
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
             }
-        }
-        drag?.let { ds ->
-            // The chip follows the finger while the user drags it.
-            Text(
-                ds.item.title,
-                style = Margin.type.caption,
-                color = Margin.colors.onPrimary,
-                maxLines = 1,
-                modifier = Modifier
-                    .offset { IntOffset((ds.pointer.x - boxOrigin.x).roundToInt() - 40, (ds.pointer.y - boxOrigin.y).roundToInt() - 80) }
-                    .clip(Margin.shapes.small)
-                    .background(Margin.colors.primary)
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
-            )
+            drag?.let { ds ->
+                // The chip follows the finger while the user drags it.
+                Text(
+                    ds.item.title,
+                    style = Margin.type.caption,
+                    color = Margin.colors.onPrimary,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .offset { IntOffset((ds.pointer.x - boxOrigin.x).roundToInt() - 40, (ds.pointer.y - boxOrigin.y).roundToInt() - 80) }
+                        .clip(Margin.shapes.small)
+                        .background(Margin.colors.primary)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
         }
     }
 }

@@ -208,15 +208,19 @@ private fun ModeBar(state: CalendarUiState, vm: CalendarViewModel) {
             CalendarMode.DAY to R.string.cal_day,
             CalendarMode.AGENDA to R.string.cal_agenda
         )
-        SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
-            modes.forEachIndexed { i, (mode, label) ->
-                SegmentedButton(
-                    selected = state.mode == mode,
-                    onClick = { vm.setMode(mode) },
-                    shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                    icon = {},
-                    label = { Text(stringResource(label), style = Margin.type.caption, maxLines = 1) }
-                )
+        Box(Modifier.weight(1f)) {
+            io.github.stivengjekaj.margin.core.ui.CappedFontScale {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    modes.forEachIndexed { i, (mode, label) ->
+                        SegmentedButton(
+                            selected = state.mode == mode,
+                            onClick = { vm.setMode(mode) },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            icon = {},
+                            label = { Text(stringResource(label), style = Margin.type.caption, maxLines = 1) }
+                        )
+                    }
+                }
             }
         }
         MarginIconButton(AppIcon.ChevronRight, stringResource(R.string.cal_next), { vm.step(true) })
