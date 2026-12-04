@@ -38,6 +38,7 @@ import io.github.stivengjekaj.margin.core.ui.BackgroundMode
 import io.github.stivengjekaj.margin.core.ui.MarginBackground
 import io.github.stivengjekaj.margin.core.ui.MarginIcon
 import io.github.stivengjekaj.margin.feature.calendar.CalendarScreen
+import io.github.stivengjekaj.margin.feature.calendar.InboxScreen
 import io.github.stivengjekaj.margin.feature.dashboard.DashboardScreen
 import io.github.stivengjekaj.margin.feature.notes.browser.NotesScreen
 import io.github.stivengjekaj.margin.feature.notes.editor.EditorScreen
@@ -145,7 +146,19 @@ fun MarginShell(settings: AppSettings) {
                     }
                 }
                 composable<Routes.Trash> { MarginBackground(BackgroundMode.NOTES) { TrashScreen(onBack = { nav.popBackStack() }) } }
-                composable<Routes.Calendar> { MarginBackground(BackgroundMode.CALENDAR) { CalendarScreen() } }
+                composable<Routes.Calendar> {
+                    MarginBackground(BackgroundMode.CALENDAR) {
+                        CalendarScreen(
+                            onOpenNote = { path, offset -> nav.navigate(Routes.Editor(path, offset)) },
+                            onOpenInbox = { nav.navigate(Routes.Inbox) }
+                        )
+                    }
+                }
+                composable<Routes.Inbox> {
+                    MarginBackground(BackgroundMode.CALENDAR) {
+                        InboxScreen(onBack = { nav.popBackStack() }, onOpenNote = { path, offset -> nav.navigate(Routes.Editor(path, offset)) })
+                    }
+                }
                 composable<Routes.Settings> { MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen() } }
             }
         }

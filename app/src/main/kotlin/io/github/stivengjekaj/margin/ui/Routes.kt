@@ -18,4 +18,6 @@ object Routes {
     @Serializable data object Search
 
     @Serializable data object Trash
+
+    @Serializable data object Inbox
 }
