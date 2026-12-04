@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_title">Kreu</string>
+    <string name="dash_edit">Ndrysho kartat</string>
+    <string name="dash_done">U bë</string>
+    <string name="dash_add">Shto një kartë</string>
+    <string name="dash_remove">Hiq kartën</string>
+    <string name="dash_resize">Ndrysho gjerësinë</string>
+    <string name="dash_move_up">Lëviz lart</string>
+    <string name="dash_move_down">Lëviz poshtë</string>
+    <string name="dash_drag_hint">Shtyp gjatë dhe tërhiq një kartë për ta zhvendosur.</string>
+    <string name="card_today">Sot</string>
+    <string name="card_upcoming">7 ditët e ardhshme</string>
+    <string name="card_inbox">Kutia e shqyrtimit</string>
+    <string name="card_recent">Shënimet e fundit</string>
+    <string name="card_pinned">Shënimet e fiksuara</string>
+    <string name="card_capture">Shënim i shpejtë</string>
+    <string name="card_month">Ky muaj</string>
+    <string name="card_tags">Etiketat</string>
+    <string name="card_last_year">Kjo ditë vitin e kaluar</string>
+    <string name="dash_nothing_today">Asgjë e planifikuar sot.</string>
+    <string name="dash_nothing_upcoming">Asnjë plan në 7 ditët e ardhshme.</string>
+    <string name="dash_inbox_items">%1$d për shqyrtim</string>
+    <string name="dash_inbox_none">Asgjë për shqyrtim</string>
+    <string name="dash_no_pinned">Shtyp gjatë një shënim për ta fiksuar.</string>
+    <string name="dash_no_recent">Ende pa shënime.</string>
+    <string name="dash_no_tags">Shkruaj #etiketa në shënime për t\'i parë këtu.</string>
+    <string name="dash_no_last_year">Asgjë në këtë ditë vitin e kaluar.</string>
+    <string name="dash_capture_hint">Shkruaj një plan për sot</string>
+    <string name="dash_capture_save">Shto te shënimi ditor</string>
+    <string name="dash_captured">U shtua te shënimi ditor</string>
+    <string name="dash_greeting_morning">Mirëmëngjes</string>
+    <string name="dash_greeting_day">Mirëdita</string>
+    <string name="dash_greeting_evening">Mirëmbrëma</string>
+</resources>

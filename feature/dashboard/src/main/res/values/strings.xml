@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_title">Home</string>
+    <string name="dash_edit">Edit the cards</string>
+    <string name="dash_done">Done</string>
+    <string name="dash_add">Add a card</string>
+    <string name="dash_remove">Remove the card</string>
+    <string name="dash_resize">Change the width</string>
+    <string name="dash_move_up">Move up</string>
+    <string name="dash_move_down">Move down</string>
+    <string name="dash_drag_hint">Long press and drag a card to move it.</string>
+    <string name="card_today">Today</string>
+    <string name="card_upcoming">Next 7 days</string>
+    <string name="card_inbox">Review inbox</string>
+    <string name="card_recent">Recent notes</string>
+    <string name="card_pinned">Pinned notes</string>
+    <string name="card_capture">Quick capture</string>
+    <string name="card_month">This month</string>
+    <string name="card_tags">Tags</string>
+    <string name="card_last_year">This day last year</string>
+    <string name="dash_nothing_today">Nothing planned today.</string>
+    <string name="dash_nothing_upcoming">No plans in the next 7 days.</string>
+    <string name="dash_inbox_items">%1$d to review</string>
+    <string name="dash_inbox_none">Nothing to review</string>
+    <string name="dash_no_pinned">Long press a note to pin it.</string>
+    <string name="dash_no_recent">No notes yet.</string>
+    <string name="dash_no_tags">Write #tags in notes to see them here.</string>
+    <string name="dash_no_last_year">Nothing on this day last year.</string>
+    <string name="dash_capture_hint">Write a plan for today</string>
+    <string name="dash_capture_save">Add to the daily note</string>
+    <string name="dash_captured">Added to the daily note</string>
+    <string name="dash_greeting_morning">Good morning</string>
+    <string name="dash_greeting_day">Good afternoon</string>
+    <string name="dash_greeting_evening">Good evening</string>
+</resources>
