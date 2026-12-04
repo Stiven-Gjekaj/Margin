@@ -16,7 +16,7 @@ import javax.inject.Singleton
 @Singleton
 class DailyNotes @Inject constructor(
     private val notes: NotesRepository,
-    private val settings: SettingsRepository,
+    private val settings: SettingsRepository
 ) {
     suspend fun pathFor(date: LocalDate): String = pathFor(date, settings.current().daily)
 

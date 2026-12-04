@@ -200,8 +200,9 @@ class MentionSyncTest {
 
     @Test
     fun dailyNoteItemsBelongToTheirDay() = runTest {
-        write("Daily/2027-03-20.md", "# Day\n\n- [ ] Buy flowers\n- Call Bob tomorrow at 3")
+        write("Daily/2027-03-20.md", "# Saturday 20 March 2027\n\n- [ ] Buy flowers\n- Call Bob tomorrow at 3")
         val m = db.mentions().forNote("Daily/2027-03-20.md").sortedBy { it.spanStart }
+        // The heading is not scanned, so only the two items are mentions.
         assertEquals(2, m.size)
         assertEquals("Buy flowers", m[0].originalText)
         assertEquals("2027-03-20", day(m[0].resolvedStart))

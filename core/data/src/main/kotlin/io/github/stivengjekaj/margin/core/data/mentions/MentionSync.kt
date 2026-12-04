@@ -64,7 +64,8 @@ class MentionSync @Inject constructor(
         val dailyDate = DailyNotes.dateOf(path, settings.current().daily)
         val ml = mlKit.orElse(null)?.takeIf { prefs.useMlKit }
         val pipeline = ExtractionPipeline(MergingExtractor(rules, ml), classifier, ml)
-        val inputs = blocks.filter { it.id in changed }.map { b ->
+        // The heading of a daily note names its own date. It is not a plan.
+        val inputs = blocks.filter { it.id in changed && !(dailyDate != null && it.kind.name == "HEADING") }.map { b ->
             val edited = Instant.ofEpochMilli(b.editedAt).atZone(z)
             val ref = dailyDate?.atTime(edited.toLocalTime())?.atZone(z) ?: edited
             BlockInput(b.id, b.text, b.kind, ref)
@@ -126,7 +127,7 @@ class MentionSync @Inject constructor(
                 confidence = 0.95f,
                 isPlan = true,
                 source = "RULES",
-                zoneId = z.id,
+                zoneId = z.id
             )
         }
     }

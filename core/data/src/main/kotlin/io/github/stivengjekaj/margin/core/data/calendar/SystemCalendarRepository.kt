@@ -23,7 +23,7 @@ data class SystemEvent(
     val allDay: Boolean,
     val calendarId: Long,
     val calendarName: String,
-    val color: Int,
+    val color: Int
 )
 
 /** A read-only view of the system calendars. It is off by default. */
@@ -37,7 +37,7 @@ class SystemCalendarRepository @Inject constructor(@param:ApplicationContext pri
             CalendarContract.Calendars._ID,
             CalendarContract.Calendars.CALENDAR_DISPLAY_NAME,
             CalendarContract.Calendars.ACCOUNT_NAME,
-            CalendarContract.Calendars.CALENDAR_COLOR,
+            CalendarContract.Calendars.CALENDAR_COLOR
         )
         val out = ArrayList<SystemCalendar>()
         runCatching {
@@ -62,7 +62,7 @@ class SystemCalendarRepository @Inject constructor(@param:ApplicationContext pri
             CalendarContract.Instances.ALL_DAY,
             CalendarContract.Instances.CALENDAR_ID,
             CalendarContract.Instances.CALENDAR_DISPLAY_NAME,
-            CalendarContract.Instances.DISPLAY_COLOR,
+            CalendarContract.Instances.DISPLAY_COLOR
         )
         val out = ArrayList<SystemEvent>()
         runCatching {
@@ -70,7 +70,17 @@ class SystemCalendarRepository @Inject constructor(@param:ApplicationContext pri
                 while (c.moveToNext()) {
                     val calendarId = c.getLong(5)
                     if (calendarId in hidden) continue
-                    out += SystemEvent(c.getLong(0), c.getString(1) ?: "", c.getLong(2), c.getLong(3), c.getInt(4) == 1, calendarId, c.getString(6) ?: "", c.getInt(7))
+                    out +=
+                        SystemEvent(
+                            c.getLong(0),
+                            c.getString(1) ?: "",
+                            c.getLong(2),
+                            c.getLong(3),
+                            c.getInt(4) == 1,
+                            calendarId,
+                            c.getString(6) ?: "",
+                            c.getInt(7)
+                        )
                 }
             }
         }
