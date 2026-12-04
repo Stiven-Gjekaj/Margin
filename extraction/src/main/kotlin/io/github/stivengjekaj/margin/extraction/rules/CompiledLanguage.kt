@@ -2,8 +2,11 @@ package io.github.stivengjekaj.margin.extraction.rules
 
 /** The regular expressions of one language, built once from its [LanguageData]. */
 internal class CompiledLanguage(val data: LanguageData) {
-    /** One compiled template with its kind, for example "weekdayNext". */
-    class Template(val kind: String, val regex: Regex)
+    /**
+     * One compiled template with its kind, for example "weekdayNext".
+     * [literals] and [slots] let the parser skip a template when the text cannot match it.
+     */
+    class Template(val kind: String, val regex: Regex, val literals: List<String>, val slots: Set<String>)
 
     private fun alt(words: Collection<String>): String = words
         .filter { it.isNotBlank() }
@@ -58,7 +61,19 @@ internal class CompiledLanguage(val data: LanguageData) {
         return Regex("(?<![\\p{L}\\p{N}])(?:$sb)(?![\\p{L}\\p{N}])", setOf(RegexOption.IGNORE_CASE))
     }
 
-    val templates: List<Template> = data.templates.flatMap { (kind, list) -> list.map { Template(kind, compile(it)) } }
+    val templates: List<Template> = data.templates.flatMap { (kind, list) ->
+        list.map { t ->
+            val slotNames = Regex("\\{([a-zA-Z]+)}").findAll(t).map { it.groupValues[1] }.toSet()
+            val literals = t.replace(Regex("\\{[a-zA-Z]+}"), " ").lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+            Template(kind, compile(t), literals, slotNames)
+        }
+    }
+
+    /** One quick scan per word family. The parser runs a template only when its families are in the text. */
+    val monthAny = wordsRegex(monthWords.keys)
+    val weekdayAny = wordsRegex(weekdayWords.keys)
+    val unitAny = wordsRegex(unitWords.keys)
+    val numberAny = wordsRegex(numberWords.keys)
 
     private fun wordsRegex(words: Collection<String>): Regex? =
         if (words.isEmpty()) null else Regex("(?<![\\p{L}\\p{N}])(?:${alt(words)})(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)

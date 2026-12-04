@@ -157,8 +157,23 @@ private class Parse(
     }
 
     private fun templates() {
+        val hasDigit = text.any { it.isDigit() }
+        val hasMonth = lang.monthAny?.containsMatchIn(lower) ?: false
+        val hasWeekday = lang.weekdayAny?.containsMatchIn(lower) ?: false
+        val hasUnit = lang.unitAny?.containsMatchIn(lower) ?: false
+        val hasNumberWord = lang.numberAny?.containsMatchIn(lower) ?: false
         for (t in lang.templates) {
-            t.regex.findAll(text).forEach { m -> fromTemplate(t.kind, m) }
+            if (t.literals.any { it !in lower }) continue
+            val possible = t.slots.all { slot ->
+                when (slot) {
+                    "month", "monthFull" -> hasMonth
+                    "weekday", "weekdayFull" -> hasWeekday
+                    "unit" -> hasUnit
+                    "num" -> hasDigit || hasNumberWord
+                    else -> hasDigit
+                }
+            }
+            if (possible) t.regex.findAll(text).forEach { m -> fromTemplate(t.kind, m) }
         }
     }
 
