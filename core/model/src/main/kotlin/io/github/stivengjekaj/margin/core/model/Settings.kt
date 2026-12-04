@@ -63,5 +63,8 @@ data class AppSettings(
     val widgetsFollowDynamicColor: Boolean = false,
     val appIconAlias: String = "default",
     /** The version of the date finder that made the mentions. A new version scans all notes again. */
-    val extractionVersion: Int = 0
+    val extractionVersion: Int = 0,
+    val dashboard: DashboardLayout = DashboardLayout(),
+    /** How many days the agenda widget shows. */
+    val widgetDays: Int = 3
 )
