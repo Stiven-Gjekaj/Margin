@@ -51,4 +51,18 @@
     <string name="inbox_hint">Swipe right to confirm. Swipe left to dismiss.</string>
     <string name="inbox_suggestion">Low confidence</string>
     <string name="inbox_plan">Plan</string>
+    <string name="rem_title">Reminders</string>
+    <string name="rem_none">No reminder</string>
+    <string name="rem_at_time">At the time</string>
+    <string name="rem_before_15">15 minutes before</string>
+    <string name="rem_before_60">1 hour before</string>
+    <string name="rem_before_day">1 day before</string>
+    <string name="rem_morning">The morning of the day</string>
+    <string name="rem_minutes_before">%1$d minutes before</string>
+    <string name="rem_remove">Remove the reminder</string>
+    <string name="rem_add">Add a reminder</string>
+    <string name="rem_inexact">The system does not allow exact alarms. Reminders can come some minutes late.</string>
+    <string name="rem_allow_exact">Allow exact alarms</string>
+    <string name="rem_no_notifications">Notifications are off for this app, so reminders do not show.</string>
+    <string name="rem_at">At %1$s</string>
 </resources>

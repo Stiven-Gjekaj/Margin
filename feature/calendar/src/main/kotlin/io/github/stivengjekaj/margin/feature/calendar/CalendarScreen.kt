@@ -70,7 +70,7 @@ fun CalendarScreen(
     onOpenInbox: () -> Unit,
     modifier: Modifier = Modifier,
     startAt: Long? = null,
-    detailExtras: DetailExtras? = null,
+    detailExtras: DetailExtras? = ReminderExtras,
     viewModel: CalendarViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -283,11 +283,12 @@ private fun AgendaView(state: CalendarUiState, vm: CalendarViewModel) {
         return
     }
     val today = LocalDate.now()
+    val todayLabel = stringResource(R.string.cal_today)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         groups.forEach { (day, list) ->
             item(key = "h$day") {
                 Text(
-                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())) + if (day == today) " · " else "",
+                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())) + if (day == today) " · $todayLabel" else "",
                     style = Margin.type.label,
                     color = if (day == today) Margin.colors.accent else Margin.colors.primary,
                     modifier = Modifier.padding(start = Margin.spacing.lg, top = Margin.spacing.lg, bottom = Margin.spacing.xs).semantics { heading() }

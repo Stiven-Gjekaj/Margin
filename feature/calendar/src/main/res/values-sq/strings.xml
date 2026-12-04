@@ -51,4 +51,18 @@
     <string name="inbox_hint">Rrëshqit djathtas për të konfirmuar. Rrëshqit majtas për ta hequr.</string>
     <string name="inbox_suggestion">Besueshmëri e ulët</string>
     <string name="inbox_plan">Plan</string>
+    <string name="rem_title">Kujtesat</string>
+    <string name="rem_none">Pa kujtesë</string>
+    <string name="rem_at_time">Në orën e planit</string>
+    <string name="rem_before_15">15 minuta para</string>
+    <string name="rem_before_60">1 orë para</string>
+    <string name="rem_before_day">1 ditë para</string>
+    <string name="rem_morning">Në mëngjesin e ditës</string>
+    <string name="rem_minutes_before">%1$d minuta para</string>
+    <string name="rem_remove">Hiq kujtesën</string>
+    <string name="rem_add">Shto një kujtesë</string>
+    <string name="rem_inexact">Sistemi nuk lejon alarme të sakta. Kujtesat mund të vonohen disa minuta.</string>
+    <string name="rem_allow_exact">Lejo alarmet e sakta</string>
+    <string name="rem_no_notifications">Njoftimet janë të fikura për këtë aplikacion, prandaj kujtesat nuk shfaqen.</string>
+    <string name="rem_at">Në %1$s</string>
 </resources>
