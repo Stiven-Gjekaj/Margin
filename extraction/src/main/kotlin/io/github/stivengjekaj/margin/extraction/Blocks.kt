@@ -11,7 +11,7 @@ data class TextBlock(
     val start: Int,
     val end: Int,
     val text: String,
-    val kind: BlockKind,
+    val kind: BlockKind
 )
 
 /** Splits Markdown into blocks. It is a small line scanner. It does not build a full syntax tree. */
@@ -68,18 +68,22 @@ object BlockSplitter {
                     blockStart = pos
                     blockKind = BlockKind.CODE
                 }
+
                 line.isBlank() -> close(pos)
+
                 heading.containsMatchIn(line) -> {
                     close(pos)
                     blockStart = pos
                     blockKind = BlockKind.HEADING
                     close(lineEnd)
                 }
+
                 task.containsMatchIn(line) || listItem.containsMatchIn(line) -> {
                     close(pos)
                     blockStart = pos
                     blockKind = if (task.containsMatchIn(line)) BlockKind.TASK else BlockKind.LIST_ITEM
                 }
+
                 line.trimStart().startsWith(">") -> {
                     if (blockStart < 0 || blockKind != BlockKind.QUOTE) {
                         close(pos)
@@ -87,6 +91,7 @@ object BlockSplitter {
                         blockKind = BlockKind.QUOTE
                     }
                 }
+
                 line.trimStart().startsWith("|") -> {
                     if (blockStart < 0 || blockKind != BlockKind.TABLE) {
                         close(pos)
@@ -94,6 +99,7 @@ object BlockSplitter {
                         blockKind = BlockKind.TABLE
                     }
                 }
+
                 else -> {
                     // A line that continues a paragraph or a list item.
                     if (blockStart < 0) {

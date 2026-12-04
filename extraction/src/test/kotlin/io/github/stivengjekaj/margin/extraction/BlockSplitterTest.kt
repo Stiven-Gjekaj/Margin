@@ -38,9 +38,9 @@ class BlockSplitterTest {
                 BlockKind.TASK,
                 BlockKind.CODE,
                 BlockKind.QUOTE,
-                BlockKind.PARAGRAPH,
+                BlockKind.PARAGRAPH
             ),
-            blocks.map { it.kind },
+            blocks.map { it.kind }
         )
         assertEquals("First line\ncontinues here.", blocks[2].text)
         assertEquals("- [ ] task two\n  more of task two", blocks[4].text)
