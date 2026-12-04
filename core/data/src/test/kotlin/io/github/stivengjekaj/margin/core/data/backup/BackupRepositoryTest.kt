@@ -71,17 +71,22 @@ class BackupRepositoryTest {
         val m = a.db.mentions().forNote("a.md").single()
         a.db.mentions().upsert(m.copy(status = MentionStatus.CONFIRMED.name, userTitle = "Dentist", updatedAt = now))
         a.db.reminders().insert(ReminderEntity(mentionId = m.id, minutesBefore = 30, digest = false, triggerAt = 0))
-        a.settings.update { it.copy(showSystemCalendars = true) }
+        a.settings.update { it.copy(showSystemCalendars = true, notesRootUri = "content://a", hiddenSystemCalendarIds = setOf(7L), appIconAlias = "ink") }
         a.themes.save(ThemePresets.all.first().copy(id = "user_test", name = "Mine"))
         val text = a.backup.export(now)
 
         val b = Install("b", root)
         b.indexer.scan(b.store)
+        b.settings.update { it.copy(notesRootUri = "content://b", appIconAlias = "default") }
         val report = b.backup.restore(text, now)
 
         assertEquals(1, report.corrections)
         assertEquals(1, report.themes)
-        assertTrue(b.settings.current().showSystemCalendars)
+        val s = b.settings.current()
+        assertTrue(s.showSystemCalendars)
+        assertEquals("The folder of this device stays", "content://b", s.notesRootUri)
+        assertEquals(emptySet<Long>(), s.hiddenSystemCalendarIds)
+        assertEquals("default", s.appIconAlias)
         val after = b.db.mentions().forNote("a.md")
         assertEquals("One mention, joined with the restored correction: $after", 1, after.size)
         val joined = after.single()

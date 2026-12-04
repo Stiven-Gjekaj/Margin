@@ -40,10 +40,21 @@ class SettingsRepository internal constructor(private val store: DataStore<Prefe
     /** The settings as JSON, for backup. */
     suspend fun exportJson(): String = json.encodeToString(AppSettings.serializer(), current())
 
-    /** Restores settings from a backup. The notes folder of this device stays the same. */
+    /**
+     * Restores settings from a backup. The values that belong to this device stay the same:
+     * the notes folder, the onboarding state, the device calendar ids, the launcher icon and the index version.
+     */
     suspend fun importJson(text: String) {
         val incoming = json.decodeFromString(AppSettings.serializer(), text)
-        update { now -> incoming.copy(notesRootUri = now.notesRootUri, onboardingDone = now.onboardingDone) }
+        update { now ->
+            incoming.copy(
+                notesRootUri = now.notesRootUri,
+                onboardingDone = now.onboardingDone,
+                hiddenSystemCalendarIds = now.hiddenSystemCalendarIds,
+                appIconAlias = now.appIconAlias,
+                extractionVersion = now.extractionVersion
+            )
+        }
     }
 
     private fun decode(text: String): AppSettings = runCatching {
