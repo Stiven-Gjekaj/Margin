@@ -100,32 +100,69 @@ private fun angledGradient(colors: List<Color>, angle: Float): Brush {
     )
 }
 
+/** A background picture: a still image, or an animated GIF or WebP on Android 9 and newer. */
+private sealed interface Picture {
+    data class Still(val bitmap: ImageBitmap) : Picture
+
+    data class Moving(val painter: DrawablePainter) : Picture
+}
+
 @Composable
 private fun ImageLayer(spec: BackgroundSpec) {
     val dir = LocalBackgroundDir.current
     val file = spec.imageFile?.let { name -> dir?.let { File(it, name) } }
-    val bitmap by produceState<ImageBitmap?>(null, file) {
+    val picture by produceState<Picture?>(null, file) {
         value = if (file != null && file.isFile) {
-            withContext(Dispatchers.IO) { runCatching { decodeScaled(file) }.getOrNull() }
+            withContext(Dispatchers.IO) { runCatching { decodePicture(file) }.getOrNull() }
         } else {
             null
         }
     }
     val tilt = if (spec.parallax) rememberTilt() else Offset.Zero
-    bitmap?.let { img ->
-        var m = Modifier.fillMaxSize().graphicsLayer {
-            // The image moves a little against the tilt of the phone, like a launcher wallpaper.
-            translationX = -tilt.x * size.width * 0.04f
-            translationY = -tilt.y * size.height * 0.04f
-            if (spec.parallax) {
-                scaleX = 1.1f
-                scaleY = 1.1f
-            }
+    val canAnimate = rememberCanAnimate()
+    val p = picture ?: return
+    var m = Modifier.fillMaxSize().graphicsLayer {
+        // The image moves a little against the tilt of the phone, like a launcher wallpaper.
+        translationX = -tilt.x * size.width * 0.04f
+        translationY = -tilt.y * size.height * 0.04f
+        if (spec.parallax) {
+            scaleX = 1.1f
+            scaleY = 1.1f
         }
-        // Blur needs Android 12. Older devices show the image without blur.
-        if (spec.blurDp > 0f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) m = m.blur(spec.blurDp.coerceAtMost(40f).dp)
-        Image(bitmap = img, contentDescription = null, modifier = m, contentScale = ContentScale.Crop)
     }
+    // Blur needs Android 12. Older devices show the image without blur.
+    if (spec.blurDp > 0f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) m = m.blur(spec.blurDp.coerceAtMost(40f).dp)
+    when (p) {
+        is Picture.Still -> Image(bitmap = p.bitmap, contentDescription = null, modifier = m, contentScale = ContentScale.Crop)
+
+        is Picture.Moving -> {
+            androidx.compose.runtime.DisposableEffect(p, canAnimate) {
+                val d = p.painter.drawable as? android.graphics.drawable.Animatable
+                if (canAnimate) d?.start() else d?.stop()
+                onDispose { d?.stop() }
+            }
+            Image(painter = p.painter, contentDescription = null, modifier = m, contentScale = ContentScale.Crop)
+        }
+    }
+}
+
+/** Decodes the file. An animated file gives a moving picture on Android 9 and newer, and its first frame on older versions. */
+private fun decodePicture(file: File): Picture? {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val source = android.graphics.ImageDecoder.createSource(file)
+        val drawable = android.graphics.ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
+            // The same size limit as a still image: the long side is 2048 pixels or less.
+            var w = info.size.width
+            var h = info.size.height
+            while (maxOf(w, h) > 2048) {
+                w /= 2
+                h /= 2
+            }
+            decoder.setTargetSize(w, h)
+        }
+        if (drawable is android.graphics.drawable.AnimatedImageDrawable) return Picture.Moving(DrawablePainter(drawable))
+    }
+    return decodeScaled(file)?.let { Picture.Still(it) }
 }
 
 /** The tilt of the phone, from -1 to 1 on each axis, from the gravity sensor. */
