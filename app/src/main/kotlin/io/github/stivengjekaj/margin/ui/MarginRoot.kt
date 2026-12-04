@@ -30,7 +30,7 @@ fun MarginRoot(openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {},
     androidx.activity.compose.ReportDrawn()
     val spec = s.themes.pick(isSystemInDarkTheme())
     // The status bar and navigation bar icons follow the brightness of the theme, not of the system.
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     LaunchedEffect(spec.isDark, activity) {
         val transparent = android.graphics.Color.TRANSPARENT
         val style = if (spec.isDark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
