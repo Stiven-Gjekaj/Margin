@@ -4,6 +4,8 @@
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
     <style name="Theme.Margin.Splash" parent="Theme.SplashScreen">
+        <!-- The mark has dark strokes, so the splash screen keeps the light icon color in the dark mode. -->
+        <item name="windowSplashScreenBackground">@color/ic_bg_default</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.Margin</item>
     </style>
