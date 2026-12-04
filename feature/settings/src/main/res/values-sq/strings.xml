@@ -210,4 +210,14 @@
     <string name="bk_restore_go">Rikthe</string>
     <string name="bk_restored">Kopja rezervë u rikthye. Korrigjime të reja datash: %1$s. Tema: %2$s.</string>
     <string name="bk_restore_failed">Aplikacioni nuk mund ta lexojë këtë skedar.</string>
+    <string name="ab_title">Rreth dhe privatësia</string>
+    <string name="ab_sub">Versioni, privatësia dhe licencat</string>
+    <string name="ab_app_name">Margin</string>
+    <string name="ab_version">Versioni %1$s</string>
+    <string name="ab_tagline">Shënime në skedarë të thjeshtë Markdown. Një kalendar që e bëjnë datat e shënimeve të tua.</string>
+    <string name="ab_privacy">Privatësia</string>
+    <string name="ab_privacy_text">Margin nuk ka llogari, analitikë apo reklama. Shënimet qëndrojnë në dosjen që zgjedh ti. Indeksi, cilësimet dhe kujtesat qëndrojnë në këtë pajisje. Aplikacioni përdor rrjetin vetëm për një gjë: aplikacioni mund të shkarkojë nga Google modelin ML Kit për njohjen e datave. Modeli pastaj punon në këtë pajisje. Asnjë tekst shënimi nuk shkon në një server. Nëse aktivizon kalendarët e pajisjes, aplikacioni i lexon dhe nuk shkruan kurrë në to.</string>
+    <string name="ab_libraries">Libraritë</string>
+    <string name="ab_fonts">Shkronjat</string>
+    <string name="ab_close">Mbyll</string>
 </resources>
