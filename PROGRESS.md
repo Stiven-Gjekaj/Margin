@@ -227,3 +227,46 @@ Evidence:
     file.
   - "Show device calendars" asked for READ_CALENDAR. After Allow, the menu
     said "Hide device calendars".
+
+## Phase 5: Reminders
+
+Plan:
+1. Reminder rows in Room (user data), with "at the time", "N minutes
+   before" and "morning of the day".
+2. AlarmManager: exact alarms when allowed, inexact alarms with a notice in
+   the app when not.
+3. Notifications with "Open" (opens the note at the date) and "Done"
+   (confirms the entry).
+4. Set all alarms again after boot, time change, zone change, app update,
+   and after the dates of entries change.
+5. Morning digest (off by default).
+6. A guide against aggressive battery savers.
+
+Decisions:
+- D26. Android 13 and newer: `USE_EXACT_ALARM` (allowed for calendar apps,
+  and there is no Play review here, see D1). Android 12 and 12L:
+  `SCHEDULE_EXACT_ALARM` with `maxSdkVersion="32"`; when the user has not
+  allowed it, the app uses inexact alarms and shows a notice with a button
+  to the system setting. Android 11 and older: exact alarms always work.
+- D27. A "before" reminder of an all-day entry counts from 09:00 of that day.
+- D28. The app asks for POST_NOTIFICATIONS only when the user adds the first
+  reminder.
+- D29. The battery guide shows short steps per maker and a link to
+  dontkillmyapp.com. The app opens the link in the browser. It does not read
+  the site.
+
+Status: done.
+
+Evidence:
+- `./gradlew ... testDebugUnitTest`: 519 tests, 0 failures. New: reminder
+  time math (before a timed entry, all-day entry, morning of, across the
+  summer time change, next digest).
+- On the emulator:
+  - A note with "Stretch break today at 02:47". In the detail sheet, "At the
+    time" asked for the notification permission. After Allow,
+    `dumpsys alarm` showed an RTC_WAKEUP alarm for 02:47:00 with
+    `exactAllowReason=policy_permission`.
+  - The app was reinstalled at 02:45:56. The alarm was still set.
+  - At 02:47:04 `dumpsys notification` showed the notification on the
+    "reminders" channel with the title "Stretch break".
+  - A tap on the notification opened the note with the cursor at the date.
