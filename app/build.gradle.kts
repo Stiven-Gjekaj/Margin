@@ -49,6 +49,16 @@ android {
         }
     }
 
+    // One APK per processor type, and one universal APK. Most phones need the arm64-v8a APK.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
+    }
+
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
