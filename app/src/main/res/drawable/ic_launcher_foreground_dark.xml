@@ -1,7 +1,11 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#2D2F33" android:pathData="M34,28h40a4,4 0 0 1 4,4v44a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-44a4,4 0 0 1 4,-4z"/>
-    <path android:fillColor="#FB923C" android:pathData="M42,28h3v52h-3z"/>
-    <path android:fillColor="#9DB5F0" android:pathData="M50,40h20v3h-20z M50,50h20v3h-20z M50,60h14v3h-14z"/>
+    <!-- The mark of Margin. All of it is inside the 66 dp safe zone. -->
+    <!-- The margin rule. It is also the left stem of the letter M. -->
+    <path android:fillColor="#FB923C" android:pathData="M39,25h6v58h-6z"/>
+    <!-- The other strokes of the letter M. -->
+    <path android:fillColor="#F4EFE4" android:pathData="M45,36h3.55L60,57.75 71.45,36H81v36h-6V43.5L60,72 45,43.5z"/>
+    <!-- One calendar day in the margin. -->
+    <path android:fillColor="#9DB5F0" android:pathData="M25.5,50h5a1.5,1.5 0 0 1 1.5,1.5v5a1.5,1.5 0 0 1 -1.5,1.5h-5a1.5,1.5 0 0 1 -1.5,-1.5v-5a1.5,1.5 0 0 1 1.5,-1.5z"/>
 </vector>

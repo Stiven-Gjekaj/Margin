@@ -1,5 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#000000" android:pathData="M42,28h3v52h-3z M50,40h20v3h-20z M50,50h20v3h-20z M50,60h14v3h-14z"/>
+    <!-- The mark of Margin in one color. The launcher gives it the color of the wallpaper. -->
+    <path android:fillColor="#000000" android:pathData="M39,25h6v58h-6z M45,36h3.55L60,57.75 71.45,36H81v36h-6V43.5L60,72 45,43.5z M25.5,50h5a1.5,1.5 0 0 1 1.5,1.5v5a1.5,1.5 0 0 1 -1.5,1.5h-5a1.5,1.5 0 0 1 -1.5,-1.5v-5a1.5,1.5 0 0 1 1.5,-1.5z"/>
 </vector>
