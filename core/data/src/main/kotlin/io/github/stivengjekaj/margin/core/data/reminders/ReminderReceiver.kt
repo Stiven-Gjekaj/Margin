@@ -83,7 +83,11 @@ class ReminderReceiver : BroadcastReceiver() {
             .setContentIntent(openIntent(context, m.notePath, m.spanStart, m.id.toInt()))
             .addAction(0, context.getString(R.string.reminder_done), done)
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(m.id.toInt(), n) }
+        try {
+            NotificationManagerCompat.from(context).notify(m.id.toInt(), n)
+        } catch (_: SecurityException) {
+            // The user took the notification permission away after canNotify() ran.
+        }
     }
 
     private suspend fun digest(context: Context) {
@@ -103,7 +107,11 @@ class ReminderReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .setContentIntent(openIntent(context, null, 0, 0))
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(DIGEST_NOTIFICATION, n) }
+        try {
+            NotificationManagerCompat.from(context).notify(DIGEST_NOTIFICATION, n)
+        } catch (_: SecurityException) {
+            // The user took the notification permission away after canNotify() ran.
+        }
     }
 
     private suspend fun done(context: Context, mentionId: Long) {
