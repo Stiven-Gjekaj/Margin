@@ -1,0 +1,489 @@
+{
+  "code": "en",
+  "months": {
+    "1": [
+      "january",
+      "jan",
+      "jan."
+    ],
+    "2": [
+      "february",
+      "feb",
+      "feb."
+    ],
+    "3": [
+      "march",
+      "mar",
+      "mar."
+    ],
+    "4": [
+      "april",
+      "apr",
+      "apr."
+    ],
+    "5": [
+      "may"
+    ],
+    "6": [
+      "june",
+      "jun",
+      "jun."
+    ],
+    "7": [
+      "july",
+      "jul",
+      "jul."
+    ],
+    "8": [
+      "august",
+      "aug",
+      "aug."
+    ],
+    "9": [
+      "september",
+      "sept",
+      "sept.",
+      "sep",
+      "sep."
+    ],
+    "10": [
+      "october",
+      "oct",
+      "oct."
+    ],
+    "11": [
+      "november",
+      "nov",
+      "nov."
+    ],
+    "12": [
+      "december",
+      "dec",
+      "dec."
+    ]
+  },
+  "weekdays": {
+    "1": [
+      "monday",
+      "mon",
+      "mon."
+    ],
+    "2": [
+      "tuesday",
+      "tues",
+      "tue",
+      "tue."
+    ],
+    "3": [
+      "wednesday",
+      "wed",
+      "wed."
+    ],
+    "4": [
+      "thursday",
+      "thurs",
+      "thur",
+      "thu",
+      "thu."
+    ],
+    "5": [
+      "friday",
+      "fri",
+      "fri."
+    ],
+    "6": [
+      "saturday",
+      "sat",
+      "sat."
+    ],
+    "7": [
+      "sunday",
+      "sun",
+      "sun."
+    ]
+  },
+  "relativeDays": {
+    "today": 0,
+    "tonight": 0,
+    "tomorrow": 1,
+    "tmrw": 1,
+    "tmr": 1,
+    "yesterday": -1,
+    "the day after tomorrow": 2,
+    "day after tomorrow": 2,
+    "the day before yesterday": -2,
+    "day before yesterday": -2
+  },
+  "eveningWords": [
+    "tonight"
+  ],
+  "units": {
+    "day": [
+      "days",
+      "day"
+    ],
+    "week": [
+      "weeks",
+      "week",
+      "wks",
+      "wk"
+    ],
+    "month": [
+      "months",
+      "month"
+    ],
+    "year": [
+      "years",
+      "year"
+    ]
+  },
+  "numbers": {
+    "a": 1,
+    "an": 1,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "a couple of": 2,
+    "couple of": 2,
+    "a few": 3
+  },
+  "dayParts": {
+    "morning": [
+      "in the morning",
+      "this morning",
+      "morning"
+    ],
+    "afternoon": [
+      "in the afternoon",
+      "this afternoon",
+      "afternoon"
+    ],
+    "evening": [
+      "in the evening",
+      "this evening",
+      "evening"
+    ],
+    "night": [
+      "at night",
+      "night"
+    ],
+    "noon": [
+      "noon",
+      "midday"
+    ],
+    "midnight": [
+      "midnight"
+    ]
+  },
+  "ordinal": "(?:st|nd|rd|th)",
+  "templates": {
+    "weekdayNext": [
+      "next {weekday}",
+      "{weekday} next week"
+    ],
+    "weekdayThis": [
+      "this coming {weekday}",
+      "this {weekday}",
+      "coming {weekday}"
+    ],
+    "weekdayLast": [
+      "last {weekday}",
+      "previous {weekday}",
+      "{weekday} last week"
+    ],
+    "weekdayBare": [
+      "on {weekday}",
+      "by {weekday}",
+      "due {weekday}",
+      "{weekdayFull}"
+    ],
+    "unitNext": [
+      "next {unit}",
+      "the following {unit}"
+    ],
+    "unitThis": [
+      "this {unit}",
+      "the current {unit}"
+    ],
+    "unitLast": [
+      "last {unit}",
+      "previous {unit}",
+      "the previous {unit}"
+    ],
+    "inN": [
+      "in {num} {unit}",
+      "within {num} {unit}"
+    ],
+    "nFromNow": [
+      "{num} {unit} from now",
+      "{num} {unit} from today"
+    ],
+    "nAgo": [
+      "{num} {unit} ago"
+    ],
+    "endOf": [
+      "by the end of the {unit}",
+      "by end of {unit}",
+      "end of the {unit}",
+      "end of {unit}",
+      "the end of the {unit}"
+    ],
+    "weekendThis": [
+      "this weekend",
+      "over the weekend",
+      "the weekend",
+      "weekend"
+    ],
+    "weekendNext": [
+      "next weekend"
+    ],
+    "weekendLast": [
+      "last weekend"
+    ],
+    "dayMonth": [
+      "{day} of {month} {year}",
+      "{day} of {month}",
+      "{day} {month} {year}",
+      "{day} {month}"
+    ],
+    "monthDay": [
+      "{month} {day}, {year}",
+      "{month} {day} {year}",
+      "{month} {day}"
+    ],
+    "dayOfMonth": [
+      "the {dayOrd}",
+      "on the {dayOrd}"
+    ],
+    "monthOnly": [
+      "in {monthFull} {year}",
+      "in {monthFull}",
+      "{monthFull} {year}"
+    ],
+    "timeAt": [
+      "at around {hour}",
+      "at {hour}",
+      "around {hour}",
+      "@ {hour}"
+    ],
+    "weekOf": [
+      "w/c {day} {month}",
+      "w/c {dayOrd}",
+      "w/c {day}",
+      "wc {dayOrd}",
+      "week commencing {day} {month}",
+      "week commencing {month} {day}",
+      "week commencing {dayOrd}",
+      "week commencing the {dayOrd}",
+      "week of {day} {month}",
+      "week of {month} {day}",
+      "week of the {dayOrd}"
+    ]
+  },
+  "prefixes": [
+    "on the",
+    "by the",
+    "the",
+    "on",
+    "by",
+    "due",
+    "before",
+    "until",
+    "till",
+    "starting",
+    "from",
+    "at",
+    "around"
+  ],
+  "dateTimeGlue": [
+    "at",
+    "@",
+    "around",
+    "from",
+    "on",
+    ",",
+    "by"
+  ],
+  "rangeStart": [
+    "from",
+    "between"
+  ],
+  "rangeJoin": [
+    "to",
+    "until",
+    "till",
+    "through",
+    "thru",
+    "and",
+    "-",
+    "–",
+    "—"
+  ],
+  "shorthand": {
+    "eod": "EOD",
+    "end of day": "EOD",
+    "end of the day": "EOD",
+    "cob": "EOD",
+    "eow": "EOW",
+    "eom": "EOM",
+    "asap": "NONE"
+  },
+  "planVerbs": [
+    "meet",
+    "meeting",
+    "call",
+    "phone",
+    "visit",
+    "go",
+    "going",
+    "pick up",
+    "drop off",
+    "due",
+    "deadline",
+    "submit",
+    "send",
+    "appointment",
+    "appt",
+    "dentist",
+    "doctor",
+    "interview",
+    "lunch",
+    "dinner",
+    "breakfast",
+    "flight",
+    "train",
+    "party",
+    "birthday",
+    "pay",
+    "renew",
+    "book",
+    "remind",
+    "reminder",
+    "deliver",
+    "finish",
+    "start",
+    "review",
+    "present",
+    "presentation",
+    "exam",
+    "test",
+    "class",
+    "lesson",
+    "practice",
+    "gym",
+    "workout",
+    "buy",
+    "return",
+    "bring",
+    "check",
+    "plan",
+    "schedule",
+    "trip",
+    "travel",
+    "leave",
+    "arrive",
+    "wedding",
+    "concert",
+    "event",
+    "sync",
+    "standup",
+    "demo",
+    "launch",
+    "ship",
+    "release",
+    "write",
+    "prepare",
+    "clean",
+    "fix",
+    "email",
+    "text",
+    "collect",
+    "order",
+    "cancel",
+    "need to",
+    "have to",
+    "must",
+    "should",
+    "will",
+    "don't forget",
+    "remember to",
+    "todo",
+    "to do"
+  ],
+  "incidentalWords": [
+    "born",
+    "died",
+    "founded",
+    "since",
+    "film",
+    "movie",
+    "album",
+    "song",
+    "book",
+    "novel",
+    "released in",
+    "published",
+    "was",
+    "were",
+    "had",
+    "happened",
+    "history",
+    "anniversary of",
+    "in the year",
+    "century",
+    "era",
+    "ago",
+    "used to",
+    "remember when"
+  ],
+  "imperativeVerbs": [
+    "call",
+    "meet",
+    "send",
+    "submit",
+    "buy",
+    "pay",
+    "book",
+    "email",
+    "text",
+    "visit",
+    "go",
+    "pick",
+    "drop",
+    "bring",
+    "renew",
+    "finish",
+    "start",
+    "review",
+    "prepare",
+    "clean",
+    "fix",
+    "remind",
+    "check",
+    "order",
+    "cancel",
+    "return",
+    "write"
+  ],
+  "todayPhrases": [
+    "this morning",
+    "this afternoon",
+    "this evening"
+  ],
+  "weekPrefixes": [
+    "w/c",
+    "wc",
+    "week commencing",
+    "week of",
+    "the week of"
+  ]
+}

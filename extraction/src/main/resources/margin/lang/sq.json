@@ -1,0 +1,633 @@
+{
+  "code": "sq",
+  "months": {
+    "1": [
+      "janarit",
+      "janar",
+      "jan"
+    ],
+    "2": [
+      "shkurtit",
+      "shkurt",
+      "shk"
+    ],
+    "3": [
+      "marsit",
+      "mars"
+    ],
+    "4": [
+      "prillit",
+      "prill",
+      "pri"
+    ],
+    "5": [
+      "majit",
+      "maj"
+    ],
+    "6": [
+      "qershorit",
+      "qershor",
+      "qer"
+    ],
+    "7": [
+      "korrikut",
+      "korrik",
+      "kor"
+    ],
+    "8": [
+      "gushtit",
+      "gusht",
+      "gus"
+    ],
+    "9": [
+      "shtatorit",
+      "shtator",
+      "sht"
+    ],
+    "10": [
+      "tetorit",
+      "tetor",
+      "tet"
+    ],
+    "11": [
+      "nëntorit",
+      "nentorit",
+      "nëntor",
+      "nentor",
+      "nën"
+    ],
+    "12": [
+      "dhjetorit",
+      "dhjetor",
+      "dhj"
+    ]
+  },
+  "weekdays": {
+    "1": [
+      "së hënës",
+      "të hënës",
+      "të hënën",
+      "te henen",
+      "e hënë",
+      "e hene",
+      "të hënë",
+      "hënën",
+      "henen",
+      "e hëna",
+      "hëna",
+      "hene"
+    ],
+    "2": [
+      "së martës",
+      "të martës",
+      "të martën",
+      "te marten",
+      "e martë",
+      "e marte",
+      "të martë",
+      "martën",
+      "marten",
+      "e marta",
+      "marta"
+    ],
+    "3": [
+      "së mërkurës",
+      "të mërkurës",
+      "të mërkurën",
+      "te merkuren",
+      "e mërkurë",
+      "e merkure",
+      "të mërkurë",
+      "mërkurën",
+      "merkuren",
+      "e mërkura",
+      "mërkura",
+      "merkure"
+    ],
+    "4": [
+      "së enjtes",
+      "të enjtes",
+      "të enjten",
+      "te enjten",
+      "e enjte",
+      "të enjte",
+      "enjten",
+      "e enjtja",
+      "enjtja",
+      "enjte"
+    ],
+    "5": [
+      "së premtes",
+      "të premtes",
+      "të premten",
+      "te premten",
+      "e premte",
+      "të premte",
+      "premten",
+      "e premtja",
+      "premtja",
+      "premte"
+    ],
+    "6": [
+      "së shtunës",
+      "të shtunës",
+      "të shtunën",
+      "te shtunen",
+      "e shtunë",
+      "e shtune",
+      "të shtunë",
+      "shtunën",
+      "shtunen",
+      "e shtuna",
+      "shtuna"
+    ],
+    "7": [
+      "së dielës",
+      "të dielës",
+      "të dielën",
+      "te dielen",
+      "e diel",
+      "të diel",
+      "dielën",
+      "dielen",
+      "e diela",
+      "diela"
+    ]
+  },
+  "relativeDays": {
+    "sot": 0,
+    "sonte": 0,
+    "nesër": 1,
+    "neser": 1,
+    "nesr": 1,
+    "pasnesër": 2,
+    "pasneser": 2,
+    "pas nesër": 2,
+    "dje": -1,
+    "pardje": -2
+  },
+  "eveningWords": [
+    "sonte"
+  ],
+  "units": {
+    "day": [
+      "ditësh",
+      "ditesh",
+      "ditëve",
+      "diteve",
+      "ditën",
+      "diten",
+      "ditë",
+      "dite",
+      "dita"
+    ],
+    "week": [
+      "javësh",
+      "javesh",
+      "javëve",
+      "javeve",
+      "javës",
+      "javes",
+      "javën",
+      "javen",
+      "javët",
+      "javet",
+      "javë",
+      "jave",
+      "java"
+    ],
+    "month": [
+      "muajsh",
+      "muajve",
+      "muajit",
+      "muajin",
+      "muajt",
+      "muaj"
+    ],
+    "year": [
+      "vitesh",
+      "viteve",
+      "vitit",
+      "vitin",
+      "vjet",
+      "vite",
+      "vit"
+    ]
+  },
+  "numbers": {
+    "një": 1,
+    "nje": 1,
+    "dy": 2,
+    "tre": 3,
+    "tri": 3,
+    "katër": 4,
+    "kater": 4,
+    "pesë": 5,
+    "pese": 5,
+    "gjashtë": 6,
+    "gjashte": 6,
+    "shtatë": 7,
+    "shtate": 7,
+    "tetë": 8,
+    "tete": 8,
+    "nëntë": 9,
+    "nente": 9,
+    "dhjetë": 10,
+    "dhjete": 10,
+    "disa": 3
+  },
+  "dayParts": {
+    "morning": [
+      "në mëngjes",
+      "ne mengjes",
+      "të mëngjesit",
+      "e mëngjesit",
+      "e mengjesit",
+      "mëngjesin",
+      "mengjesin",
+      "mëngjes",
+      "mengjes",
+      "paradite"
+    ],
+    "afternoon": [
+      "pasdite",
+      "pasditen",
+      "e pasdites",
+      "të pasdites",
+      "pas dreke",
+      "mbasdite"
+    ],
+    "evening": [
+      "në mbrëmje",
+      "ne mbremje",
+      "e mbrëmjes",
+      "të mbrëmjes",
+      "e mbremjes",
+      "mbrëmjen",
+      "mbremjen",
+      "mbrëmje",
+      "mbremje"
+    ],
+    "night": [
+      "e natës",
+      "të natës",
+      "e nates",
+      "natën",
+      "naten",
+      "natë"
+    ],
+    "noon": [
+      "në mesditë",
+      "mesditë",
+      "mesdite"
+    ],
+    "midnight": [
+      "në mesnatë",
+      "mesnatë",
+      "mesnate"
+    ]
+  },
+  "ordinal": "(?:-?të|-?te|\\.)",
+  "templates": {
+    "weekdayNext": [
+      "{weekday} e ardhshme",
+      "{weekday} e ardhshëm",
+      "{weekday} tjetër",
+      "{weekday} tjeter",
+      "{weekday} që vjen",
+      "{weekday} qe vjen",
+      "{weekday} e javës tjetër",
+      "{weekday} e javes tjeter",
+      "{weekday} e javës që vjen"
+    ],
+    "weekdayThis": [
+      "këtë {weekday}",
+      "kete {weekday}",
+      "{weekday} e kësaj jave",
+      "{weekday} e kesaj jave"
+    ],
+    "weekdayLast": [
+      "{weekday} e kaluar",
+      "{weekday} e shkuar",
+      "{weekday} që shkoi",
+      "{weekday} qe shkoi",
+      "{weekday} e javës së kaluar",
+      "{weekday} e javes se kaluar"
+    ],
+    "weekdayBare": [
+      "{weekdayFull}"
+    ],
+    "unitNext": [
+      "{unit} e ardhshme",
+      "{unit} e ardhshëm",
+      "{unit} e ardhshem",
+      "{unit} tjetër",
+      "{unit} tjeter",
+      "{unit} që vjen",
+      "{unit} qe vjen"
+    ],
+    "unitThis": [
+      "këtë {unit}",
+      "kete {unit}",
+      "{unit} e tanishme",
+      "këtë {unit}"
+    ],
+    "unitLast": [
+      "{unit} e kaluar",
+      "{unit} e kaluar",
+      "{unit} të kaluar",
+      "{unit} që shkoi",
+      "{unit} qe shkoi",
+      "{unit} e shkuar"
+    ],
+    "inN": [
+      "pas {num} {unit}",
+      "brenda {num} {unit}",
+      "për {num} {unit}",
+      "per {num} {unit}",
+      "mbas {num} {unit}"
+    ],
+    "nFromNow": [
+      "{num} {unit} nga sot",
+      "{num} {unit} nga tani"
+    ],
+    "nAgo": [
+      "para {num} {unit}",
+      "{num} {unit} më parë",
+      "{num} {unit} me pare",
+      "{num} {unit} përpara"
+    ],
+    "endOf": [
+      "në fund të {unit}",
+      "ne fund te {unit}",
+      "deri në fund të {unit}",
+      "fund të {unit}",
+      "fund te {unit}",
+      "fundi i {unit}",
+      "në fundin e {unit}"
+    ],
+    "weekendThis": [
+      "këtë fundjavë",
+      "kete fundjave",
+      "në fundjavë",
+      "ne fundjave",
+      "fundjavën",
+      "fundjaven",
+      "fundjavë",
+      "fundjave"
+    ],
+    "weekendNext": [
+      "fundjavën e ardhshme",
+      "fundjaven e ardhshme",
+      "fundjavën tjetër",
+      "fundjaven tjeter",
+      "fundjavën që vjen"
+    ],
+    "weekendLast": [
+      "fundjavën e kaluar",
+      "fundjaven e kaluar",
+      "fundjavën që shkoi"
+    ],
+    "dayMonth": [
+      "më {day} {month} {year}",
+      "me {day} {month} {year}",
+      "më {day} {month}",
+      "me {day} {month}",
+      "{day} {month} {year}",
+      "{day} {month}"
+    ],
+    "monthDay": [],
+    "dayOfMonth": [
+      "më {dayNum}",
+      "në datën {dayNum}",
+      "ne daten {dayNum}",
+      "datën {dayNum}",
+      "daten {dayNum}"
+    ],
+    "monthOnly": [
+      "në {monthFull} {year}",
+      "ne {monthFull} {year}",
+      "në {monthFull}",
+      "ne {monthFull}",
+      "{monthFull} {year}",
+      "muajin {monthFull}"
+    ],
+    "timeAt": [
+      "në orën {hour}",
+      "ne oren {hour}",
+      "në ora {hour}",
+      "ne ora {hour}",
+      "rreth orës {hour}",
+      "rreth ores {hour}",
+      "deri në orën {hour}",
+      "deri ne oren {hour}",
+      "nga ora {hour}",
+      "ora {hour}",
+      "orën {hour}",
+      "oren {hour}",
+      "në {hourStrict}"
+    ],
+    "weekOf": [
+      "java e {day} {month}",
+      "javën e {day} {month}",
+      "javen e {day} {month}",
+      "java që fillon më {day} {month}",
+      "java qe fillon me {day} {month}"
+    ]
+  },
+  "prefixes": [
+    "më",
+    "me",
+    "deri më",
+    "deri me",
+    "deri të",
+    "deri te",
+    "deri në",
+    "deri ne",
+    "deri",
+    "afati",
+    "brenda",
+    "që",
+    "nga"
+  ],
+  "dateTimeGlue": [
+    "në orën",
+    "ne oren",
+    "në ora",
+    "ne ora",
+    "ora",
+    "rreth orës",
+    "në",
+    "ne",
+    ",",
+    "nga ora"
+  ],
+  "rangeStart": [
+    "nga",
+    "prej",
+    "që nga",
+    "qe nga"
+  ],
+  "rangeJoin": [
+    "deri në",
+    "deri ne",
+    "deri më",
+    "deri me",
+    "deri të",
+    "deri te",
+    "deri",
+    "dhe",
+    "-",
+    "–",
+    "—"
+  ],
+  "shorthand": {
+    "fund dite": "EOD",
+    "deri në fund të ditës": "EOD",
+    "fundi i ditës": "EOD",
+    "sa më shpejt": "NONE"
+  },
+  "planVerbs": [
+    "takim",
+    "takimi",
+    "takohemi",
+    "takohem",
+    "takoj",
+    "thirrje",
+    "telefono",
+    "telefonoj",
+    "merr në telefon",
+    "vizitë",
+    "vizitoj",
+    "shko",
+    "shkoj",
+    "shkojmë",
+    "afat",
+    "afati",
+    "dorëzo",
+    "dorëzoj",
+    "dorëzim",
+    "dërgo",
+    "dërgoj",
+    "dentist",
+    "doktor",
+    "mjek",
+    "intervistë",
+    "drekë",
+    "darkë",
+    "mëngjes",
+    "fluturim",
+    "aeroport",
+    "tren",
+    "festë",
+    "ditëlindje",
+    "paguaj",
+    "pagesë",
+    "rinovo",
+    "rezervo",
+    "rezervim",
+    "kujto",
+    "kujtesë",
+    "provim",
+    "test",
+    "mësim",
+    "klasë",
+    "palestër",
+    "stërvitje",
+    "bli",
+    "blej",
+    "kthe",
+    "sill",
+    "kontrollo",
+    "planifiko",
+    "udhëtim",
+    "nisem",
+    "nisemi",
+    "mbërrij",
+    "dasmë",
+    "koncert",
+    "event",
+    "mbledhje",
+    "prezantim",
+    "përfundo",
+    "fillo",
+    "shkruaj",
+    "përgatit",
+    "pastro",
+    "rregullo",
+    "porosit",
+    "anulo",
+    "duhet",
+    "do të",
+    "mos harro",
+    "kujtohu",
+    "detyrë"
+  ],
+  "incidentalWords": [
+    "lindi",
+    "lindur",
+    "u lind",
+    "vdiq",
+    "themeluar",
+    "u themelua",
+    "që nga",
+    "film",
+    "filmi",
+    "album",
+    "këngë",
+    "libër",
+    "libri",
+    "u publikua",
+    "ishte",
+    "ishin",
+    "kishte",
+    "ndodhi",
+    "histori",
+    "përvjetor",
+    "shekull",
+    "epokë",
+    "para",
+    "dikur",
+    "kujtoj kur"
+  ],
+  "imperativeVerbs": [
+    "telefono",
+    "takohu",
+    "dërgo",
+    "dorëzo",
+    "bli",
+    "paguaj",
+    "rezervo",
+    "shko",
+    "sill",
+    "kthe",
+    "rinovo",
+    "përfundo",
+    "fillo",
+    "përgatit",
+    "pastro",
+    "rregullo",
+    "kujto",
+    "kontrollo",
+    "porosit",
+    "anulo",
+    "shkruaj",
+    "mos harro",
+    "merr"
+  ],
+  "todayPhrases": [
+    "këtë mëngjes",
+    "kete mengjes",
+    "këtë pasdite",
+    "kete pasdite",
+    "këtë mbrëmje",
+    "kete mbremje"
+  ],
+  "weekPrefixes": [
+    "java e",
+    "javën e",
+    "javen e",
+    "java që fillon më",
+    "java qe fillon me"
+  ]
+}
