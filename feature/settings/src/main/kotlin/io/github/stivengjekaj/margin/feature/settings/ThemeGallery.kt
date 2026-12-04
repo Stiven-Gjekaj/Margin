@@ -46,10 +46,24 @@ internal fun ThemeGallery(vm: SettingsViewModel, themes: List<ThemeSpec>, fonts:
     }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importFrom(uri) }
 
-    Row(Modifier.padding(horizontal = Margin.spacing.lg, vertical = Margin.spacing.sm), horizontalArrangement = Arrangement.spacedBy(Margin.spacing.sm)) {
+    // A new theme starts as a copy of the theme in use, so the user changes only what they want.
+    val current = themes.firstOrNull { it.id == light } ?: themes.first()
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.padding(horizontal = Margin.spacing.lg, vertical = Margin.spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(Margin.spacing.sm)
+    ) {
+        androidx.compose.material3.Button(onClick = {
+            onEdit(current.copy(id = "", name = current.name.removeSuffix(" +") + " +"))
+        }) { Text(stringResource(R.string.th_new)) }
         OutlinedButton(onClick = { importer.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.th_import_file)) }
         OutlinedButton(onClick = { pasteOpen = true }) { Text(stringResource(R.string.th_import_text)) }
     }
+    Text(
+        stringResource(R.string.th_hint),
+        style = Margin.type.caption,
+        color = Margin.colors.textSecondary,
+        modifier = Modifier.padding(horizontal = Margin.spacing.lg)
+    )
     val presets = themes.filter { ThemePresets.byId(it.id) != null }
     val mine = themes.filter { ThemePresets.byId(it.id) == null }
     SectionHeader(stringResource(R.string.th_presets))
@@ -109,7 +123,13 @@ private fun Grid(
                             active,
                             Modifier
                                 .fillMaxWidth()
-                                .combinedClickable(role = Role.Button, onClick = { vm.apply(t) }, onLongClick = { menu = true })
+                                .combinedClickable(
+                                    role = Role.Button,
+                                    onClickLabel = stringResource(R.string.th_apply),
+                                    onClick = { vm.apply(t) },
+                                    onLongClickLabel = stringResource(R.string.th_more_actions),
+                                    onLongClick = { menu = true }
+                                )
                                 .semantics { contentDescription = t.name + if (active) ", $activeLabel" else "" }
                         )
                         DropdownMenu(menu, { menu = false }, containerColor = Margin.colors.surfaceHigh) {

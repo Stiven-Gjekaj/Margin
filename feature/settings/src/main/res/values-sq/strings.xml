@@ -221,4 +221,7 @@
     <string name="ab_fonts">Shkronjat</string>
     <string name="ab_close">Mbyll</string>
     <string name="bg_animated_hint">Një GIF ose WebP i animuar lëviz në Android 9 e më të ri. Ndalon kur kursyesi i baterisë është aktiv ose kur animacionet janë të fikura në cilësimet e sistemit.</string>
+    <string name="th_new">Temë e re</string>
+    <string name="th_hint">Prek një temë për ta përdorur. Mbaj të shtypur një temë për ta ndryshuar, ruajtur si skedar, ndarë ose fshirë. Një temë e gatshme hapet si kopje.</string>
+    <string name="th_more_actions">Shfaq veprimet e temës</string>
 </resources>

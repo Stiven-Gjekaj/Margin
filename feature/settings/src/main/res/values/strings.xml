@@ -221,4 +221,7 @@
     <string name="ab_fonts">Fonts</string>
     <string name="ab_close">Close</string>
     <string name="bg_animated_hint">A GIF or an animated WebP moves on Android 9 and newer. It stops when battery saver is on or when animations are off in the system settings.</string>
+    <string name="th_new">New theme</string>
+    <string name="th_hint">Tap a theme to use it. Touch and hold a theme to edit it, save it as a file, share it, or delete it. A ready-made theme opens as a copy.</string>
+    <string name="th_more_actions">Show the theme actions</string>
 </resources>
