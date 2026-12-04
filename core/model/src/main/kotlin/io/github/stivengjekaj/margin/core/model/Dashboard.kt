@@ -22,8 +22,8 @@ data class DashboardLayout(
         CardConfig(CardType.PINNED_NOTES),
         CardConfig(CardType.RECENT_NOTES),
         CardConfig(CardType.TAG_CLOUD, wide = true),
-        CardConfig(CardType.LAST_YEAR, wide = true),
-    ),
+        CardConfig(CardType.LAST_YEAR, wide = true)
+    )
 ) {
     fun move(from: Int, to: Int): DashboardLayout {
         if (from !in cards.indices || to !in cards.indices || from == to) return this
