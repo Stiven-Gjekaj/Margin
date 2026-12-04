@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.geometry.Offset
@@ -33,9 +34,6 @@ import kotlinx.coroutines.withContext
 
 /** The folder that holds the background images of the user. */
 val LocalBackgroundDir = compositionLocalOf<File?> { null }
-
-/** The scroll offset in pixels, for the parallax effect. */
-val LocalParallaxOffset = compositionLocalOf { 0f }
 
 enum class BackgroundMode { NOTES, CALENDAR, DASHBOARD }
 
@@ -113,10 +111,12 @@ private fun ImageLayer(spec: BackgroundSpec) {
             null
         }
     }
-    val parallax = if (spec.parallax) LocalParallaxOffset.current * 0.15f else 0f
+    val tilt = if (spec.parallax) rememberTilt() else Offset.Zero
     bitmap?.let { img ->
         var m = Modifier.fillMaxSize().graphicsLayer {
-            translationY = -parallax
+            // The image moves a little against the tilt of the phone, like a launcher wallpaper.
+            translationX = -tilt.x * size.width * 0.04f
+            translationY = -tilt.y * size.height * 0.04f
             if (spec.parallax) {
                 scaleX = 1.1f
                 scaleY = 1.1f
@@ -126,6 +126,30 @@ private fun ImageLayer(spec: BackgroundSpec) {
         if (spec.blurDp > 0f && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) m = m.blur(spec.blurDp.coerceAtMost(40f).dp)
         Image(bitmap = img, contentDescription = null, modifier = m, contentScale = ContentScale.Crop)
     }
+}
+
+/** The tilt of the phone, from -1 to 1 on each axis, from the gravity sensor. */
+@Composable
+private fun rememberTilt(): Offset {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var tilt by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Offset.Zero) }
+    androidx.compose.runtime.DisposableEffect(context) {
+        val sm = context.getSystemService(android.hardware.SensorManager::class.java)
+        val sensor = sm?.getDefaultSensor(android.hardware.Sensor.TYPE_GRAVITY)
+        val listener = object : android.hardware.SensorEventListener {
+            override fun onSensorChanged(e: android.hardware.SensorEvent) {
+                val g = android.hardware.SensorManager.GRAVITY_EARTH
+                val next = Offset((e.values[0] / g).coerceIn(-1f, 1f), ((e.values[1] / g) - 0.7f).coerceIn(-1f, 1f))
+                // A simple low-pass filter keeps the motion calm.
+                tilt = Offset(tilt.x + (next.x - tilt.x) * 0.1f, tilt.y + (next.y - tilt.y) * 0.1f)
+            }
+
+            override fun onAccuracyChanged(s: android.hardware.Sensor?, a: Int) = Unit
+        }
+        if (sensor != null) sm.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
+        onDispose { sm?.unregisterListener(listener) }
+    }
+    return tilt
 }
 
 /** Decodes the image at no more than about 2048 px on the long side, to save memory. */
