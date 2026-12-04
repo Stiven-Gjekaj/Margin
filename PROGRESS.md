@@ -373,3 +373,116 @@ Evidence:
   - The "+" of the agenda widget opened the capture sheet. "Water plants at
     6pm" went to `Daily/2026-12-04.md`, and the agenda widget showed
     "18:00 Water plants" without a manual refresh.
+
+## Phase 8: Polish
+
+Plan:
+1. Backup and restore of settings, themes, date corrections, reminders and
+   the dashboard layout in one JSON file.
+2. An About and privacy page with the version, the privacy text and the
+   licenses.
+3. Onboarding: welcome, notes folder, optional ML Kit model, theme, sample
+   notes.
+4. Accessibility: 200% font scale, 48 dp targets, TalkBack labels.
+5. Localization check for English and Albanian.
+6. Tablet and foldable layout: the note list and the open note side by side.
+7. Cold start under 1.2 s, measured on a release build.
+8. Compose UI tests for the shared components.
+
+Decisions:
+- D39. A restore merges each date correction into the mention with the same
+  date words in the same note. A correction for a note that is not indexed
+  waits as a "not present" mention until a scan finds its words. A restore
+  keeps the values that belong to the device: the notes folder, the
+  onboarding state, the device calendar ids, the launcher icon and the index
+  version.
+- D40. ML Kit gives no download percentage. Onboarding shows an indeterminate
+  progress bar, a ready state, and a "Try again" button after a failure. The
+  rule parser works with no download, so the model is optional.
+- D41. A date inside inline code (`` `next Friday` ``) is literal text, so the
+  pipeline skips it. Code blocks were skipped before. The extraction version
+  is now 5, so all notes are scanned again once.
+- D42. The month grid and the calendar mode bar limit the font scale to 1.3.
+  Their cells have a fixed size. All other text follows the system scale.
+- D43. No app-specific baseline profile. The release build includes the
+  profiles that Compose and the other libraries ship. The measured cold start
+  is far below the target (see the evidence), so a benchmark module does not
+  pay for its cost now.
+- D44. On a screen of 840 dp or wider, the Notes tab shows the list and the
+  open note side by side. The detail pane has its own back stack.
+- D45. Predictive back: the manifest sets `enableOnBackInvokedCallback`, and
+  all back handling uses Compose `BackHandler` or the navigation back stack.
+
+Status: done.
+
+Evidence:
+- Unit tests: 535, 0 failures (new: backup round trip on a second install,
+  restore twice, device values kept; sample notes in English and Albanian
+  give the expected plan dates and no welcome-note dates; inline code;
+  Compose UI tests for the capped font scale, the empty state, the list item
+  semantics and "Just now"). `ktlintCheck check` passes, with Android lint in
+  all modules.
+- Lint found real faults: a notification call with no SecurityException
+  handling, locale and string reads that do not follow a language change, and
+  a context cast to an activity. All are fixed.
+- On the emulator:
+  - Backup: the file saved to Documents (5702 bytes). A restore asked for
+    confirmation and reported the result.
+  - About: the version, the privacy text, the libraries and the eight font
+    licenses. A tap on Inter showed its OFL text.
+  - Onboarding after `pm clear`: welcome, folder (the first try ended
+    onboarding when the folder was set; the root now decides one time),
+    model ("ready", because the emulator had the model), theme grid with a
+    live preview (Fjord), then three sample notes. The dashboard showed
+    "Call the dentist" tomorrow, "Pay the rent" in five days, "Team lunch"
+    next Friday and the book club in two weeks. The first version also showed
+    the example phrases of the welcome note; D41 fixed that.
+  - 200% font scale: the month grid showed one digit of each two-digit day,
+    and the mode bar cut its labels. Fixed with D42. Two dashboard rows were
+    44 dp; now 48 dp. A scan of the clickable nodes on five screens found no
+    node without a label.
+  - Albanian (`cmd locale set-app-locales`): dashboard, calendar and settings
+    in Albanian. No string is missing a translation in any module.
+  - Wide screen (`wm size 2400x1600`): rail, note list and editor side by
+    side. Back closed the note and showed "No note is open".
+  - Cold start of the release build, `am start -W` after `force-stop`, with
+    `ReportDrawn`: 216, 257, 259, 380, 398 and 460 ms. The first start after
+    an install was 853 ms. This is an emulator on a fast Mac. A slow phone
+    can take longer.
+
+Open items:
+- The downloading and the failed states of the model step were not seen on
+  the device, because the model was already present.
+- Icon pack, font import and background import were not checked on the
+  device.
+- The optional on-device LLM pass of the spec is not built.
+
+## Phase 9: Release prep
+
+Plan:
+1. Release build with R8 and resource shrinking.
+2. The release key from `keystore.properties` or environment variables.
+3. One APK per processor type and one universal APK.
+4. README, install and update guide, store listing text, screenshots.
+
+Decisions:
+- D46. With no release key, the release build uses the debug key, so that
+  the APK installs. `docs/INSTALL.md` tells how to make a key and how to
+  move a phone from the debug key to the release key. The agent did not make
+  a key, because a signing key is an identity that the human must own.
+- D47. ABI splits: the arm64 APK is 10.6 MB, the universal APK is 25.2 MB.
+  Most of the size is the native ML Kit libraries for each processor type.
+- D48. The screenshots are real captures from the emulator, not preview
+  renders. They are in `docs/screenshots/`.
+
+Status: done.
+
+Evidence:
+- `./gradlew :app:assembleRelease` makes four APKs: arm64-v8a 10,642,026
+  bytes, armeabi-v7a 8,843,734, x86_64 11,638,910, universal 25,222,292.
+- The arm64 release APK on the emulator: calendar, detail sheet, editor,
+  theme gallery, backup save and the agenda widget worked. A reminder set an
+  exact alarm for 09:45, 15 minutes before a 10:00 entry. The log showed no
+  crash.
+- `ktlintCheck check testDebugUnitTest :extraction:test :core:model:test
+  assembleDebug`: pass, 535 tests, 0 failures.
