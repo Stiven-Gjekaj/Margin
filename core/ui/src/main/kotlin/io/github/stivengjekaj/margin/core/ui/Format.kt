@@ -9,7 +9,8 @@ fun relativeTime(epochMs: Long, now: Long = System.currentTimeMillis()): String 
 /** A short date and time, such as "Fri 19 Mar, 15:00", in the language of the device. */
 fun formatMoment(epochMs: Long, withTime: Boolean, use24Hour: Boolean, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {
     val t = java.time.Instant.ofEpochMilli(epochMs).atZone(zone)
-    val date = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.getDefault()).format(t)
+    val pattern = if (t.year == java.time.LocalDate.now(zone).year) "EEE d MMM" else "EEE d MMM yyyy"
+    val date = java.time.format.DateTimeFormatter.ofPattern(pattern, java.util.Locale.getDefault()).format(t)
     if (!withTime) return date
     val time = java.time.format.DateTimeFormatter.ofPattern(if (use24Hour) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(t)
     return "$date, $time"

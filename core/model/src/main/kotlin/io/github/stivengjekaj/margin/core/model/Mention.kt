@@ -46,6 +46,13 @@ data class Mention(
     /** The end that the calendar shows, if any. */
     val effectiveEnd: Long? get() = if (userStart != null) userEnd else resolvedEnd
 
-    /** True when the time of day is significant. */
-    val hasTime: Boolean get() = granularity == Granularity.TIME || (granularity == Granularity.RANGE && userStart == null)
+    /** True when the time of day is significant. A range of whole days, which starts at midnight, has no time. */
+    val hasTime: Boolean
+        get() = granularity == Granularity.TIME || (granularity == Granularity.RANGE && startsAfterMidnight())
+
+    private fun startsAfterMidnight(): Boolean {
+        val zone = runCatching { java.time.ZoneId.of(zoneId) }.getOrDefault(java.time.ZoneId.systemDefault())
+        val t = java.time.Instant.ofEpochMilli(effectiveStart).atZone(zone).toLocalTime()
+        return t.hour != 0 || t.minute != 0
+    }
 }
