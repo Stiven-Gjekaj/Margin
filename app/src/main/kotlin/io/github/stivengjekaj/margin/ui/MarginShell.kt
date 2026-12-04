@@ -127,12 +127,21 @@ fun MarginShell(settings: AppSettings, openRequest: OpenRequest? = null, onOpenH
             }
         ) { padding ->
             NavHost(navController = nav, startDestination = start.route, modifier = Modifier.padding(padding)) {
-                composable<Routes.Dashboard> { MarginBackground(BackgroundMode.DASHBOARD) { DashboardScreen() } }
+                composable<Routes.Dashboard> {
+                    MarginBackground(BackgroundMode.DASHBOARD) {
+                        DashboardScreen(
+                            onOpenNote = { path, offset -> nav.navigate(Routes.Editor(path, offset)) },
+                            onOpenCalendar = { nav.goToTab(Routes.Calendar) },
+                            onOpenInbox = { nav.navigate(Routes.Inbox) },
+                            onSearchTag = { nav.navigate(Routes.Search(it)) }
+                        )
+                    }
+                }
                 composable<Routes.Notes> {
                     MarginBackground(BackgroundMode.NOTES) {
                         NotesScreen(
                             onOpenNote = { nav.navigate(Routes.Editor(it)) },
-                            onOpenSearch = { nav.navigate(Routes.Search) },
+                            onOpenSearch = { nav.navigate(Routes.Search()) },
                             onOpenTrash = { nav.navigate(Routes.Trash) }
                         )
                     }

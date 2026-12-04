@@ -6,6 +6,7 @@ import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import io.github.stivengjekaj.margin.core.data.reminders.ReminderSync
 import io.github.stivengjekaj.margin.core.data.work.IndexWorker
+import io.github.stivengjekaj.margin.widget.WidgetUpdater
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -16,10 +17,13 @@ class MarginApplication :
 
     @Inject lateinit var reminderSync: ReminderSync
 
+    @Inject lateinit var widgetUpdater: WidgetUpdater
+
     override fun onCreate() {
         super.onCreate()
         IndexWorker.schedule(this)
         reminderSync.start()
+        widgetUpdater.start()
     }
 
     override val workManagerConfiguration: Configuration

@@ -15,7 +15,8 @@ object Routes {
     /** [offset] is a character offset to open at, or -1. */
     @Serializable data class Editor(val path: String, val offset: Int = -1)
 
-    @Serializable data object Search
+    /** [query] fills the search field, for example with a tag. */
+    @Serializable data class Search(val query: String = "")
 
     @Serializable data object Trash
 

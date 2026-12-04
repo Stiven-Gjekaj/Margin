@@ -49,8 +49,8 @@ import kotlinx.coroutines.flow.stateIn
 
 @OptIn(FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @HiltViewModel
-class SearchViewModel @Inject constructor(private val repo: NotesRepository) : ViewModel() {
-    val query = MutableStateFlow("")
+class SearchViewModel @Inject constructor(private val repo: NotesRepository, saved: androidx.lifecycle.SavedStateHandle) : ViewModel() {
+    val query = MutableStateFlow(saved.get<String>("query").orEmpty())
     val results: StateFlow<List<SearchHit>?> = query
         .debounce(150)
         .mapLatest { q -> if (q.isBlank()) null else repo.search(q) }
