@@ -65,8 +65,8 @@ internal class CompiledLanguage(val data: LanguageData) {
 
     val templates: List<Template> = data.templates.flatMap { (kind, list) ->
         list.map { t ->
-            val slotNames = Regex("\\{([a-zA-Z]+)}").findAll(t).map { it.groupValues[1] }.toSet()
-            val literals = t.replace(Regex("\\{[a-zA-Z]+}"), " ").lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+            val slotNames = Regex("\\{([a-zA-Z]+)\\}").findAll(t).map { it.groupValues[1] }.toSet()
+            val literals = t.replace(Regex("\\{[a-zA-Z]+\\}"), " ").lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
             Template(kind, compile(t), literals, slotNames)
         }
     }
@@ -102,7 +102,7 @@ internal class CompiledLanguage(val data: LanguageData) {
     val triggerRegex: Regex = Regex(
         "(?<![\\p{L}\\p{N}])(?:" + alt(
             monthWords.keys + weekdayWords.keys + data.relativeDays.keys + unitWords.keys + dayPartWords.keys + data.shorthand.keys +
-                data.templates.values.flatten().flatMap { t -> t.split(Regex("\\{[^}]*}|\\s+")).filter { it.length >= 3 } }
+                data.templates.values.flatten().flatMap { t -> t.split(Regex("\\{[^}]*\\}|\\s+")).filter { it.length >= 3 } }
         ) + ")(?![\\p{L}\\p{N}])",
         RegexOption.IGNORE_CASE
     )
