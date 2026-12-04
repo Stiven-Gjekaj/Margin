@@ -200,4 +200,14 @@
     <string name="save">Ruaj</string>
     <string name="hour_value">%1$02d:00</string>
     <string name="percent">%1$d%%</string>
+    <string name="bk_save">Ruaj një kopje rezervë</string>
+    <string name="bk_save_sub">Cilësimet, temat, korrigjimet e datave, kujtesat dhe paraqitja e panelit. Shënimet janë skedarë të thjeshtë.</string>
+    <string name="bk_saved">Kopja rezervë u ruajt.</string>
+    <string name="bk_save_failed">Aplikacioni nuk mund ta ruajë kopjen rezervë.</string>
+    <string name="bk_restore">Rikthe një kopje rezervë</string>
+    <string name="bk_restore_sub">Lexo një skedar rezervë nga kjo ose nga një pajisje tjetër.</string>
+    <string name="bk_restore_confirm">Cilësimet e kopjes zëvendësojnë cilësimet e tua. Temat dhe korrigjimet e datave shtohen. Shënimet nuk ndryshojnë.</string>
+    <string name="bk_restore_go">Rikthe</string>
+    <string name="bk_restored">Kopja rezervë u rikthye. Korrigjime të reja datash: %1$s. Tema: %2$s.</string>
+    <string name="bk_restore_failed">Aplikacioni nuk mund ta lexojë këtë skedar.</string>
 </resources>

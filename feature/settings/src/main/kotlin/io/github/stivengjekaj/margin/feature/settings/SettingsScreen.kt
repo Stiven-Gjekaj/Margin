@@ -58,7 +58,7 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         vm.messages.collect { m ->
             when (m) {
-                is SettingsMessage.Text -> snackbar.showSnackbar(if (m.arg != null) context.getString(m.res, m.arg) else context.getString(m.res))
+                is SettingsMessage.Text -> snackbar.showSnackbar(context.getString(m.res, *listOfNotNull(m.arg, m.arg2).toTypedArray()))
 
                 is SettingsMessage.Share -> context.startActivity(
                     Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m.text), null)
@@ -88,7 +88,9 @@ fun SettingsScreen(
             MarginTopBar(title, onBack = if (page == Page.MAIN) null else ({ page = Page.MAIN }), backDescription = stringResource(R.string.set_back))
         }
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = Margin.spacing.xl)) {
+        // Each page opens at its top.
+        val scroll = remember(page) { androidx.compose.foundation.ScrollState(0) }
+        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(scroll).padding(bottom = Margin.spacing.xl)) {
             when (page) {
                 Page.MAIN -> {
                     SectionHeader(stringResource(R.string.set_section_look))
@@ -101,6 +103,7 @@ fun SettingsScreen(
                     NavRow(stringResource(R.string.set_reminders), stringResource(R.string.set_reminders_sub), AppIcon.Alarm) { page = Page.REMINDERS }
                     NavRow(stringResource(R.string.bat_title), null, AppIcon.Battery, onOpenBattery)
                     SectionHeader(stringResource(R.string.set_section_data))
+                    BackupRows(vm)
                     extraRows()
                 }
 

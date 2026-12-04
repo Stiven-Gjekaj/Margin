@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 sealed interface SettingsMessage {
-    data class Text(val res: Int, val arg: String? = null) : SettingsMessage
+    data class Text(val res: Int, val arg: String? = null, val arg2: String? = null) : SettingsMessage
 
     /** Asks the screen to share [text] with other apps. */
     data class Share(val text: String) : SettingsMessage
@@ -47,7 +47,8 @@ class SettingsViewModel @Inject constructor(
     private val iconPacks: IconPackRepository,
     private val appIcons: AppIconManager,
     private val reminders: ReminderRepository,
-    private val ml: Optional<ModelBackedExtractor>
+    private val ml: Optional<ModelBackedExtractor>,
+    private val backup: io.github.stivengjekaj.margin.core.data.backup.BackupRepository
 ) : ViewModel() {
     val settings: StateFlow<AppSettings> = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
     val allThemes: StateFlow<List<ThemeSpec>> = themes.allThemes.stateIn(viewModelScope, SharingStarted.Eagerly, ThemePresets.all)
@@ -123,6 +124,32 @@ class SettingsViewModel @Inject constructor(
         editorBase = saved
         _working.value = saved
         _messages.send(SettingsMessage.Text(R.string.th_saved))
+    }
+
+    /** The text of a backup file that waits for the user to confirm the restore. */
+    private val _pendingRestore = MutableStateFlow<String?>(null)
+    val pendingRestore: StateFlow<String?> = _pendingRestore.asStateFlow()
+
+    fun exportBackup(uri: Uri) = viewModelScope.launch {
+        val ok = runCatching { files.writeText(uri, backup.export()) }.getOrDefault(false)
+        _messages.send(SettingsMessage.Text(if (ok) R.string.bk_saved else R.string.bk_save_failed))
+    }
+
+    fun pickRestore(uri: Uri) = viewModelScope.launch {
+        val text = files.readText(uri)
+        if (text.isNullOrBlank()) _messages.send(SettingsMessage.Text(R.string.bk_restore_failed)) else _pendingRestore.value = text
+    }
+
+    fun confirmRestore() = viewModelScope.launch {
+        val text = _pendingRestore.value ?: return@launch
+        _pendingRestore.value = null
+        runCatching { backup.restore(text) }
+            .onSuccess { r -> _messages.send(SettingsMessage.Text(R.string.bk_restored, r.corrections.toString(), r.themes.toString())) }
+            .onFailure { _messages.send(SettingsMessage.Text(R.string.bk_restore_failed)) }
+    }
+
+    fun cancelRestore() {
+        _pendingRestore.value = null
     }
 
     fun shareText(theme: ThemeSpec) = viewModelScope.launch { _messages.send(SettingsMessage.Share(ThemeCodec.toShareString(theme))) }

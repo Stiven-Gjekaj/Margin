@@ -200,4 +200,14 @@
     <string name="save">Save</string>
     <string name="hour_value">%1$02d:00</string>
     <string name="percent">%1$d%%</string>
+    <string name="bk_save">Save a backup</string>
+    <string name="bk_save_sub">Settings, themes, date corrections, reminders and the dashboard layout. Notes are plain files already.</string>
+    <string name="bk_saved">The backup is saved.</string>
+    <string name="bk_save_failed">The app cannot save the backup.</string>
+    <string name="bk_restore">Restore a backup</string>
+    <string name="bk_restore_sub">Read a backup file from this or another device.</string>
+    <string name="bk_restore_confirm">The settings of the backup replace your settings. Themes and date corrections are added. Your notes do not change.</string>
+    <string name="bk_restore_go">Restore</string>
+    <string name="bk_restored">The backup is restored. New date corrections: %1$s. Themes: %2$s.</string>
+    <string name="bk_restore_failed">The app cannot read this backup file.</string>
 </resources>
