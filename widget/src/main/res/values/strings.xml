@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_agenda">Margin agenda</string>
+    <string name="w_agenda_desc">Today and the next days</string>
+    <string name="w_month">Margin month</string>
+    <string name="w_month_desc">This month with busy days</string>
+    <string name="w_capture">Margin quick capture</string>
+    <string name="w_capture_desc">Add a plan to the daily note</string>
+    <string name="w_pinned">Margin pinned note</string>
+    <string name="w_pinned_desc">The first pinned note</string>
+    <string name="w_today">Today</string>
+    <string name="w_nothing">No plans</string>
+    <string name="w_add">Add a plan</string>
+    <string name="w_no_pinned">Pin a note in the app</string>
+    <string name="w_all_day">All day</string>
+    <string name="cap_title">Add to today</string>
+    <string name="cap_hint">Write a plan</string>
+    <string name="cap_save">Add</string>
+    <string name="cap_cancel">Cancel</string>
+    <string name="cap_saved">Added to the daily note</string>
+    <string name="cap_no_folder">Choose a notes folder in the app first.</string>
+</resources>

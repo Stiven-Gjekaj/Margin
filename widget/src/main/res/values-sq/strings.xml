@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_agenda">Axhenda Margin</string>
+    <string name="w_agenda_desc">Sot dhe ditët e ardhshme</string>
+    <string name="w_month">Muaji Margin</string>
+    <string name="w_month_desc">Ky muaj me ditët e zëna</string>
+    <string name="w_capture">Shënim i shpejtë Margin</string>
+    <string name="w_capture_desc">Shto një plan te shënimi ditor</string>
+    <string name="w_pinned">Shënimi i fiksuar Margin</string>
+    <string name="w_pinned_desc">Shënimi i parë i fiksuar</string>
+    <string name="w_today">Sot</string>
+    <string name="w_nothing">Asnjë plan</string>
+    <string name="w_add">Shto një plan</string>
+    <string name="w_no_pinned">Fikso një shënim në aplikacion</string>
+    <string name="w_all_day">Gjithë ditën</string>
+    <string name="cap_title">Shto te sot</string>
+    <string name="cap_hint">Shkruaj një plan</string>
+    <string name="cap_save">Shto</string>
+    <string name="cap_cancel">Anulo</string>
+    <string name="cap_saved">U shtua te shënimi ditor</string>
+    <string name="cap_no_folder">Zgjidh fillimisht një dosje shënimesh në aplikacion.</string>
+</resources>
