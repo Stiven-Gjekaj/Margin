@@ -1,0 +1,132 @@
+package io.github.stivengjekaj.margin.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.window.core.layout.WindowSizeClass
+import io.github.stivengjekaj.margin.R
+import io.github.stivengjekaj.margin.core.model.AppSettings
+import io.github.stivengjekaj.margin.core.model.AppTab
+import io.github.stivengjekaj.margin.core.model.NavStyle
+import io.github.stivengjekaj.margin.core.theme.Margin
+import io.github.stivengjekaj.margin.core.ui.AppIcon
+import io.github.stivengjekaj.margin.core.ui.BackgroundMode
+import io.github.stivengjekaj.margin.core.ui.MarginBackground
+import io.github.stivengjekaj.margin.core.ui.MarginIcon
+import io.github.stivengjekaj.margin.feature.calendar.CalendarScreen
+import io.github.stivengjekaj.margin.feature.dashboard.DashboardScreen
+import io.github.stivengjekaj.margin.feature.notes.NotesScreen
+import io.github.stivengjekaj.margin.feature.settings.SettingsScreen
+import kotlin.reflect.KClass
+
+private data class TabInfo(val tab: AppTab, val route: Any, val routeClass: KClass<*>, @StringRes val label: Int, val icon: AppIcon)
+
+private val tabInfo = mapOf(
+    AppTab.DASHBOARD to TabInfo(AppTab.DASHBOARD, Routes.Dashboard, Routes.Dashboard::class, R.string.tab_dashboard, AppIcon.Dashboard),
+    AppTab.NOTES to TabInfo(AppTab.NOTES, Routes.Notes, Routes.Notes::class, R.string.tab_notes, AppIcon.Notes),
+    AppTab.CALENDAR to TabInfo(AppTab.CALENDAR, Routes.Calendar, Routes.Calendar::class, R.string.tab_calendar, AppIcon.Calendar),
+    AppTab.SETTINGS to TabInfo(AppTab.SETTINGS, Routes.Settings, Routes.Settings::class, R.string.tab_settings, AppIcon.Settings)
+)
+
+@Composable
+fun MarginShell(settings: AppSettings) {
+    val nav = rememberNavController()
+    val tabs = settings.layout.visibleTabs.mapNotNull { tabInfo[it] }
+    val windowInfo = currentWindowAdaptiveInfo()
+    val wide = windowInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val useRail = when (settings.layout.navStyle) {
+        NavStyle.AUTO -> wide
+        NavStyle.RAIL -> true
+        NavStyle.BOTTOM_BAR -> false
+    }
+    val backStack by nav.currentBackStackEntryAsState()
+    val current = backStack?.destination
+    val showNav = tabs.any { t -> current?.hasRoute(t.routeClass) == true } || current == null
+    val start = tabInfo[settings.layout.startTab]?.takeIf { it in tabs } ?: tabs.first()
+
+    Row(Modifier.fillMaxSize()) {
+        if (useRail && showNav) {
+            NavigationRail(containerColor = Margin.colors.surface) {
+                tabs.forEach { t ->
+                    val selected = current?.hasRoute(t.routeClass) == true
+                    NavigationRailItem(
+                        selected = selected,
+                        onClick = { nav.goToTab(t.route) },
+                        icon = { MarginIcon(t.icon, null, tint = if (selected) Margin.colors.primary else Margin.colors.textSecondary) },
+                        label = { Text(stringResource(t.label)) },
+                        colors = NavigationRailItemDefaults.colors(
+                            indicatorColor = Margin.colors.surfaceHighest,
+                            selectedTextColor = Margin.colors.textPrimary,
+                            unselectedTextColor = Margin.colors.textSecondary
+                        )
+                    )
+                }
+            }
+        }
+        Scaffold(
+            modifier = Modifier.weight(1f),
+            containerColor = Color.Transparent,
+            contentWindowInsets = WindowInsets(0),
+            bottomBar = {
+                if (!useRail && showNav) {
+                    NavigationBar(containerColor = Margin.colors.surface) {
+                        tabs.forEach { t ->
+                            val selected = current?.hasRoute(t.routeClass) == true
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { nav.goToTab(t.route) },
+                                icon = {
+                                    MarginIcon(t.icon, null, tint = if (selected) Margin.colors.primary else Margin.colors.textSecondary)
+                                },
+                                label = { Text(stringResource(t.label)) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    indicatorColor = Margin.colors.surfaceHighest,
+                                    selectedTextColor = Margin.colors.textPrimary,
+                                    unselectedTextColor = Margin.colors.textSecondary
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        ) { padding ->
+            NavHost(navController = nav, startDestination = start.route, modifier = Modifier.padding(padding)) {
+                composable<Routes.Dashboard> { MarginBackground(BackgroundMode.DASHBOARD) { DashboardScreen() } }
+                composable<Routes.Notes> { MarginBackground(BackgroundMode.NOTES) { NotesScreen() } }
+                composable<Routes.Calendar> { MarginBackground(BackgroundMode.CALENDAR) { CalendarScreen() } }
+                composable<Routes.Settings> { MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen() } }
+            }
+        }
+    }
+}
+
+private fun NavHostController.goToTab(route: Any) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}

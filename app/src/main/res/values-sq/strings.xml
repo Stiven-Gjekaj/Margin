@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_dashboard">Kreu</string>
+    <string name="tab_notes">Shënime</string>
+    <string name="tab_calendar">Kalendari</string>
+    <string name="tab_settings">Cilësimet</string>
+</resources>

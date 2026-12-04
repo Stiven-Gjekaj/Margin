@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app name lives in this one resource. -->
+    <string name="app_name" translatable="false">Margin</string>
+    <string name="tab_dashboard">Home</string>
+    <string name="tab_notes">Notes</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_settings">Settings</string>
+</resources>
