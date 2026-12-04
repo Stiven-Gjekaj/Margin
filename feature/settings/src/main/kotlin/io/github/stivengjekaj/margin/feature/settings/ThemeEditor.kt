@@ -352,6 +352,12 @@ private fun BackgroundTab(vm: SettingsViewModel, spec: ThemeSpec) {
             OutlinedButton(onClick = { imagePicker.launch(arrayOf("image/*")) }, modifier = Modifier.padding(horizontal = Margin.spacing.lg)) {
                 Text(stringResource(R.string.bg_pick_image))
             }
+            Text(
+                stringResource(R.string.bg_animated_hint),
+                style = Margin.type.caption,
+                color = Margin.colors.textSecondary,
+                modifier = Modifier.padding(horizontal = Margin.spacing.lg, vertical = Margin.spacing.xs)
+            )
             SliderRow(stringResource(R.string.bg_blur), bg.blurDp, 0f..40f, "${bg.blurDp.roundToInt()} dp", { v -> set { it.copy(blurDp = v) } })
             SwitchRow(stringResource(R.string.bg_parallax), bg.parallax, { p -> set { it.copy(parallax = p) } })
         }

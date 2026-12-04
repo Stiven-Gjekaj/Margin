@@ -220,4 +220,5 @@
     <string name="ab_libraries">Libraritë</string>
     <string name="ab_fonts">Shkronjat</string>
     <string name="ab_close">Mbyll</string>
+    <string name="bg_animated_hint">Një GIF ose WebP i animuar lëviz në Android 9 e më të ri. Ndalon kur kursyesi i baterisë është aktiv ose kur animacionet janë të fikura në cilësimet e sistemit.</string>
 </resources>
