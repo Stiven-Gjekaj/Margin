@@ -29,6 +29,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -312,7 +313,7 @@ private fun EntryList(list: List<CalendarEntry>, use24Hour: Boolean, empty: Stri
     list.forEach { e ->
         val m = e.mention
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { onOpenNote(m.notePath, m.spanStart) },
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onOpenNote(m.notePath, m.spanStart) },
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -343,7 +344,7 @@ private fun EntryList(list: List<CalendarEntry>, use24Hour: Boolean, empty: Stri
 private fun NoteList(list: List<NoteMeta>, empty: String?, onOpenNote: (String, Int) -> Unit) {
     if (list.isEmpty() && empty != null) Text(empty, style = Margin.type.bodySmall, color = Margin.colors.textTertiary)
     list.take(5).forEach { n ->
-        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { onOpenNote(n.path, -1) }, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onOpenNote(n.path, -1) }, verticalAlignment = Alignment.CenterVertically) {
             MarginIcon(AppIcon.Note, null, size = 16.dp, tint = Margin.colors.textTertiary)
             Text(
                 n.title,
@@ -452,7 +453,7 @@ private fun TagCloud(data: DashboardData, onSearchTag: (String) -> Unit) {
                 "#${t.tag}",
                 style = Margin.type.body.copy(fontSize = Margin.type.body.fontSize * scale),
                 color = Margin.colors.accent,
-                modifier = Modifier.clip(Margin.shapes.small).clickable { onSearchTag(t.tag) }.padding(4.dp)
+                modifier = Modifier.minimumInteractiveComponentSize().clip(Margin.shapes.small).clickable { onSearchTag(t.tag) }.padding(4.dp)
             )
         }
     }
