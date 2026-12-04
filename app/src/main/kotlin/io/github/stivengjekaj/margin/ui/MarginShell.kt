@@ -70,6 +70,8 @@ fun MarginShell(settings: AppSettings, openRequest: OpenRequest? = null, onOpenH
     val tabs = settings.layout.visibleTabs.mapNotNull { tabInfo[it] }
     val windowInfo = currentWindowAdaptiveInfo()
     val wide = windowInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    // Tablets and open foldables show the note list and the open note side by side.
+    val expanded = windowInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
     val useRail = when (settings.layout.navStyle) {
         NavStyle.AUTO -> wide
         NavStyle.RAIL -> true
@@ -139,11 +141,15 @@ fun MarginShell(settings: AppSettings, openRequest: OpenRequest? = null, onOpenH
                 }
                 composable<Routes.Notes> {
                     MarginBackground(BackgroundMode.NOTES) {
-                        NotesScreen(
-                            onOpenNote = { nav.navigate(Routes.Editor(it)) },
-                            onOpenSearch = { nav.navigate(Routes.Search()) },
-                            onOpenTrash = { nav.navigate(Routes.Trash) }
-                        )
+                        if (expanded) {
+                            NotesListDetail(nav)
+                        } else {
+                            NotesScreen(
+                                onOpenNote = { nav.navigate(Routes.Editor(it)) },
+                                onOpenSearch = { nav.navigate(Routes.Search()) },
+                                onOpenTrash = { nav.navigate(Routes.Trash) }
+                            )
+                        }
                     }
                 }
                 composable<Routes.Editor> { entry ->
@@ -200,5 +206,47 @@ private fun NavHostController.goToTab(route: Any) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+}
+
+/**
+ * The notes on a wide screen: the list at the start, the open note at the end.
+ * The detail pane has its own small back stack, so links between notes and the back gesture work in the pane.
+ */
+@Composable
+private fun NotesListDetail(nav: NavHostController) {
+    val detail = rememberNavController()
+    Row(Modifier.fillMaxSize()) {
+        androidx.compose.foundation.layout.Box(Modifier.weight(0.4f)) {
+            NotesScreen(
+                onOpenNote = { path ->
+                    detail.navigate(Routes.Editor(path)) {
+                        popUpTo(Routes.NoNoteOpen)
+                        launchSingleTop = true
+                    }
+                },
+                onOpenSearch = { nav.navigate(Routes.Search()) },
+                onOpenTrash = { nav.navigate(Routes.Trash) }
+            )
+        }
+        androidx.compose.material3.VerticalDivider(color = Margin.colors.border)
+        NavHost(detail, startDestination = Routes.NoNoteOpen, modifier = Modifier.weight(0.6f)) {
+            composable<Routes.NoNoteOpen> {
+                io.github.stivengjekaj.margin.core.ui.EmptyState(
+                    AppIcon.Note,
+                    stringResource(R.string.pane_no_note_title),
+                    stringResource(R.string.pane_no_note_message)
+                )
+            }
+            composable<Routes.Editor> { entry ->
+                val route = entry.toRoute<Routes.Editor>()
+                EditorScreen(
+                    onBack = { detail.popBackStack() },
+                    onOpenNote = { detail.navigate(Routes.Editor(it)) },
+                    initialOffset = route.offset.takeIf { it >= 0 },
+                    onOpenCalendar = { nav.goToTab(Routes.Calendar) }
+                )
+            }
+        }
     }
 }

@@ -41,4 +41,6 @@
     <string name="ob_theme_later">You can change the colors, fonts, shapes and background at any time in Settings.</string>
     <string name="ob_theme_selected">Selected</string>
     <string name="ob_finish">Open Margin</string>
+    <string name="pane_no_note_title">No note is open</string>
+    <string name="pane_no_note_message">Choose a note in the list.</string>
 </resources>

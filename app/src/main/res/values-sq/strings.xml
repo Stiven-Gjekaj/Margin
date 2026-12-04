@@ -39,4 +39,6 @@
     <string name="ob_theme_later">Ngjyrat, shkronjat, format dhe sfondin mund t\'i ndryshosh kurdo te Cilësimet.</string>
     <string name="ob_theme_selected">E zgjedhur</string>
     <string name="ob_finish">Hap Margin</string>
+    <string name="pane_no_note_title">Asnjë shënim i hapur</string>
+    <string name="pane_no_note_message">Zgjidh një shënim në listë.</string>
 </resources>

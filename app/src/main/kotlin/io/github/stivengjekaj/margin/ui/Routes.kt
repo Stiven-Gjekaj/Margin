@@ -23,4 +23,7 @@ object Routes {
     @Serializable data object Inbox
 
     @Serializable data object BatteryGuide
+
+    /** The empty detail pane of the notes on a wide screen. */
+    @Serializable data object NoNoteOpen
 }
