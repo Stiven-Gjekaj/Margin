@@ -24,7 +24,9 @@ object DataModule {
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): MarginDatabase =
-        Room.databaseBuilder(context, MarginDatabase::class.java, MarginDatabase.NAME).build()
+        Room.databaseBuilder(context, MarginDatabase::class.java, MarginDatabase.NAME)
+            .addMigrations(*MarginDatabase.ALL_MIGRATIONS)
+            .build()
 
     @Provides
     fun noteDao(db: MarginDatabase) = db.notes()
