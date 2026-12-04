@@ -40,6 +40,7 @@ enum class AppIcon(
     BulletList({ Icons.Outlined.FormatListBulleted }, { Icons.Filled.FormatListBulleted }, { Icons.Rounded.FormatListBulleted }),
     NumberList({ Icons.Outlined.FormatListNumbered }, { Icons.Filled.FormatListNumbered }, { Icons.Rounded.FormatListNumbered }),
     Checkbox({ Icons.Outlined.CheckBox }, { Icons.Filled.CheckBox }, { Icons.Rounded.CheckBox }),
+    CheckboxEmpty({ Icons.Outlined.CheckBoxOutlineBlank }, { Icons.Filled.CheckBoxOutlineBlank }, { Icons.Rounded.CheckBoxOutlineBlank }),
     Code({ Icons.Outlined.Code }, { Icons.Filled.Code }, { Icons.Rounded.Code }),
     Quote({ Icons.Outlined.FormatQuote }, { Icons.Filled.FormatQuote }, { Icons.Rounded.FormatQuote }),
     Link({ Icons.Outlined.Link }, { Icons.Filled.Link }, { Icons.Rounded.Link }),
