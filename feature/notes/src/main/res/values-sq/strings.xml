@@ -85,4 +85,16 @@
     <string name="trash_confirm_title">Të fshihen përgjithmonë?</string>
     <string name="trash_confirm_message">Kjo nuk zhbëhet. Skedarët fshihen nga dosja e shënimeve.</string>
     <string name="trash_deleted_on">Fshirë %1$s</string>
+    <string name="mention_date">Data: %1$s</string>
+    <string name="mention_confirm">Konfirmo</string>
+    <string name="mention_dismiss">Hiq</string>
+    <string name="mention_edit">Ndrysho datën</string>
+    <string name="mention_open_calendar">Hap në kalendar</string>
+    <string name="mention_confirmed">E konfirmuar</string>
+    <string name="mention_suggestion">Sugjerim</string>
+    <string name="date_ok">OK</string>
+    <string name="date_cancel">Anulo</string>
+    <string name="date_next">Para</string>
+    <string name="date_back">Mbrapa</string>
+    <string name="date_with_time">Shto një orë</string>
 </resources>

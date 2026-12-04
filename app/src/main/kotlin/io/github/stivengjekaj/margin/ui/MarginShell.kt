@@ -134,7 +134,8 @@ fun MarginShell(settings: AppSettings) {
                         EditorScreen(
                             onBack = { nav.popBackStack() },
                             onOpenNote = { nav.navigate(Routes.Editor(it)) },
-                            initialOffset = route.offset.takeIf { it >= 0 }
+                            initialOffset = route.offset.takeIf { it >= 0 },
+                            onOpenCalendar = { nav.goToTab(Routes.Calendar) }
                         )
                     }
                 }

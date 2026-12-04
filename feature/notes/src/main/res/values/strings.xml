@@ -88,4 +88,16 @@
     <string name="trash_confirm_title">Delete forever?</string>
     <string name="trash_confirm_message">You cannot undo this. The files are deleted from the notes folder.</string>
     <string name="trash_deleted_on">Deleted %1$s</string>
+    <string name="mention_date">Date: %1$s</string>
+    <string name="mention_confirm">Confirm</string>
+    <string name="mention_dismiss">Dismiss</string>
+    <string name="mention_edit">Change the date</string>
+    <string name="mention_open_calendar">Open in the calendar</string>
+    <string name="mention_confirmed">Confirmed</string>
+    <string name="mention_suggestion">Suggestion</string>
+    <string name="date_ok">OK</string>
+    <string name="date_cancel">Cancel</string>
+    <string name="date_next">Next</string>
+    <string name="date_back">Back</string>
+    <string name="date_with_time">Add a time</string>
 </resources>

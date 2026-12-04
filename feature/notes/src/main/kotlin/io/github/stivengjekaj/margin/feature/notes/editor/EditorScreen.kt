@@ -48,24 +48,23 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.stivengjekaj.margin.core.model.Mention
+import io.github.stivengjekaj.margin.core.model.MentionStatus
 import io.github.stivengjekaj.margin.core.model.NoteMeta
 import io.github.stivengjekaj.margin.core.theme.Margin
 import io.github.stivengjekaj.margin.core.ui.AppIcon
 import io.github.stivengjekaj.margin.core.ui.ConfirmDialog
+import io.github.stivengjekaj.margin.core.ui.DateTimeLabels
+import io.github.stivengjekaj.margin.core.ui.DateTimePickerDialog
 import io.github.stivengjekaj.margin.core.ui.EmptyState
 import io.github.stivengjekaj.margin.core.ui.MarginIcon
 import io.github.stivengjekaj.margin.core.ui.MarginIconButton
 import io.github.stivengjekaj.margin.core.ui.MarginListItem
 import io.github.stivengjekaj.margin.core.ui.MarginTopBar
 import io.github.stivengjekaj.margin.core.ui.ThreeWayDialog
+import io.github.stivengjekaj.margin.core.ui.formatMoment
 import io.github.stivengjekaj.margin.feature.notes.R
 import io.github.stivengjekaj.margin.feature.notes.reader.MarkdownReader
-
-/** Gives the editor the date mentions to underline. The calendar feature fills it in. */
-fun interface MentionSlot {
-    @Composable
-    fun Content(path: String, cursor: Int, text: String, onHighlights: (List<Highlight>) -> Unit)
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,8 +72,8 @@ fun EditorScreen(
     onBack: () -> Unit,
     onOpenNote: (String) -> Unit,
     initialOffset: Int?,
+    onOpenCalendar: (Long) -> Unit,
     modifier: Modifier = Modifier,
-    mentionSlot: MentionSlot? = null,
     viewModel: EditorViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -82,7 +81,14 @@ fun EditorScreen(
     val backlinks by viewModel.backlinks.collectAsStateWithLifecycle()
     var showBacklinks by remember { mutableStateOf(false) }
     var askCreate by remember { mutableStateOf<String?>(null) }
-    var highlights by remember { mutableStateOf(emptyList<Highlight>()) }
+    val mentions by viewModel.mentions.collectAsStateWithLifecycle()
+    val use24 by viewModel.use24Hour.collectAsStateWithLifecycle()
+    var editMention by remember { mutableStateOf<Mention?>(null) }
+    // A span is shown only while the text at that place is still the mention text, so edits that are not indexed yet do not shift it.
+    val highlights = remember(mentions, state.value.text) {
+        mentions.filter { m -> m.spanEnd <= state.value.text.length && state.value.text.substring(m.spanStart, m.spanEnd) == m.originalText }
+            .map { Highlight(it.spanStart until it.spanEnd, it.id) }
+    }
     val scroll = rememberScrollState()
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var scrolledToOffset by remember { mutableStateOf(initialOffset == null) }
@@ -202,13 +208,44 @@ fun EditorScreen(
                             }
                         )
                     }
-                    mentionSlot?.Content(state.path, state.value.selection.start, state.value.text) { highlights = it }
+                    val cursor = state.value.selection.start
+                    val atCursor = highlights.firstOrNull { cursor in it.range.first..(it.range.last + 1) }?.let { h -> mentions.firstOrNull { it.id == h.id } }
+                    if (atCursor != null) {
+                        MentionBar(
+                            mention = atCursor,
+                            use24Hour = use24,
+                            onConfirm = { viewModel.confirmMention(atCursor.id) },
+                            onDismiss = { viewModel.dismissMention(atCursor.id) },
+                            onEdit = { editMention = atCursor },
+                            onCalendar = { onOpenCalendar(atCursor.effectiveStart) }
+                        )
+                    }
                     BottomBar(state, notes, viewModel)
                 }
             }
         }
     }
 
+    editMention?.let { m ->
+        val start = java.time.Instant.ofEpochMilli(m.effectiveStart).atZone(java.time.ZoneId.systemDefault())
+        DateTimePickerDialog(
+            initialDate = start.toLocalDate(),
+            initialTime = if (m.hasTime) start.toLocalTime() else null,
+            use24Hour = use24,
+            labels = DateTimeLabels(
+                ok = stringResource(R.string.date_ok),
+                cancel = stringResource(R.string.date_cancel),
+                next = stringResource(R.string.date_next),
+                back = stringResource(R.string.date_back),
+                withTime = stringResource(R.string.date_with_time)
+            ),
+            onConfirm = { d, t ->
+                viewModel.editMention(m.id, d, t)
+                editMention = null
+            },
+            onDismiss = { editMention = null }
+        )
+    }
     if (showBacklinks) {
         ModalBottomSheet(onDismissRequest = { showBacklinks = false }, containerColor = Margin.colors.surface) {
             BacklinksSheet(backlinks) {
@@ -241,6 +278,42 @@ fun EditorScreen(
             },
             onDismiss = { askCreate = null }
         )
+    }
+}
+
+@Composable
+private fun MentionBar(
+    mention: Mention,
+    use24Hour: Boolean,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    onEdit: () -> Unit,
+    onCalendar: () -> Unit
+) {
+    Surface(color = Margin.colors.surfaceHigh, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(start = Margin.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
+            MarginIcon(AppIcon.Event, null, tint = Margin.colors.mentionHighlight, size = 20.dp)
+            Column(Modifier.weight(1f).padding(horizontal = Margin.spacing.sm)) {
+                Text(
+                    formatMoment(mention.effectiveStart, mention.hasTime, use24Hour),
+                    style = Margin.type.label,
+                    color = Margin.colors.textPrimary
+                )
+                Text(
+                    stringResource(if (mention.status == MentionStatus.AUTO) R.string.mention_suggestion else R.string.mention_confirmed),
+                    style = Margin.type.caption,
+                    color = Margin.colors.textSecondary
+                )
+            }
+            MarginIconButton(AppIcon.Today, stringResource(R.string.mention_open_calendar), onCalendar)
+            MarginIconButton(AppIcon.Edit, stringResource(R.string.mention_edit), onEdit)
+            if (mention.status ==
+                MentionStatus.AUTO
+            ) {
+                MarginIconButton(AppIcon.Check, stringResource(R.string.mention_confirm), onConfirm, tint = Margin.colors.primary)
+            }
+            MarginIconButton(AppIcon.Close, stringResource(R.string.mention_dismiss), onDismiss)
+        }
     }
 }
 

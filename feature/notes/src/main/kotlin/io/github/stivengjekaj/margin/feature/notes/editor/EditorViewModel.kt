@@ -8,10 +8,17 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.stivengjekaj.margin.core.data.di.AppScope
 import io.github.stivengjekaj.margin.core.data.markdown.NoteParser
+import io.github.stivengjekaj.margin.core.data.mentions.MentionRepository
 import io.github.stivengjekaj.margin.core.data.notes.NoteContent
 import io.github.stivengjekaj.margin.core.data.notes.NotesRepository
 import io.github.stivengjekaj.margin.core.data.notes.SaveResult
+import io.github.stivengjekaj.margin.core.data.settings.SettingsRepository
+import io.github.stivengjekaj.margin.core.model.Granularity
+import io.github.stivengjekaj.margin.core.model.Mention
 import io.github.stivengjekaj.margin.core.model.NoteMeta
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -22,6 +29,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -55,6 +63,8 @@ sealed interface EditorEvent {
 class EditorViewModel @Inject constructor(
     saved: SavedStateHandle,
     private val repo: NotesRepository,
+    private val mentionRepo: MentionRepository,
+    settings: SettingsRepository,
     @param:AppScope private val appScope: CoroutineScope
 ) : ViewModel() {
     val path: String = checkNotNull(saved.get<String>("path"))
@@ -64,6 +74,19 @@ class EditorViewModel @Inject constructor(
     val eventFlow: Flow<EditorEvent> = events.receiveAsFlow()
 
     val notes: StateFlow<List<NoteMeta>> = repo.notes.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val mentions: StateFlow<List<Mention>> = mentionRepo.forNote(path).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val use24Hour: StateFlow<Boolean> = settings.settings.map { it.layout.use24Hour }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun confirmMention(id: Long) = viewModelScope.launch { mentionRepo.confirm(id) }
+
+    fun dismissMention(id: Long) = viewModelScope.launch { mentionRepo.dismiss(id) }
+
+    fun editMention(id: Long, date: LocalDate, time: LocalTime?) = viewModelScope.launch {
+        val zone = ZoneId.systemDefault()
+        val start = (if (time != null) date.atTime(time) else date.atStartOfDay()).atZone(zone).toInstant().toEpochMilli()
+        mentionRepo.edit(id, start, null, null, if (time != null) Granularity.TIME else Granularity.DAY)
+    }
+
     val backlinks: StateFlow<List<NoteMeta>> = repo.backlinks(
         path
     ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
