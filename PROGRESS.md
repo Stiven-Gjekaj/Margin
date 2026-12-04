@@ -486,3 +486,29 @@ Evidence:
   crash.
 - `ktlintCheck check testDebugUnitTest :extraction:test :core:model:test
   assembleDebug`: pass, 535 tests, 0 failures.
+
+## After phase 9: Animated backgrounds
+
+The user asked for animated backgrounds.
+
+Decisions:
+- D49. A background picture can be a GIF or an animated WebP. Android 9 and
+  newer play it with `AnimatedImageDrawable`. Android 8 shows the first
+  frame. The decoder keeps the long side at 2048 pixels or less, as for a
+  still image.
+- D50. An animated background stops when the app is not on the screen, when
+  battery saver is on, or when the user turns off animations in the system
+  settings (animator duration scale 0). It then shows its current frame.
+- D51. The tilt switch had the label "Move with scrolling". It follows the
+  tilt of the phone, so the label is now "Move when the phone tilts".
+
+Evidence:
+- Unit tests: 539, 0 failures (new: the four cases of the animation
+  policy). `ktlintCheck check` passes.
+- On the emulator, with a 3-second GIF made by ffmpeg as the Home
+  background: two screenshots 0.6 s apart showed the clock of the GIF at
+  1.2 s and at 2.0 s. With battery saver on, two screenshots 1.2 s apart were
+  identical files. With battery saver off, they were different. With
+  animations off, identical. With animations on again, different.
+- The arm64 release APK (10,642,770 bytes) played the background, and the
+  log showed no crash.
