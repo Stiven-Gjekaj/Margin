@@ -3,6 +3,7 @@ package io.github.stivengjekaj.margin.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.stivengjekaj.margin.core.data.custom.IconPackRepository
 import io.github.stivengjekaj.margin.core.data.notes.NotesRepository
 import io.github.stivengjekaj.margin.core.data.settings.SettingsRepository
 import io.github.stivengjekaj.margin.core.data.theme.ThemeChoice
@@ -26,7 +27,8 @@ data class MainUiState(
 class MainViewModel @Inject constructor(
     settings: SettingsRepository,
     private val themes: ThemeRepository,
-    private val notes: NotesRepository
+    private val notes: NotesRepository,
+    val iconPacks: IconPackRepository
 ) : ViewModel() {
     val fontResolver = FontResolver(themes.fontDir)
     val backgroundDir: File = themes.backgroundDir

@@ -2,4 +2,7 @@
 <resources>
     <!-- Launcher icon colors. The launcher cannot read the theme engine. -->
     <color name="ic_bg_default">#F4EFE4</color>
+    <color name="ic_bg_dark">#1A1B1D</color>
+    <color name="ic_bg_ink">#000000</color>
+    <color name="ic_bg_ember">#C2410C</color>
 </resources>

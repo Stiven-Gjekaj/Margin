@@ -168,7 +168,17 @@ fun MarginShell(settings: AppSettings, openRequest: OpenRequest? = null, onOpenH
                     }
                 }
                 composable<Routes.Settings> {
-                    MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen(onOpenBattery = { nav.navigate(Routes.BatteryGuide) }) }
+                    MarginBackground(BackgroundMode.DASHBOARD) {
+                        SettingsScreen(
+                            onOpenBattery = { nav.navigate(Routes.BatteryGuide) },
+                            appIcons = mapOf(
+                                "Default" to R.mipmap.ic_launcher,
+                                "Dark" to R.mipmap.ic_launcher_dark,
+                                "Ink" to R.mipmap.ic_launcher_ink,
+                                "Ember" to R.mipmap.ic_launcher_ember
+                            )
+                        )
+                    }
                 }
                 composable<Routes.BatteryGuide> { MarginBackground(BackgroundMode.DASHBOARD) { BatteryGuideScreen(onBack = { nav.popBackStack() }) } }
             }
