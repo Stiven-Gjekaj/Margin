@@ -127,7 +127,7 @@
     <string name="bg_dim">Errësimi</string>
     <string name="bg_tint">Ngjyra e tonit</string>
     <string name="bg_tint_strength">Forca e tonit</string>
-    <string name="bg_parallax">Lëviz me rrëshqitjen</string>
+    <string name="bg_parallax">Lëviz kur anohet telefoni</string>
     <string name="bg_reset">Përdor sfondin e temës</string>
     <string name="bg_image_failed">Aplikacioni nuk e lexon dot këtë imazh.</string>
     <string name="ic_style">Stili i ikonave</string>

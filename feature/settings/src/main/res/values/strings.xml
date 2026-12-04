@@ -127,7 +127,7 @@
     <string name="bg_dim">Dim</string>
     <string name="bg_tint">Tint color</string>
     <string name="bg_tint_strength">Tint strength</string>
-    <string name="bg_parallax">Move with scrolling</string>
+    <string name="bg_parallax">Move when the phone tilts</string>
     <string name="bg_reset">Use the theme background</string>
     <string name="bg_image_failed">The app cannot read this image.</string>
     <string name="ic_style">Icon style</string>
