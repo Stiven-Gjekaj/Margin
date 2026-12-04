@@ -12,7 +12,7 @@ data class BlockFinding(
     val candidate: Candidate,
     val plan: PlanScore,
     val isPlan: Boolean,
-    val language: String?,
+    val language: String?
 )
 
 /**
@@ -22,14 +22,14 @@ data class BlockFinding(
 class ExtractionPipeline(
     private val extractor: DateExtractor,
     private val classifier: PlanClassifier = PlanClassifier(),
-    private val languageId: LanguageIdentifier? = null,
+    private val languageId: LanguageIdentifier? = null
 ) {
     suspend fun run(
         blocks: List<BlockInput>,
         locale: Locale,
         options: ExtractionOptions,
         threshold: Float,
-        feedback: suspend (String) -> PhraseFeedback? = { null },
+        feedback: suspend (String) -> PhraseFeedback? = { null }
     ): List<BlockFinding> {
         val out = ArrayList<BlockFinding>()
         for (b in blocks) {

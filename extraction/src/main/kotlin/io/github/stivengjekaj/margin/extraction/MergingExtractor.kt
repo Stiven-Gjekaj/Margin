@@ -10,7 +10,7 @@ import java.time.Duration
  */
 class MergingExtractor(
     private val rules: DateExtractor,
-    private val secondary: DateExtractor?,
+    private val secondary: DateExtractor?
 ) : DateExtractor {
     override suspend fun extract(text: String, context: ExtractionContext): List<Candidate> {
         val r = rules.extract(text, context)

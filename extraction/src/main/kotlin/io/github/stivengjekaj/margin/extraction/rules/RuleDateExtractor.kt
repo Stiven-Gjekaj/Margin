@@ -30,7 +30,7 @@ internal data class DateAtom(
     val granularity: Granularity,
     val lastDate: LocalDate? = null,
     val time: LocalTime? = null,
-    override val strength: Float,
+    override val strength: Float
 ) : Atom
 
 /** A time of day. [explicitMeridiem] is true for "3pm" or "15:00". [vague] is true for "morning". */
@@ -41,7 +41,7 @@ internal data class TimeAtom(
     val explicitMeridiem: Boolean,
     val vague: Boolean,
     override val strength: Float,
-    val dayPart: String? = null,
+    val dayPart: String? = null
 ) : Atom
 
 internal data class TimeRangeAtom(
@@ -49,7 +49,7 @@ internal data class TimeRangeAtom(
     override val end: Int,
     val from: LocalTime,
     val to: LocalTime,
-    override val strength: Float,
+    override val strength: Float
 ) : Atom
 
 /**
@@ -91,7 +91,7 @@ private class Parse(
     val lang: CompiledLanguage,
     val ref: ZonedDateTime,
     val opt: ExtractionOptions,
-    val dayFirst: Boolean,
+    val dayFirst: Boolean
 ) {
     private val today: LocalDate = ref.toLocalDate()
     private val lower = text.lowercase()
@@ -186,8 +186,27 @@ private class Parse(
         val unit = group(m, "u")?.let { lang.unitWords[CompiledLanguage.normalize(it)] }
         when (kind) {
             "weekdayNext" -> wd?.let { add(DateAtom(s, e, nextWeek(it), Granularity.DAY, strength = 0.88f)) }
-            "weekdayThis", "weekdayBare" -> wd?.let { add(DateAtom(s, e, upcoming(it), Granularity.DAY, strength = if (kind == "weekdayThis") 0.86f else 0.78f)) }
+
+            "weekdayThis", "weekdayBare" -> wd?.let {
+                add(
+                    DateAtom(
+                        s,
+                        e,
+                        upcoming(it),
+                        Granularity.DAY,
+                        strength = if (kind ==
+                            "weekdayThis"
+                        ) {
+                            0.86f
+                        } else {
+                            0.78f
+                        }
+                    )
+                )
+            }
+
             "weekdayLast" -> wd?.let { add(DateAtom(s, e, previous(it), Granularity.DAY, strength = 0.86f)) }
+
             "unitNext", "unitThis", "unitLast" -> unit?.let {
                 val shift = when (kind) {
                     "unitNext" -> 1L
@@ -196,6 +215,7 @@ private class Parse(
                 }
                 unitAtom(s, e, it, shift)?.let(::add)
             }
+
             "inN", "nFromNow", "nAgo" -> {
                 val n = group(m, "n")?.let(lang::number) ?: return
                 val u = unit ?: return
@@ -208,7 +228,9 @@ private class Parse(
                 }
                 add(DateAtom(s, e, date, Granularity.DAY, strength = 0.88f))
             }
+
             "endOf" -> unit?.let { endOf(it)?.let { (d, t) -> add(DateAtom(s, e, d, Granularity.DAY, time = t, strength = 0.85f)) } }
+
             "weekendThis", "weekendNext", "weekendLast" -> {
                 val sat = when (kind) {
                     "weekendNext" -> mondayOf(today).plusWeeks(1).plusDays(5)
@@ -218,6 +240,7 @@ private class Parse(
                 val sun = mondayOf(sat).plusDays(6)
                 add(DateAtom(s, e, sat, Granularity.RANGE, lastDate = sun, strength = if (kind == "weekendThis") 0.8f else 0.86f))
             }
+
             "dayMonth", "monthDay" -> {
                 val d = group(m, "d")?.toIntOrNull() ?: return
                 val mo = group(m, "mo")?.let { lang.monthWords[CompiledLanguage.normalize(it)] } ?: return
@@ -225,12 +248,14 @@ private class Parse(
                 val date = if (y != null) safeDate(y, mo, d) else inferYear(mo, d)
                 date?.let { add(DateAtom(s, e, it, Granularity.DAY, strength = if (y != null) 0.95f else 0.9f)) }
             }
+
             "weekOf" -> {
                 val d = group(m, "d")?.toIntOrNull() ?: return
                 val mo = group(m, "mo")?.let { lang.monthWords[CompiledLanguage.normalize(it)] }
                 val date = if (mo != null) inferYear(mo, d) else dayOfMonth(d)
                 date?.let { add(DateAtom(s, e, it, Granularity.WEEK, lastDate = it.plusDays(6), strength = 0.85f)) }
             }
+
             "dayOfMonth" -> {
                 // "the 21st century" and "the 4th of the list" are not dates: the next word must end the date.
                 if (!dateMayEndAt(e)) return
@@ -242,12 +267,14 @@ private class Parse(
                 while (d > ym.lengthOfMonth() && tries++ < 3) ym = ym.plusMonths(1)
                 if (d <= ym.lengthOfMonth()) add(DateAtom(s, e, ym.atDay(d), Granularity.DAY, strength = 0.75f))
             }
+
             "monthOnly" -> {
                 val mo = group(m, "mo")?.let { lang.monthWords[CompiledLanguage.normalize(it)] } ?: return
                 val y = group(m, "y")?.toIntOrNull() ?: if (mo >= today.monthValue) today.year else today.year + 1
                 val ym = YearMonth.of(y, mo)
                 add(DateAtom(s, e, ym.atDay(1), Granularity.MONTH, lastDate = ym.atEndOfMonth(), strength = 0.65f))
             }
+
             "timeAt" -> {
                 val h = group(m, "h")?.toIntOrNull() ?: return
                 val mi = group(m, "mi")?.toIntOrNull() ?: 0
@@ -273,11 +300,14 @@ private class Parse(
             val v = lang.shorthandValues[CompiledLanguage.normalize(m.value)] ?: return@forEach
             val (date, time, g) = when (v) {
                 "EOD" -> Triple(today, LocalTime.of(opt.endOfDayHour, 0), Granularity.TIME)
+
                 "EOW" -> {
                     val fri = mondayOf(today).plusDays(4)
                     Triple(if (fri.isBefore(today)) fri.plusWeeks(1) else fri, LocalTime.of(opt.endOfDayHour, 0), Granularity.TIME)
                 }
+
                 "EOM" -> Triple(YearMonth.from(today).atEndOfMonth(), null, Granularity.DAY)
+
                 else -> return@forEach
             }
             add(DateAtom(m.range.first, m.range.last + 1, date, g, time = time, strength = 0.85f))
@@ -293,7 +323,17 @@ private class Parse(
                 add(DateAtom(m.range.first, m.range.last + 1, today, Granularity.DAY, time = time, strength = 0.8f))
             } else {
                 val exact = part == "noon" || part == "midnight"
-                add(TimeAtom(m.range.first, m.range.last + 1, time, explicitMeridiem = exact, vague = !exact, strength = if (exact) 0.8f else 0.5f, dayPart = part))
+                add(
+                    TimeAtom(
+                        m.range.first,
+                        m.range.last + 1,
+                        time,
+                        explicitMeridiem = exact,
+                        vague = !exact,
+                        strength = if (exact) 0.8f else 0.5f,
+                        dayPart = part
+                    )
+                )
             }
         }
     }
@@ -340,7 +380,14 @@ private class Parse(
         // 15:00, 3:30 pm
         Regex("(?<![\\d:./])([01]?\\d|2[0-3]):([0-5]\\d)(?:\\s*($ap))?(?![\\d:])").findAll(text).forEach { m ->
             val apText = m.groupValues[3].ifEmpty { null }
-            val t = if (apText == null) LocalTime.of(m.groupValues[1].toInt(), m.groupValues[2].toInt()) else applyMeridiem(m.groupValues[1].toInt(), m.groupValues[2].toInt(), apText, null) ?: return@forEach
+            val t = if (apText ==
+                null
+            ) {
+                LocalTime.of(m.groupValues[1].toInt(), m.groupValues[2].toInt())
+            } else {
+                applyMeridiem(m.groupValues[1].toInt(), m.groupValues[2].toInt(), apText, null)
+                    ?: return@forEach
+            }
             add(TimeAtom(m.range.first, m.range.last + 1, t, explicitMeridiem = true, vague = false, strength = 0.75f))
         }
         // 3pm, 11 a.m.
@@ -374,13 +421,32 @@ private class Parse(
         if (h > 23 || m > 59) return null
         val a = ap?.lowercase()?.replace(".", "")
         val hour = when {
-            a == "am" -> if (h == 12) 0 else if (h > 12) return null else h
-            a == "pm" -> if (h == 12) 12 else if (h > 12) return null else h + 12
+            a == "am" -> if (h == 12) {
+                0
+            } else if (h > 12) {
+                return null
+            } else {
+                h
+            }
+
+            a == "pm" -> if (h == 12) {
+                12
+            } else if (h > 12) {
+                return null
+            } else {
+                h + 12
+            }
+
             dayPart == "morning" -> if (h == 12) 0 else h
+
             dayPart in setOf("afternoon", "evening", "night") -> if (h in 1..11) h + 12 else h
+
             h == 0 || h > 12 -> h
+
             h == 12 -> 12
+
             h <= 6 -> h + 12
+
             else -> h
         }
         return LocalTime.of(hour, m)
@@ -415,29 +481,37 @@ private class Parse(
 
     private fun unitAtom(s: Int, e: Int, unit: String, shift: Long): DateAtom? = when (unit) {
         "day" -> DateAtom(s, e, today.plusDays(shift), Granularity.DAY, strength = 0.8f)
+
         "week" -> {
             val mon = mondayOf(today).plusWeeks(shift)
             DateAtom(s, e, mon, Granularity.WEEK, lastDate = mon.plusDays(6), strength = 0.82f)
         }
+
         "month" -> {
             val ym = YearMonth.from(today).plusMonths(shift)
             DateAtom(s, e, ym.atDay(1), Granularity.MONTH, lastDate = ym.atEndOfMonth(), strength = 0.82f)
         }
+
         "year" -> {
             val y = today.year + shift.toInt()
             DateAtom(s, e, LocalDate.of(y, 1, 1), Granularity.MONTH, lastDate = LocalDate.of(y, 12, 31), strength = 0.7f)
         }
+
         else -> null
     }
 
     private fun endOf(unit: String): Pair<LocalDate, LocalTime?>? = when (unit) {
         "day" -> today to LocalTime.of(opt.endOfDayHour, 0)
+
         "week" -> {
             val fri = mondayOf(today).plusDays(4)
             (if (today.isAfter(fri)) mondayOf(today).plusDays(6) else fri) to null
         }
+
         "month" -> YearMonth.from(today).atEndOfMonth() to null
+
         "year" -> LocalDate.of(today.year, 12, 31) to null
+
         else -> null
     }
 
@@ -571,16 +645,24 @@ private class Parse(
                     val weekPrefix = weekPrefixBefore(a.start)
                     when {
                         weekPrefix != null && a.granularity == Granularity.DAY ->
-                            out += build(weekPrefix, a.end, a.date.atStartOfDay(), a.date.plusDays(6).atTime(LocalTime.of(23, 59)), Granularity.WEEK, a.strength)
+                            out +=
+                                build(weekPrefix, a.end, a.date.atStartOfDay(), a.date.plusDays(6).atTime(LocalTime.of(23, 59)), Granularity.WEEK, a.strength)
+
                         a.time != null -> out += build(a.start, a.end, a.date.atTime(a.time), null, Granularity.TIME, a.strength)
-                        a.lastDate != null -> out += build(a.start, a.end, a.date.atStartOfDay(), a.lastDate.atTime(LocalTime.of(23, 59)), a.granularity, a.strength)
+
+                        a.lastDate != null ->
+                            out +=
+                                build(a.start, a.end, a.date.atStartOfDay(), a.lastDate.atTime(LocalTime.of(23, 59)), a.granularity, a.strength)
+
                         else -> out += build(a.start, a.end, a.date.atStartOfDay(), null, a.granularity, a.strength)
                     }
                 }
+
                 is TimeAtom -> if (!a.vague) {
                     // A time with no date means today.
                     out += build(a.start, a.end, today.atTime(a.time), null, Granularity.TIME, a.strength - 0.15f)
                 }
+
                 is TimeRangeAtom -> Unit
             }
             used[i] = true
@@ -658,7 +740,7 @@ private class Parse(
         start: java.time.LocalDateTime,
         end: java.time.LocalDateTime?,
         g: Granularity,
-        conf: Float,
+        conf: Float
     ): Candidate {
         val zone = ref.zone
         val from = extendPrefix(s)
@@ -669,7 +751,7 @@ private class Parse(
             granularity = g,
             confidence = conf.coerceIn(0.05f, 0.99f),
             source = Source.RULES,
-            text = text.substring(from, e),
+            text = text.substring(from, e)
         )
     }
 }

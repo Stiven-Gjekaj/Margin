@@ -35,9 +35,14 @@ object BenchmarkNote {
             "projekti ka nevojë për më shumë kohë dhe ekipi do ta shohë planin para se të vendosim"
         ).split(' ')
     private val dated = listOf(
-        "- [ ] Call the dentist next Friday at 3pm", "Meet Ana tomorrow at noon.", "Send the report by the 12th.",
-        "Takim nesër në orën 3.", "Workshop 3-5pm on Monday.", "Pushim nga e hëna deri të mërkurën.",
-        "Review on March 12 at 14:00.", "Kontroll pas 3 ditësh.",
+        "- [ ] Call the dentist next Friday at 3pm",
+        "Meet Ana tomorrow at noon.",
+        "Send the report by the 12th.",
+        "Takim nesër në orën 3.",
+        "Workshop 3-5pm on Monday.",
+        "Pushim nga e hëna deri të mërkurën.",
+        "Review on March 12 at 14:00.",
+        "Kontroll pas 3 ditësh."
     )
 
     fun build(words: Int): String {

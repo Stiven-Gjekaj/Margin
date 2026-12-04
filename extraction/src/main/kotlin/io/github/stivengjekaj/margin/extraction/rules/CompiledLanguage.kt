@@ -32,7 +32,7 @@ internal class CompiledLanguage(val data: LanguageData) {
         "num" to "(?<n>\\d{1,3}|${alt(numberWords.keys)})",
         "unit" to "(?<u>${alt(unitWords.keys)})",
         "hour" to "(?<h>[01]?\\d|2[0-3])(?::(?<mi>[0-5]\\d))?(?:\\s*(?<ap>[aApP]\\.?[mM]\\.?))?(?![\\d:./])",
-        "hourStrict" to "(?<h>[01]?\\d|2[0-3])(?::(?<mi>[0-5]\\d))(?![\\d:./])",
+        "hourStrict" to "(?<h>[01]?\\d|2[0-3])(?::(?<mi>[0-5]\\d))(?![\\d:./])"
     )
 
     private fun compile(template: String): Regex {
@@ -47,10 +47,12 @@ internal class CompiledLanguage(val data: LanguageData) {
                     sb.append(slots[name] ?: error("Unknown slot {$name} in ${data.code}"))
                     i = close + 1
                 }
+
                 c.isWhitespace() -> {
                     while (i < template.length && template[i].isWhitespace()) i++
                     sb.append("\\s+")
                 }
+
                 else -> {
                     val next = template.indexOfAny(charArrayOf('{', ' ', '\t'), i).let { if (it < 0) template.length else it }
                     sb.append(Regex.escape(template.substring(i, next)))
@@ -100,9 +102,9 @@ internal class CompiledLanguage(val data: LanguageData) {
     val triggerRegex: Regex = Regex(
         "(?<![\\p{L}\\p{N}])(?:" + alt(
             monthWords.keys + weekdayWords.keys + data.relativeDays.keys + unitWords.keys + dayPartWords.keys + data.shorthand.keys +
-                data.templates.values.flatten().flatMap { t -> t.split(Regex("\\{[^}]*}|\\s+")).filter { it.length >= 3 } },
+                data.templates.values.flatten().flatMap { t -> t.split(Regex("\\{[^}]*}|\\s+")).filter { it.length >= 3 } }
         ) + ")(?![\\p{L}\\p{N}])",
-        RegexOption.IGNORE_CASE,
+        RegexOption.IGNORE_CASE
     )
 
     fun number(s: String): Int? = s.toIntOrNull() ?: numberWords[normalize(s)]

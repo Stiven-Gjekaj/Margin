@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "132cf088d042564072d67b8bef7a17cc",
+    "identityHash": "2085eb6de830806fe64f7c6557bdc39c",
     "entities": [
       {
         "tableName": "note",
@@ -259,7 +259,7 @@
       },
       {
         "tableName": "mention",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `notePath` TEXT NOT NULL, `blockId` TEXT NOT NULL, `spanStart` INTEGER NOT NULL, `spanEnd` INTEGER NOT NULL, `spanTextHash` TEXT NOT NULL, `originalText` TEXT NOT NULL, `normalizedText` TEXT NOT NULL, `sentence` TEXT NOT NULL, `resolvedStart` INTEGER NOT NULL, `resolvedEnd` INTEGER, `granularity` TEXT NOT NULL, `confidence` REAL NOT NULL, `isPlan` INTEGER NOT NULL, `status` TEXT NOT NULL, `userTitle` TEXT, `userStart` INTEGER, `userEnd` INTEGER, `effectiveStart` INTEGER NOT NULL, `zoneId` TEXT NOT NULL, `source` TEXT NOT NULL, `present` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `notePath` TEXT NOT NULL, `blockId` TEXT NOT NULL, `blockOffset` INTEGER NOT NULL, `spanStart` INTEGER NOT NULL, `spanEnd` INTEGER NOT NULL, `spanTextHash` TEXT NOT NULL, `originalText` TEXT NOT NULL, `normalizedText` TEXT NOT NULL, `sentence` TEXT NOT NULL, `resolvedStart` INTEGER NOT NULL, `resolvedEnd` INTEGER, `granularity` TEXT NOT NULL, `confidence` REAL NOT NULL, `isPlan` INTEGER NOT NULL, `status` TEXT NOT NULL, `userTitle` TEXT, `userStart` INTEGER, `userEnd` INTEGER, `effectiveStart` INTEGER NOT NULL, `zoneId` TEXT NOT NULL, `source` TEXT NOT NULL, `present` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -277,6 +277,12 @@
             "fieldPath": "blockId",
             "columnName": "blockId",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "blockOffset",
+            "columnName": "blockOffset",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -555,7 +561,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '132cf088d042564072d67b8bef7a17cc')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2085eb6de830806fe64f7c6557bdc39c')"
     ]
   }
 }

@@ -54,6 +54,8 @@ data class MentionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val notePath: String,
     val blockId: String,
+    /** The start of the span, counted from the start of its block. It does not change when other blocks change. */
+    val blockOffset: Int,
     val spanStart: Int,
     val spanEnd: Int,
     val spanTextHash: String,

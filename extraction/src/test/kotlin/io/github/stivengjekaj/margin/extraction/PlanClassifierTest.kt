@@ -29,8 +29,8 @@ class PlanClassifierTest {
             "Flight on March 20 at 7:45",
             "Takim me Anën nesër në orën 3",
             "- [ ] Paguaj faturën deri të premten",
-            "Dorëzo detyrën më 15 mars",
-        ],
+            "Dorëzo detyrën më 15 mars"
+        ]
     )
     fun plansScoreHigh(text: String) {
         assertTrue(score(text) >= 0.5f, "\"$text\" should be a plan, score ${score(text)}")
@@ -44,8 +44,8 @@ class PlanClassifierTest {
             "We met last Friday and it was fun",
             "The film was released on 12 May 1984",
             "Ai lindi më 5 maj 1990",
-            "It happened 3 days ago",
-        ],
+            "It happened 3 days ago"
+        ]
     )
     fun incidentalScoresLow(text: String) {
         assertFalse(score(text) >= 0.5f, "\"$text\" should not be a plan, score ${score(text)}")

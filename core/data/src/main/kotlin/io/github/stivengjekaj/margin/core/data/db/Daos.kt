@@ -174,6 +174,19 @@ interface MentionDao {
     @Query("DELETE FROM mention WHERE id IN (:ids)")
     suspend fun delete(ids: List<Long>)
 
+    @Insert
+    suspend fun insertAll(list: List<MentionEntity>): List<Long>
+
+    @Upsert
+    suspend fun upsertAll(list: List<MentionEntity>)
+
+    @Transaction
+    suspend fun apply(inserts: List<MentionEntity>, updates: List<MentionEntity>, deletes: List<Long>) {
+        if (deletes.isNotEmpty()) delete(deletes)
+        if (updates.isNotEmpty()) upsertAll(updates)
+        if (inserts.isNotEmpty()) insertAll(inserts)
+    }
+
     @Query("UPDATE mention SET notePath = :to WHERE notePath = :from")
     suspend fun moveNote(from: String, to: String)
 

@@ -50,12 +50,15 @@ class PlanClassifier(languages: List<LanguageData> = LanguagePacks.all) {
                 s -= 0.3f
                 reasons += "past"
             }
+
             !candidate.start.isBefore(dayStart) -> {
                 s += 0.15f
                 reasons += "future"
             }
         }
-        if (candidate.granularity == Granularity.TIME || (candidate.granularity == Granularity.RANGE && candidate.start.toLocalTime().let { it.hour != 0 || it.minute != 0 })) {
+        if (candidate.granularity == Granularity.TIME ||
+            (candidate.granularity == Granularity.RANGE && candidate.start.toLocalTime().let { it.hour != 0 || it.minute != 0 })
+        ) {
             s += 0.1f
             reasons += "time"
         }

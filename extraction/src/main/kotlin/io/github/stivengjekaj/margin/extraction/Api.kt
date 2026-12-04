@@ -20,7 +20,7 @@ data class ExtractionOptions(
     val eveningHour: Int = 19,
     val nightHour: Int = 21,
     /** The hour that "end of day" means. */
-    val endOfDayHour: Int = 17,
+    val endOfDayHour: Int = 17
 )
 
 data class ExtractionContext(
@@ -29,7 +29,7 @@ data class ExtractionContext(
     val locale: Locale,
     /** A BCP 47 tag such as "en" or "sq". Null means that the language is not known. */
     val languageTag: String?,
-    val options: ExtractionOptions = ExtractionOptions(),
+    val options: ExtractionOptions = ExtractionOptions()
 )
 
 /** A date that an extractor found. */
@@ -42,7 +42,7 @@ data class Candidate(
     val confidence: Float,
     val source: Source,
     /** The matched text. */
-    val text: String = "",
+    val text: String = ""
 )
 
 /** Finds the language of a text. The ML Kit module gives an implementation. */

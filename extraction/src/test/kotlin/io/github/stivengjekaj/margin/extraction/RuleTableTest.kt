@@ -45,7 +45,7 @@ class RuleTableTest {
             referenceTime = r.ref.atZone(zone),
             locale = if (r.dayFirst) Locale.UK else Locale.US,
             languageTag = r.lang,
-            options = ExtractionOptions(dayFirst = r.dayFirst),
+            options = ExtractionOptions(dayFirst = r.dayFirst)
         )
         val found = parser.extractSync(r.text, ctx)
         val describe = found.joinToString { "[${it.text}] ${it.start.toLocalDateTime()} ${it.end?.toLocalDateTime() ?: "-"} ${it.granularity}" }

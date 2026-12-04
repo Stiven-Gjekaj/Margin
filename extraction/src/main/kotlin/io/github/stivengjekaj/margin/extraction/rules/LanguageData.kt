@@ -28,7 +28,7 @@ data class LanguageData(
     val shorthand: Map<String, String> = emptyMap(),
     val planVerbs: List<String> = emptyList(),
     val incidentalWords: List<String> = emptyList(),
-    val imperativeVerbs: List<String> = emptyList(),
+    val imperativeVerbs: List<String> = emptyList()
 )
 
 object LanguagePacks {
