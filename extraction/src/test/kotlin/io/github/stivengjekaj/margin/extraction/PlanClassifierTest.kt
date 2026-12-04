@@ -52,6 +52,16 @@ class PlanClassifierTest {
     }
 
     @org.junit.jupiter.api.Test
+    fun onlyTheLineOfTheDateCounts() {
+        val text = "- [ ] Call the dentist on Monday\nShe was born on 3 March 1990."
+        val all = parser.extractSync(text, ExtractionContext(ref, Locale.UK, null))
+        val born = all.first { it.text.contains("1990") }
+        assertFalse(classifier.score(text, born, ref).score >= 0.5f)
+        val call = all.first { it.text.contains("Monday") }
+        assertTrue(classifier.score(text, call, ref).score >= 0.5f)
+    }
+
+    @org.junit.jupiter.api.Test
     fun historyMovesTheScore() {
         val text = "Lunch tomorrow"
         val base = score(text)

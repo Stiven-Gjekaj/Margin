@@ -64,8 +64,9 @@ class RuleDateExtractor(languages: List<LanguageData> = LanguagePacks.all) : Dat
     /** The same as [extract], without a coroutine. The parser is pure CPU work. */
     fun extractSync(text: String, context: ExtractionContext): List<Candidate> {
         if (text.isBlank()) return emptyList()
-        val chosen = context.languageTag?.substringBefore('-')?.lowercase()?.let { tag -> langs.filter { it.data.code == tag } }
-            ?.ifEmpty { null } ?: langs
+        // All languages run, also when the language of the block is known. People mix languages in one note,
+        // and a wrong guess of the language must not hide a date. Overlaps keep the longer match.
+        val chosen = langs
         val ref = context.referenceTime
         val results = ArrayList<Candidate>()
         // Each language finds its own candidates. Overlaps between languages keep the stronger one.

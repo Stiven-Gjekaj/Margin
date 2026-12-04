@@ -326,6 +326,10 @@ for t in [
 ]:
     case("sq", R1, t, "none")
 
+# ---------------- A wrong language tag must not hide a date ----------------
+case("en", R1, "Takim me Anën nesër në orën 3", E("nesër në orën 3", at(plus(R1, 1), 15), "TIME"))
+case("sq", R1, "Takim, then lunch tomorrow at noon", E("tomorrow at noon", at(plus(R1, 1), 12), "TIME"))
+
 # ---------------- Summer time (Europe/Tirane) ----------------
 case("en", R4, "Call tomorrow at 2:30", E("tomorrow at 2:30", "2027-03-28T03:30", "TIME"))
 case("en", R4, "Call tomorrow at 9", E("tomorrow at 9", "2027-03-28T09:00", "TIME"))

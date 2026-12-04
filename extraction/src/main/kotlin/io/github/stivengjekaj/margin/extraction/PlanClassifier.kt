@@ -39,9 +39,14 @@ class PlanClassifier(languages: List<LanguageData> = LanguagePacks.all) {
     fun score(blockText: String, candidate: Candidate, reference: ZonedDateTime, feedback: PhraseFeedback? = null): PlanScore {
         val reasons = ArrayList<String>()
         var s = 0.45f
-        val lower = blockText.lowercase()
+        // The signals come from the line of the date, not from the full block. A list item can hold many lines.
+        val lineStart = blockText.lastIndexOf('\n', (candidate.span.first - 1).coerceAtLeast(0)).let { if (it < 0 || candidate.span.first == 0) 0 else it + 1 }
+        val lineEnd = blockText.indexOf('\n', candidate.span.last.coerceAtLeast(0)).let { if (it < 0) blockText.length else it }
+        val lower = blockText.substring(lineStart, lineEnd).lowercase()
+        val relStart = (candidate.span.first - lineStart).coerceIn(0, lower.length)
+        val relEnd = (candidate.span.last + 1 - lineStart).coerceIn(relStart, lower.length)
         // The words of the date itself do not count as verbs or as incidental words.
-        val context = lower.removeRange(candidate.span.first.coerceIn(0, lower.length), (candidate.span.last + 1).coerceIn(0, lower.length))
+        val context = lower.removeRange(relStart, relEnd)
 
         val dayStart = reference.toLocalDate().atStartOfDay(reference.zone)
         val last = candidate.end ?: candidate.start
@@ -77,6 +82,11 @@ class PlanClassifier(languages: List<LanguageData> = LanguagePacks.all) {
         if (imperative.any { firstWords.startsWith(it) && (firstWords.length == it.length || !firstWords[it.length].isLetter()) }) {
             s += 0.1f
             reasons += "imperative"
+        }
+        if (lower.trimStart().startsWith("#")) {
+            // A heading names a topic more often than a plan, such as "# This week".
+            s -= 0.3f
+            reasons += "heading"
         }
         if (incidental.any { containsWord(context, it) }) {
             s -= 0.25f
