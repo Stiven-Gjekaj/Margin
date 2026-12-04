@@ -21,6 +21,15 @@ android {
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
+// The device tests read the parser table of the extraction module.
+androidComponents {
+    onVariants { variant ->
+        variant.androidTest?.sources?.assets?.addStaticSourceDirectory(rootProject.file("extraction/src/test/resources").path)
+        // The migration test on the device reads the exported Room schemas.
+        variant.androidTest?.sources?.assets?.addStaticSourceDirectory(file("schemas").path)
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     api(project(":core:model"))
@@ -41,6 +50,10 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     testImplementation(libs.androidx.room.testing)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.junit4)
+    androidTestImplementation(libs.androidx.room.testing)
     testImplementation(libs.androidx.work.testing)
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)

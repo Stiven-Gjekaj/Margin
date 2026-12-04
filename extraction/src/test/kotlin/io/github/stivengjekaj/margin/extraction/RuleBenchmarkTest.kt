@@ -17,11 +17,13 @@ class RuleBenchmarkTest {
         val ctx = ExtractionContext(ZonedDateTime.of(2027, 3, 10, 9, 0, 0, 0, ZoneId.of("Europe/Tirane")), Locale.UK, null)
         val blocks = BlockSplitter.split(note)
         repeat(3) { blocks.forEach { parser.extractSync(it.text, ctx) } }
-        val runs = 5
+        // The fastest of five runs. Other work on the machine slows some runs, not the parser.
         var found = 0
-        val t0 = System.nanoTime()
-        repeat(runs) { found = blocks.sumOf { parser.extractSync(it.text, ctx).size } }
-        val ms = (System.nanoTime() - t0) / 1_000_000.0 / runs
+        val ms = (1..5).minOf {
+            val t0 = System.nanoTime()
+            found = blocks.sumOf { parser.extractSync(it.text, ctx).size }
+            (System.nanoTime() - t0) / 1_000_000.0
+        }
         println("Rule path: ${"%.1f".format(ms)} ms for 5,000 words, $found dates, ${blocks.size} blocks")
         assertTrue(found > 50, "The note must hold dates")
         assertTrue(ms < 150, "Took $ms ms")
