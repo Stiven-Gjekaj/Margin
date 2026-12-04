@@ -100,4 +100,5 @@
     <string name="date_next">Next</string>
     <string name="date_back">Back</string>
     <string name="date_with_time">Add a time</string>
+    <string name="notes_just_now">Just now</string>
 </resources>

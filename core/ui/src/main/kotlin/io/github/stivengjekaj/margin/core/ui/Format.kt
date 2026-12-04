@@ -3,8 +3,12 @@ package io.github.stivengjekaj.margin.core.ui
 import android.text.format.DateUtils
 
 /** A short relative time, such as "5 minutes ago", in the language of the device. */
-fun relativeTime(epochMs: Long, now: Long = System.currentTimeMillis()): String =
-    DateUtils.getRelativeTimeSpanString(epochMs, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+fun relativeTime(epochMs: Long, now: Long = System.currentTimeMillis(), justNow: String? = null): String =
+    if (justNow != null && kotlin.math.abs(now - epochMs) < DateUtils.MINUTE_IN_MILLIS) {
+        justNow
+    } else {
+        DateUtils.getRelativeTimeSpanString(epochMs, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+    }
 
 /** A short date and time, such as "Fri 19 Mar, 15:00", in the language of the device. */
 fun formatMoment(epochMs: Long, withTime: Boolean, use24Hour: Boolean, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String {

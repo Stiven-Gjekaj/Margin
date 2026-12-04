@@ -378,9 +378,10 @@ private fun FolderRow(f: FolderNode, depth: Int, open: Boolean, onToggle: (Strin
 private fun NoteRow(note: NoteMeta, depth: Int, showFolder: Boolean, onOpen: (String) -> Unit, onAction: (ItemAction, ItemRef) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
+    val justNow = stringResource(R.string.notes_just_now)
     val subtitle = buildString {
         if (showFolder && note.folder.isNotEmpty()) append(note.folder).append(" · ")
-        append(relativeTime(note.modifiedAt))
+        append(relativeTime(note.modifiedAt, justNow = justNow))
     }
     val openLabel = stringResource(R.string.notes_open_note)
     Box {
