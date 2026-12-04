@@ -15,6 +15,24 @@
   why the app works the way it does. Look there before you report that a
   feature is missing.
 
+## Functions that are easy to miss
+
+Open **Settings > Tips**. It lists each gesture and function that a screen
+does not show at once: the actions of a note, links and tags, dates in a note,
+moving an entry in the calendar, the dashboard cards, widgets, and themes.
+
+## Make your own theme
+
+1. Open **Settings > Themes**, and tap **New theme**. The new theme starts as a
+   copy of the theme in use. To start from a different theme, touch and hold
+   it and choose **Edit a copy**.
+2. Change the colors, the text, the shapes, the backgrounds, and the icons.
+   The preview at the top shows each change.
+3. Tap **Save and use**.
+
+Touch and hold a theme to save it as a file or to share it as text. **From a
+file** and **From text** add a theme that another person sent.
+
 ## A date is not in the calendar
 
 - Margin skips a date that is not a plan, such as "she was born on 3 March
