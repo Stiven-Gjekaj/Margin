@@ -27,7 +27,7 @@ class Indexer(
     private val notes: NoteDao,
     private val mentions: MentionDao,
     private val listeners: Set<IndexListener>,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val clock: () -> Long = System::currentTimeMillis
 ) {
     private val lock = Mutex()
     private val _progress = MutableStateFlow(IndexProgress.Idle)
@@ -71,7 +71,10 @@ class Indexer(
                     val hash = NoteParser.hash(text)
                     val e = known[f.path]
                     when {
-                        e != null && e.contentHash == hash -> notes.upsert(e.copy(modifiedAt = f.modifiedAt, sizeBytes = f.size, indexedAt = clock()))
+                        e != null && e.contentHash == hash -> notes.upsert(
+                            e.copy(modifiedAt = f.modifiedAt, sizeBytes = f.size, indexedAt = clock())
+                        )
+
                         e == null -> {
                             // A new path with the content of a missing path is a rename or a move.
                             val origin = gone.firstOrNull { it.contentHash == hash }
@@ -85,6 +88,7 @@ class Indexer(
                                 index(f, text, editedAt = f.modifiedAt)
                             }
                         }
+
                         else -> {
                             changed++
                             index(f, text, editedAt = f.modifiedAt)
@@ -116,14 +120,14 @@ class Indexer(
             contentHash = NoteParser.hash(text),
             pinned = existing?.pinned ?: false,
             createdAt = existing?.createdAt ?: file.modifiedAt,
-            indexedAt = clock(),
+            indexedAt = clock()
         )
         notes.replaceIndex(
             note = entity,
             body = parsed.body,
             tags = parsed.tags,
             links = parsed.links.map { it.lowercase() },
-            blocks = tracked.map { BlockEntity(file.path, it.id, it.index, it.hash, it.start, it.end, it.kind.name, it.editedAt) },
+            blocks = tracked.map { BlockEntity(file.path, it.id, it.index, it.hash, it.start, it.end, it.kind.name, it.editedAt) }
         )
         listeners.forEach { it.onNoteIndexed(file.path, text, tracked) }
     }

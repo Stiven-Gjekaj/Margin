@@ -5,7 +5,7 @@ data class StoredFile(
     val path: String,
     val isFolder: Boolean,
     val modifiedAt: Long,
-    val size: Long,
+    val size: Long
 ) {
     val name: String get() = path.substringAfterLast('/')
 }

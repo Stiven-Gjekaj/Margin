@@ -15,7 +15,7 @@ data class TrackedBlock(
     val text: String,
     val editedAt: Long,
     /** True when the text is new or changed in this pass. */
-    val changed: Boolean,
+    val changed: Boolean
 )
 
 /** The part of an old block that the tracker needs. */
@@ -34,7 +34,7 @@ object BlockTracker {
         old: List<PreviousBlock>,
         new: List<TextBlock>,
         now: Long,
-        newId: () -> String,
+        newId: () -> String
     ): List<TrackedBlock> {
         val hashes = new.map { NoteParser.hash(it.text) }
         val oldSorted = old.sortedBy { it.index }
@@ -116,7 +116,9 @@ object BlockTracker {
                     x++
                     y++
                 }
+
                 dp[x + 1][y] >= dp[x][y + 1] -> x++
+
                 else -> y++
             }
         }

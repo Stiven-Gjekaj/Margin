@@ -26,6 +26,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import androidx.window.core.layout.WindowSizeClass
 import io.github.stivengjekaj.margin.R
 import io.github.stivengjekaj.margin.core.model.AppSettings
@@ -38,7 +39,10 @@ import io.github.stivengjekaj.margin.core.ui.MarginBackground
 import io.github.stivengjekaj.margin.core.ui.MarginIcon
 import io.github.stivengjekaj.margin.feature.calendar.CalendarScreen
 import io.github.stivengjekaj.margin.feature.dashboard.DashboardScreen
-import io.github.stivengjekaj.margin.feature.notes.NotesScreen
+import io.github.stivengjekaj.margin.feature.notes.browser.NotesScreen
+import io.github.stivengjekaj.margin.feature.notes.editor.EditorScreen
+import io.github.stivengjekaj.margin.feature.notes.search.SearchScreen
+import io.github.stivengjekaj.margin.feature.notes.trash.TrashScreen
 import io.github.stivengjekaj.margin.feature.settings.SettingsScreen
 import kotlin.reflect.KClass
 
@@ -115,7 +119,31 @@ fun MarginShell(settings: AppSettings) {
         ) { padding ->
             NavHost(navController = nav, startDestination = start.route, modifier = Modifier.padding(padding)) {
                 composable<Routes.Dashboard> { MarginBackground(BackgroundMode.DASHBOARD) { DashboardScreen() } }
-                composable<Routes.Notes> { MarginBackground(BackgroundMode.NOTES) { NotesScreen() } }
+                composable<Routes.Notes> {
+                    MarginBackground(BackgroundMode.NOTES) {
+                        NotesScreen(
+                            onOpenNote = { nav.navigate(Routes.Editor(it)) },
+                            onOpenSearch = { nav.navigate(Routes.Search) },
+                            onOpenTrash = { nav.navigate(Routes.Trash) }
+                        )
+                    }
+                }
+                composable<Routes.Editor> { entry ->
+                    val route = entry.toRoute<Routes.Editor>()
+                    MarginBackground(BackgroundMode.NOTES) {
+                        EditorScreen(
+                            onBack = { nav.popBackStack() },
+                            onOpenNote = { nav.navigate(Routes.Editor(it)) },
+                            initialOffset = route.offset.takeIf { it >= 0 }
+                        )
+                    }
+                }
+                composable<Routes.Search> {
+                    MarginBackground(BackgroundMode.NOTES) {
+                        SearchScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.Editor(it)) })
+                    }
+                }
+                composable<Routes.Trash> { MarginBackground(BackgroundMode.NOTES) { TrashScreen(onBack = { nav.popBackStack() }) } }
                 composable<Routes.Calendar> { MarginBackground(BackgroundMode.CALENDAR) { CalendarScreen() } }
                 composable<Routes.Settings> { MarginBackground(BackgroundMode.DASHBOARD) { SettingsScreen() } }
             }

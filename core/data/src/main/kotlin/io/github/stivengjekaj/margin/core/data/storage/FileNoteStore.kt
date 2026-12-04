@@ -95,6 +95,7 @@ class FileNoteStore(private val root: File) : NoteStore {
                     }
                     if (f.exists()) f.delete()
                 }
+
                 f.name.endsWith(TMP_SUFFIX) -> {
                     val target = File(f.parentFile, f.name.removeSuffix(TMP_SUFFIX))
                     if (target.exists()) f.delete() else f.renameTo(target)

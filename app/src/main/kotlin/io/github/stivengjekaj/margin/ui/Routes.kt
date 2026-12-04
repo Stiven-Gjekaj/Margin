@@ -11,4 +11,11 @@ object Routes {
     @Serializable data object Calendar
 
     @Serializable data object Settings
+
+    /** [offset] is a character offset to open at, or -1. */
+    @Serializable data class Editor(val path: String, val offset: Int = -1)
+
+    @Serializable data object Search
+
+    @Serializable data object Trash
 }

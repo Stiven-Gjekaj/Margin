@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.stivengjekaj.margin.core.theme.MarginTheme
 import io.github.stivengjekaj.margin.core.ui.LocalBackgroundDir
@@ -12,6 +13,10 @@ import io.github.stivengjekaj.margin.core.ui.LocalBackgroundDir
 @Composable
 fun MarginRoot(viewModel: MainViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        viewModel.rescan()
+        onPauseOrDispose { }
+    }
     // The splash screen stays until the first state arrives.
     val s = state ?: return
     val spec = s.themes.pick(isSystemInDarkTheme())

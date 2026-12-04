@@ -43,7 +43,11 @@ class IndexerTest {
 
     @Before
     fun setUp() {
-        db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), MarginDatabase::class.java).allowMainThreadQueries().build()
+        db =
+            Room.inMemoryDatabaseBuilder(
+                ApplicationProvider.getApplicationContext(),
+                MarginDatabase::class.java
+            ).allowMainThreadQueries().build()
         root = tmp.newFolder("notes")
         store = FileNoteStore(root)
         indexer = Indexer(db.notes(), db.mentions(), setOf(listener)) { now }

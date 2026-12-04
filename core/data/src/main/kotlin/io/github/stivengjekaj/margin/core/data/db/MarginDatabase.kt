@@ -12,10 +12,10 @@ import androidx.room.RoomDatabase
         BlockEntity::class,
         MentionEntity::class,
         ReminderEntity::class,
-        PhraseFeedbackEntity::class,
+        PhraseFeedbackEntity::class
     ],
     version = 1,
-    exportSchema = true,
+    exportSchema = true
 )
 abstract class MarginDatabase : RoomDatabase() {
     abstract fun notes(): NoteDao

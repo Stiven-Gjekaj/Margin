@@ -6,7 +6,7 @@ data class ParsedNote(
     val tags: List<String>,
     val links: List<String>,
     /** The text without front matter, for search. */
-    val body: String,
+    val body: String
 )
 
 /** Reads the title, tags and wikilinks of a note. It is pure Kotlin. */
@@ -47,7 +47,11 @@ object NoteParser {
         return ParsedNote(title, tags.toList(), links, body)
     }
 
-    private fun stripCode(text: String): String = inlineCode.replace(fencedCode.replace(text) { m -> " ".repeat(m.value.length) }) { m -> " ".repeat(m.value.length) }
+    private fun stripCode(text: String): String = inlineCode.replace(
+        fencedCode.replace(text) { m ->
+            " ".repeat(m.value.length)
+        }
+    ) { m -> " ".repeat(m.value.length) }
 
     /** A small YAML reader for flat keys, inline lists, and dash lists. It is enough for title and tags. */
     fun parseFrontMatter(yaml: String): Map<String, List<String>> {
@@ -67,10 +71,23 @@ object NoteParser {
             val list = out.getOrPut(currentKey) { mutableListOf() }
             when {
                 value.isEmpty() -> Unit
+
                 value.startsWith("[") && value.endsWith("]") ->
-                    value.substring(1, value.length - 1).split(',').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach { list += it }
-                currentKey == "tags" && ',' in value -> value.split(',').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach { list += it }
-                currentKey == "tags" && ' ' in value -> value.split(' ').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach { list += it }
+                    value.substring(1, value.length - 1).split(',').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach {
+                        list +=
+                            it
+                    }
+
+                currentKey == "tags" && ',' in value -> value.split(',').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach {
+                    list +=
+                        it
+                }
+
+                currentKey == "tags" && ' ' in value -> value.split(' ').map { unquote(it.trim()) }.filter { it.isNotEmpty() }.forEach {
+                    list +=
+                        it
+                }
+
                 else -> list += unquote(value)
             }
         }
@@ -79,7 +96,13 @@ object NoteParser {
 
     private fun unquote(s: String): String {
         val t = s.trim()
-        return if (t.length >= 2 && ((t.first() == '"' && t.last() == '"') || (t.first() == '\'' && t.last() == '\''))) t.substring(1, t.length - 1) else t
+        return if (t.length >= 2 &&
+            ((t.first() == '"' && t.last() == '"') || (t.first() == '\'' && t.last() == '\''))
+        ) {
+            t.substring(1, t.length - 1)
+        } else {
+            t
+        }
     }
 
     /** A stable hash of the text, for change checks. */

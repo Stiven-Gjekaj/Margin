@@ -1,5 +1,6 @@
 package io.github.stivengjekaj.margin.core.data.storage
 
+import java.io.File
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -8,7 +9,6 @@ import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
 
 class FileNoteStoreTest {
     @get:Rule val tmp = TemporaryFolder()

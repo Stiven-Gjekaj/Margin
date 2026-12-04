@@ -3,6 +3,7 @@ package io.github.stivengjekaj.margin.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.stivengjekaj.margin.core.data.notes.NotesRepository
 import io.github.stivengjekaj.margin.core.data.settings.SettingsRepository
 import io.github.stivengjekaj.margin.core.data.theme.ThemeChoice
 import io.github.stivengjekaj.margin.core.data.theme.ThemeRepository
@@ -24,7 +25,8 @@ data class MainUiState(
 @HiltViewModel
 class MainViewModel @Inject constructor(
     settings: SettingsRepository,
-    private val themes: ThemeRepository
+    private val themes: ThemeRepository,
+    private val notes: NotesRepository
 ) : ViewModel() {
     val fontResolver = FontResolver(themes.fontDir)
     val backgroundDir: File = themes.backgroundDir
@@ -34,5 +36,10 @@ class MainViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { themes.load() }
+    }
+
+    /** Scans the notes folder. The app calls it on start and on each return to the app. */
+    fun rescan() {
+        viewModelScope.launch { runCatching { notes.scan() } }
     }
 }

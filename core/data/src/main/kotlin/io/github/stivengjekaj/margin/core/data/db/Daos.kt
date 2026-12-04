@@ -55,7 +55,7 @@ interface NoteDao {
         """
         SELECT path, title, snippet(note_fts, '[[[', ']]]', '…', -1, 12) AS snippet
         FROM note_fts WHERE note_fts MATCH :query LIMIT :limit
-        """,
+        """
     )
     suspend fun search(query: String, limit: Int): List<SearchRow>
 
@@ -104,7 +104,7 @@ interface NoteDao {
         body: String,
         tags: List<String>,
         links: List<String>,
-        blocks: List<BlockEntity>,
+        blocks: List<BlockEntity>
     ) {
         upsert(note)
         deleteFts(note.path)
@@ -144,7 +144,7 @@ interface MentionDao {
         AND (isPlan = 1 OR status IN ('CONFIRMED','EDITED'))
         AND effectiveStart < :to AND COALESCE(CASE WHEN userStart IS NOT NULL THEN userEnd ELSE resolvedEnd END, effectiveStart) >= :from
         ORDER BY effectiveStart
-        """,
+        """
     )
     fun observeRange(from: Long, to: Long): Flow<List<MentionEntity>>
 
@@ -152,7 +152,7 @@ interface MentionDao {
         """
         SELECT * FROM mention WHERE present = 1 AND status = 'AUTO'
         ORDER BY isPlan ASC, confidence ASC, effectiveStart
-        """,
+        """
     )
     fun observeInbox(): Flow<List<MentionEntity>>
 
@@ -181,7 +181,9 @@ interface MentionDao {
     @Query("SELECT * FROM mention WHERE status != 'AUTO'")
     suspend fun corrections(): List<MentionEntity>
 
-    @Query("SELECT * FROM mention WHERE present = 1 AND status != 'DISMISSED' AND effectiveStart >= :from ORDER BY effectiveStart LIMIT :limit")
+    @Query(
+        "SELECT * FROM mention WHERE present = 1 AND status != 'DISMISSED' AND effectiveStart >= :from ORDER BY effectiveStart LIMIT :limit"
+    )
     suspend fun upcoming(from: Long, limit: Int): List<MentionEntity>
 
     // Phrase feedback.

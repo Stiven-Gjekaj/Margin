@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
  */
 class SafNoteStore(
     private val resolver: ContentResolver,
-    private val treeUri: Uri,
+    private val treeUri: Uri
 ) : NoteStore {
     private val rootId: String = DocumentsContract.getTreeDocumentId(treeUri)
     private val ids = ConcurrentHashMap<String, String>()
@@ -39,7 +39,7 @@ class SafNoteStore(
             Document.COLUMN_DISPLAY_NAME,
             Document.COLUMN_MIME_TYPE,
             Document.COLUMN_LAST_MODIFIED,
-            Document.COLUMN_SIZE,
+            Document.COLUMN_SIZE
         )
         val out = ArrayList<Child>()
         resolver.query(uri, cols, null, null, null)?.use { c ->
@@ -49,7 +49,7 @@ class SafNoteStore(
                     name = c.getString(1) ?: continue,
                     mime = c.getString(2) ?: "",
                     modified = if (c.isNull(3)) 0 else c.getLong(3),
-                    size = if (c.isNull(4)) 0 else c.getLong(4),
+                    size = if (c.isNull(4)) 0 else c.getLong(4)
                 )
             }
         }
@@ -75,7 +75,8 @@ class SafNoteStore(
         return parentId
     }
 
-    private fun exists(id: String): Boolean = resolver.query(docUri(id), arrayOf(Document.COLUMN_DOCUMENT_ID), null, null, null)?.use { it.count > 0 } ?: false
+    private fun exists(id: String): Boolean =
+        resolver.query(docUri(id), arrayOf(Document.COLUMN_DOCUMENT_ID), null, null, null)?.use { it.count > 0 } ?: false
 
     private fun ensureFolder(path: String): String {
         if (path.isEmpty()) return rootId
@@ -118,7 +119,7 @@ class SafNoteStore(
                 path = path,
                 isFolder = c.getString(0) == Document.MIME_TYPE_DIR,
                 modifiedAt = if (c.isNull(1)) 0 else c.getLong(1),
-                size = if (c.isNull(2)) 0 else c.getLong(2),
+                size = if (c.isNull(2)) 0 else c.getLong(2)
             )
         }
     }
@@ -168,7 +169,9 @@ class SafNoteStore(
             val finalUri = DocumentsContract.renameDocument(resolver, tmpUri, name)
             if (finalUri == null) {
                 // Put the old file back.
-                children(parentId).firstOrNull { it.name == bakName }?.let { DocumentsContract.renameDocument(resolver, docUri(it.id), name) }
+                children(parentId).firstOrNull {
+                    it.name == bakName
+                }?.let { DocumentsContract.renameDocument(resolver, docUri(it.id), name) }
                 throw StoreException("Cannot write $path")
             }
             ids[path] = DocumentsContract.getDocumentId(finalUri)
