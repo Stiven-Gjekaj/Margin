@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_reminders">Kujtesa</string>
+    <string name="channel_reminders_desc">Një njoftim në orën e një plani, ose para saj.</string>
+    <string name="channel_digest">Përmbledhja e mëngjesit</string>
+    <string name="channel_digest_desc">Një njoftim çdo mëngjes me planet e ditës.</string>
+    <string name="reminder_open">Hap</string>
+    <string name="reminder_done">U bë</string>
+    <string name="digest_title">Sot: %1$d plane</string>
+    <string name="digest_empty">Asnjë plan sot.</string>
+</resources>

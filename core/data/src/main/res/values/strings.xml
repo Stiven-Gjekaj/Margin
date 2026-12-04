@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_reminders_desc">A note at the time of a plan, or before it.</string>
+    <string name="channel_digest">Morning summary</string>
+    <string name="channel_digest_desc">One note each morning with the plans of the day.</string>
+    <string name="reminder_open">Open</string>
+    <string name="reminder_done">Done</string>
+    <string name="digest_title">Today: %1$d plans</string>
+    <string name="digest_empty">No plans today.</string>
+</resources>

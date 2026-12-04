@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- A page with a margin line. Notification icons use one color. -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,3h12a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-12a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2zM8,3v18h1.5v-18zM11,7h6v1.5h-6zM11,11h6v1.5h-6zM11,15h4v1.5h-4z"/>
+</vector>
