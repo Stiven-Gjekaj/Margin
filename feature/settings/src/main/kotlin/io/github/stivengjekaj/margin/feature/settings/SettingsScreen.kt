@@ -29,7 +29,7 @@ import io.github.stivengjekaj.margin.core.ui.AppIcon
 import io.github.stivengjekaj.margin.core.ui.MarginTopBar
 import io.github.stivengjekaj.margin.core.ui.SectionHeader
 
-private enum class Page { MAIN, THEMES, LAYOUT, DATES, NOTES, REMINDERS, APP_ICON, ABOUT }
+private enum class Page { MAIN, THEMES, LAYOUT, DATES, NOTES, REMINDERS, APP_ICON, TIPS, ABOUT }
 
 /**
  * The settings, with its own small page stack. Back goes to the main list first.
@@ -80,6 +80,7 @@ fun SettingsScreen(
         Page.NOTES -> stringResource(R.string.set_notes)
         Page.REMINDERS -> stringResource(R.string.set_reminders)
         Page.APP_ICON -> stringResource(R.string.ai_title)
+        Page.TIPS -> stringResource(R.string.tips_title)
         Page.ABOUT -> stringResource(R.string.ab_title)
     }
     Scaffold(
@@ -107,6 +108,7 @@ fun SettingsScreen(
                     SectionHeader(stringResource(R.string.set_section_data))
                     BackupRows(vm)
                     extraRows()
+                    NavRow(stringResource(R.string.tips_title), stringResource(R.string.tips_sub), AppIcon.Bolt) { page = Page.TIPS }
                     NavRow(stringResource(R.string.ab_title), stringResource(R.string.ab_sub), AppIcon.Info) { page = Page.ABOUT }
                 }
 
@@ -121,6 +123,8 @@ fun SettingsScreen(
                 Page.REMINDERS -> RemindersPage(settings, vm, onOpenBattery)
 
                 Page.APP_ICON -> AppIconPage(vm, appIcon, appIcons)
+
+                Page.TIPS -> TipsPage()
 
                 Page.ABOUT -> AboutPage()
             }

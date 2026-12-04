@@ -224,4 +224,39 @@
     <string name="th_new">Temë e re</string>
     <string name="th_hint">Prek një temë për ta përdorur. Mbaj të shtypur një temë për ta ndryshuar, ruajtur si skedar, ndarë ose fshirë. Një temë e gatshme hapet si kopje.</string>
     <string name="th_more_actions">Shfaq veprimet e temës</string>
+    <string name="tips_title">Këshilla</string>
+    <string name="tips_sub">Gjeste dhe funksione që nuk duken menjëherë</string>
+    <string name="tips_notes">Shënimet</string>
+    <string name="tips_dates">Datat dhe kalendari</string>
+    <string name="tips_home">Kreu dhe widget-et</string>
+    <string name="tips_look">Pamja</string>
+    <string-array name="tips_notes_items">
+        <item>Mbaj të shtypur një shënim për ta fiksuar, riemërtuar, zhvendosur ose fshirë.</item>
+        <item>Mbaj të shtypur një dosje për të krijuar një shënim ose dosje brenda saj.</item>
+        <item>Shkruaj [[ për një lidhje me një shënim tjetër. Del një listë me shënimet që përputhen.</item>
+        <item>Shkruaj # dhe një fjalë për të shtuar një etiketë, si #shtëpi.</item>
+        <item>Butoni i syrit lart në shënim shfaq shënimin të formatuar. Prek një lidhje atje për të hapur atë shënim.</item>
+        <item>Një shënim i fshirë shkon te koshi. Hape koshin nga menyja e listës së shënimeve.</item>
+    </string-array>
+    <string-array name="tips_dates_items">
+        <item>Shkruaj një datë si zakonisht, shqip ose anglisht: \"nesër në orën 9\", \"të premten tjetër\", \"më 12 mars\", \"tomorrow at 10:00\".</item>
+        <item>Një datë në `kod` nuk del në kalendar.</item>
+        <item>Në një shënim, vendos kursorin në një datë të nënvizuar për ta konfirmuar, ndryshuar ose hedhur poshtë.</item>
+        <item>Në pamjen e muajit, mbaj të shtypur një hyrje dhe tërhiqe në një ditë tjetër.</item>
+        <item>Prek një hyrje për detajet dhe kujtesat. \"Ndrysho edhe tekstin e shënimit\" shkruan datën e re në shënim.</item>
+        <item>Në kuti, rrëshqit një hyrje djathtas për ta konfirmuar ose majtas për ta hedhur poshtë.</item>
+        <item>\"Shto një plan për këtë ditë\" e shkruan planin në shënimin ditor të asaj dite.</item>
+    </string-array>
+    <string-array name="tips_home_items">
+        <item>Prek lapsin te Kreu për të shtuar, hequr, zmadhuar ose lëvizur kartat. Mbaj të shtypur një kartë dhe tërhiqe.</item>
+        <item>Prek një etiketë te Kreu për ta kërkuar.</item>
+        <item>Për të shtuar një widget, mbaj të shtypur një vend bosh në ekranin kryesor të telefonit, zgjidh Widget-et dhe gjej Margin.</item>
+    </string-array>
+    <string-array name="tips_look_items">
+        <item>Te Temat, prek një temë për ta përdorur. Mbaj të shtypur një temë për ta ndryshuar, ruajtur si skedar ose ndarë.</item>
+        <item>Tema e re fillon nga tema në përdorim. Një temë e gatshme hapet gjithmonë si kopje.</item>
+        <item>Për të përdorur një temë nga një person tjetër, prek Nga një skedar ose Nga teksti te Temat.</item>
+        <item>Çdo ekran mund të ketë sfondin e vet: një ngjyrë, një gradient, një foto ose një GIF.</item>
+        <item>Cilësimet, Ikona e aplikacionit ndryshon ikonën në ekranin kryesor të telefonit.</item>
+    </string-array>
 </resources>

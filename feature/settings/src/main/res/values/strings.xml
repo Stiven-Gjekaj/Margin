@@ -224,4 +224,39 @@
     <string name="th_new">New theme</string>
     <string name="th_hint">Tap a theme to use it. Touch and hold a theme to edit it, save it as a file, share it, or delete it. A ready-made theme opens as a copy.</string>
     <string name="th_more_actions">Show the theme actions</string>
+    <string name="tips_title">Tips</string>
+    <string name="tips_sub">Gestures and functions that are easy to miss</string>
+    <string name="tips_notes">Notes</string>
+    <string name="tips_dates">Dates and the calendar</string>
+    <string name="tips_home">Home and widgets</string>
+    <string name="tips_look">The look</string>
+    <string-array name="tips_notes_items">
+        <item>Touch and hold a note to pin, rename, move, or delete it.</item>
+        <item>Touch and hold a folder to make a note or a folder in it.</item>
+        <item>Type [[ to link to another note. A list of the notes that match shows.</item>
+        <item>Type # and a word to add a tag, such as #home.</item>
+        <item>The eye button at the top of a note shows the formatted note. Tap a link there to open that note.</item>
+        <item>A deleted note goes to the trash. Open the trash from the menu of the notes list.</item>
+    </string-array>
+    <string-array name="tips_dates_items">
+        <item>Write a date as usual, in English or Albanian: \"tomorrow at 10:00\", \"next Friday\", \"on 12 March\", \"nesër në orën 9\".</item>
+        <item>A date in `code` stays out of the calendar.</item>
+        <item>In a note, put the cursor in an underlined date to confirm it, change it, or dismiss it.</item>
+        <item>In the month view, touch and hold an entry and drag it to another day.</item>
+        <item>Tap an entry for its details and reminders. \"Change the note text too\" writes the new date into the note.</item>
+        <item>In the inbox, swipe an entry right to confirm it, or left to dismiss it.</item>
+        <item>\"Add a plan for this day\" writes the plan into the daily note of that day.</item>
+    </string-array>
+    <string-array name="tips_home_items">
+        <item>Tap the pencil on Home to add, remove, resize, or move cards. Touch and hold a card and drag it.</item>
+        <item>Tap a tag on Home to search for it.</item>
+        <item>To add a widget, touch and hold an empty place on the home screen of the phone, choose Widgets, and find Margin.</item>
+    </string-array>
+    <string-array name="tips_look_items">
+        <item>In Themes, tap a theme to use it. Touch and hold a theme to edit it, save it as a file, or share it.</item>
+        <item>New theme starts from the theme in use. A ready-made theme always opens as a copy.</item>
+        <item>To use a theme from another person, tap From a file or From text in Themes.</item>
+        <item>Each screen can have its own background: a color, a gradient, a picture, or a GIF.</item>
+        <item>Settings, App icon changes the icon on the home screen of the phone.</item>
+    </string-array>
 </resources>
