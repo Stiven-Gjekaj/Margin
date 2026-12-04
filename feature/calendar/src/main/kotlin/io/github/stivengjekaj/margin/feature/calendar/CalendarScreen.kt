@@ -292,7 +292,8 @@ private fun AgendaView(state: CalendarUiState, vm: CalendarViewModel) {
         groups.forEach { (day, list) ->
             item(key = "h$day") {
                 Text(
-                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) } + if (day == today) " · $todayLabel" else "",
+                    day.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault())).replaceFirstChar { it.titlecase(Locale.getDefault()) } +
+                        if (day == today) " · $todayLabel" else "",
                     style = Margin.type.label,
                     color = if (day == today) Margin.colors.accent else Margin.colors.primary,
                     modifier = Modifier.padding(start = Margin.spacing.lg, top = Margin.spacing.lg, bottom = Margin.spacing.xs).semantics { heading() }
