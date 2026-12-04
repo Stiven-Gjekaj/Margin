@@ -16,3 +16,66 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Lint, test, and build
         run: ./gradlew ktlintCheck check testDebugUnitTest :extraction:test :core:model:test assembleDebug
+
+  # Builds the release APKs with the release key from the repository secrets.
+  # A push to a branch keeps the APKs as a run artifact. A push of a tag such as v1.0.1 also makes a GitHub release.
+  # Without the secrets, the job builds nothing: an APK with a random CI debug key cannot update an installed app.
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_KEY: ${{ secrets.MARGIN_KEYSTORE_BASE64 != '' }}
+    steps:
+      - name: Stop when the release key is not set
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::No release key. Add the MARGIN_* secrets to build the release APKs. See docs/INSTALL.md."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-java@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.HAS_KEY == 'true'
+      - name: Write the release key
+        if: env.HAS_KEY == 'true'
+        env:
+          MARGIN_KEYSTORE_BASE64: ${{ secrets.MARGIN_KEYSTORE_BASE64 }}
+        run: |
+          echo "$MARGIN_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/margin-release.jks"
+          echo "MARGIN_STORE_FILE=$RUNNER_TEMP/margin-release.jks" >> "$GITHUB_ENV"
+      - name: Build the release APKs
+        if: env.HAS_KEY == 'true'
+        env:
+          MARGIN_STORE_PASSWORD: ${{ secrets.MARGIN_STORE_PASSWORD }}
+          MARGIN_KEY_ALIAS: ${{ secrets.MARGIN_KEY_ALIAS }}
+          MARGIN_KEY_PASSWORD: ${{ secrets.MARGIN_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease
+      - name: Check that the release key signed the APKs
+        if: env.HAS_KEY == 'true'
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          for apk in app/build/outputs/apk/release/*.apk; do
+            dn="$("$apksigner" verify --print-certs "$apk" | grep -m1 'certificate DN')"
+            echo "$apk: $dn"
+            if echo "$dn" | grep -q "Android Debug"; then echo "::error::$apk has the debug key"; exit 1; fi
+          done
+      - name: Keep the APKs
+        if: env.HAS_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: margin-release-apks
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - name: Make a GitHub release for a version tag
+        if: env.HAS_KEY == 'true' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/release/*.apk --title "Margin $GITHUB_REF_NAME" --generate-notes
+      - name: Remove the release key
+        if: always() && env.HAS_KEY == 'true'
+        run: rm -f "$RUNNER_TEMP/margin-release.jks"
