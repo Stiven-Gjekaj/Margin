@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -36,7 +37,21 @@ fun MarginRoot(openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {},
     MarginTheme(spec = spec, fontResolver = viewModel.fontResolver) {
         val icons = rememberIconPackProvider(spec.icons.iconPackPackage, viewModel.iconPacks)
         CompositionLocalProvider(LocalBackgroundDir provides viewModel.backgroundDir, LocalIconPainterProvider provides icons) {
-            MarginShell(settings = s.settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
+            val settings = s.settings
+            // The app decides one time. The folder step sets a folder, and onboarding must stay open after it.
+            val needsOnboarding = rememberSaveable { !settings.onboardingDone && settings.notesRootUri == null }
+            when {
+                settings.onboardingDone -> MarginShell(settings = settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
+
+                // An install with a folder from before onboarding goes straight to the app.
+                !needsOnboarding -> {
+                    val onboarding: OnboardingViewModel = hiltViewModel()
+                    LaunchedEffect(Unit) { onboarding.skipForExistingFolder() }
+                    MarginShell(settings = settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
+                }
+
+                else -> Onboarding(activeThemeId = spec.id, fontResolver = viewModel.fontResolver)
+            }
         }
     }
 }
