@@ -64,6 +64,24 @@ internal fun AboutPage() {
         color = Margin.colors.textPrimary,
         modifier = Modifier.padding(horizontal = Margin.spacing.lg)
     )
+    SectionHeader(stringResource(R.string.ab_license))
+    Text(
+        stringResource(R.string.ab_license_text),
+        style = Margin.type.body,
+        color = Margin.colors.textPrimary,
+        modifier = Modifier.padding(horizontal = Margin.spacing.lg)
+    )
+    io.github.stivengjekaj.margin.core.ui.MarginListItem(
+        title = stringResource(R.string.ab_license_open),
+        subtitle = "gnu.org/licenses/gpl-3.0",
+        onClick = {
+            runCatching {
+                context.startActivity(
+                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html"))
+                )
+            }
+        }
+    )
     SectionHeader(stringResource(R.string.ab_libraries))
     LIBRARIES.forEach { (name, license) -> io.github.stivengjekaj.margin.core.ui.MarginListItem(title = name, subtitle = license) }
     SectionHeader(stringResource(R.string.ab_fonts))

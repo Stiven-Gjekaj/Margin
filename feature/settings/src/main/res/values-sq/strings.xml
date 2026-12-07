@@ -259,4 +259,7 @@
         <item>Çdo ekran mund të ketë sfondin e vet: një ngjyrë, një gradient, një foto ose një GIF.</item>
         <item>Cilësimet, Ikona e aplikacionit ndryshon ikonën në ekranin kryesor të telefonit.</item>
     </string-array>
+    <string name="ab_license">Licenca</string>
+    <string name="ab_license_text">Copyright 2026 Stiven Gjekaj. Margin është softuer i lirë: mund ta ndash dhe ta ndryshosh sipas kushteve të GNU General Public License, versioni 3 ose më i ri. Margin nuk vjen me asnjë garanci.</string>
+    <string name="ab_license_open">Lexo GNU General Public License</string>
 </resources>

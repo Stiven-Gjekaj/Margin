@@ -259,4 +259,7 @@
         <item>Each screen can have its own background: a color, a gradient, a picture, or a GIF.</item>
         <item>Settings, App icon changes the icon on the home screen of the phone.</item>
     </string-array>
+    <string name="ab_license">Licence</string>
+    <string name="ab_license_text">Copyright 2026 Stiven Gjekaj. Margin is free software: you can share it and change it under the terms of the GNU General Public License, version 3 or later. Margin comes with no warranty.</string>
+    <string name="ab_license_open">Read the GNU General Public License</string>
 </resources>
