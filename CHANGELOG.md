@@ -12,6 +12,13 @@ number.
 A tag such as `v1.0.1` builds the signed APKs and attaches them to a release
 on GitHub. [docs/releasing.md](docs/releasing.md) has the steps.
 
+## 1.0.2 (2026-12-07)
+
+- Margin is now under the GNU General Public License, version 3 or later.
+  The releases 1.0.0 and 1.0.1 stay under the MIT licence.
+- Settings, About and privacy shows the licence notice, with a link to the
+  full text.
+
 ## 1.0.1 (2026-12-04)
 
 - A new app icon and a README banner: a letter M whose first stroke is the
