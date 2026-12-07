@@ -47,6 +47,8 @@ the calendar. You do not fill in a form.
 **Private**
 - No account, no analytics, no advertisements.
 - Your notes stay in your folder. Nothing goes to a server.
+- Updates from GitHub inside the app, with a daily check that you can turn
+  off.
 - Backup and restore of the settings, themes and date corrections in one
   file.
 

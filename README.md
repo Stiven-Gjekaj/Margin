@@ -89,7 +89,8 @@ There is no account and no analytics.
 
 **Private**
 - No account, no analytics, no advertisements
-- The only network use is the optional ML Kit model download
+- The network use is the optional ML Kit model download, and a daily check of
+  GitHub for a newer version, which you can turn off
 - Backup and restore of the settings, themes, date corrections, and
   reminders in one file
 
@@ -106,7 +107,8 @@ Margin is not on Google Play. Download the APK from the
 | `app-x86_64-release.apk` | Emulators and some Chromebooks. |
 
 Open the file on the phone, and let the app that opened it install unknown
-apps. [docs/INSTALL.md](docs/INSTALL.md) has each step, the update, and the
+apps. From version 1.0.3, Margin finds a newer release by itself and offers
+to install it. [docs/INSTALL.md](docs/INSTALL.md) has each step, the update, and the
 release key.
 
 ## Build
