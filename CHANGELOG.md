@@ -12,6 +12,13 @@ number.
 A tag such as `v1.0.1` builds the signed APKs and attaches them to a release
 on GitHub. [docs/releasing.md](docs/releasing.md) has the steps.
 
+## 1.0.3 (2026-12-07)
+
+- Updates inside the app. Once a day, Margin asks GitHub for a newer release
+  and offers it in a dialog. Tap Update, then Install. Settings, About and
+  privacy has a "Check for updates" button and a switch for the daily check.
+- The privacy text names the update check as the second use of the network.
+
 ## 1.0.2 (2026-12-07)
 
 - Margin is now under the GNU General Public License, version 3 or later.
