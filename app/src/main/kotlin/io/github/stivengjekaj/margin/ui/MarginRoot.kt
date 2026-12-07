@@ -43,7 +43,11 @@ fun MarginRoot(openRequest: OpenRequest? = null, onOpenHandled: () -> Unit = {},
             // The app decides one time. The folder step sets a folder, and onboarding must stay open after it.
             val needsOnboarding = rememberSaveable { !settings.onboardingDone && settings.notesRootUri == null }
             when {
-                settings.onboardingDone -> MarginShell(settings = settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
+                settings.onboardingDone -> {
+                    MarginShell(settings = settings, openRequest = openRequest, onOpenHandled = onOpenHandled)
+                    val update by viewModel.startUpdate.collectAsStateWithLifecycle()
+                    update?.let { io.github.stivengjekaj.margin.feature.settings.UpdateDialog(it, onClose = { viewModel.startUpdate.value = null }) }
+                }
 
                 // An install with a folder from before onboarding goes straight to the app.
                 !needsOnboarding -> {

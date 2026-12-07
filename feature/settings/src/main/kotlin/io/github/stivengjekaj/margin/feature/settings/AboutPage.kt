@@ -64,6 +64,8 @@ internal fun AboutPage() {
         color = Margin.colors.textPrimary,
         modifier = Modifier.padding(horizontal = Margin.spacing.lg)
     )
+    SectionHeader(stringResource(R.string.up_title))
+    UpdateSection()
     SectionHeader(stringResource(R.string.ab_license))
     Text(
         stringResource(R.string.ab_license_text),

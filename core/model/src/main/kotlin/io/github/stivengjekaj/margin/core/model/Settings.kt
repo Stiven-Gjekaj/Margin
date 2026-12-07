@@ -70,7 +70,5 @@ data class AppSettings(
     /** True when the app asks GitHub for a newer release, at most once a day. */
     val updateCheck: Boolean = true,
     /** The time of the last automatic update check. */
-    val lastUpdateCheck: Long = 0,
-    /** A version that the user chose to skip. The app does not show it again on start. */
-    val skippedUpdateVersion: String? = null
+    val lastUpdateCheck: Long = 0
 )

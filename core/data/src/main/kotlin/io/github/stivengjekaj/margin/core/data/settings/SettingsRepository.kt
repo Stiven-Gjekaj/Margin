@@ -54,8 +54,7 @@ class SettingsRepository internal constructor(private val store: DataStore<Prefe
                 hiddenSystemCalendarIds = now.hiddenSystemCalendarIds,
                 appIconAlias = now.appIconAlias,
                 extractionVersion = now.extractionVersion,
-                lastUpdateCheck = now.lastUpdateCheck,
-                skippedUpdateVersion = now.skippedUpdateVersion
+                lastUpdateCheck = now.lastUpdateCheck
             )
         }
     }

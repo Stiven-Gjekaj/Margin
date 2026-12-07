@@ -28,7 +28,8 @@ class MainViewModel @Inject constructor(
     settings: SettingsRepository,
     private val themes: ThemeRepository,
     private val notes: NotesRepository,
-    val iconPacks: IconPackRepository
+    val iconPacks: IconPackRepository,
+    private val updates: io.github.stivengjekaj.margin.core.data.update.UpdateRepository
 ) : ViewModel() {
     val fontResolver = FontResolver(themes.fontDir)
     val backgroundDir: File = themes.backgroundDir
@@ -36,8 +37,12 @@ class MainViewModel @Inject constructor(
     val state: StateFlow<MainUiState?> = combine(settings.settings, themes.choice) { s, t -> MainUiState(s, t) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** A newer version that the check on start found. The root shows a dialog for it. */
+    val startUpdate = kotlinx.coroutines.flow.MutableStateFlow<io.github.stivengjekaj.margin.core.data.update.AvailableUpdate?>(null)
+
     init {
         viewModelScope.launch { themes.load() }
+        viewModelScope.launch { startUpdate.value = runCatching { updates.checkOnStart() }.getOrNull() }
     }
 
     /** Scans the notes folder. The app calls it on start and on each return to the app. */

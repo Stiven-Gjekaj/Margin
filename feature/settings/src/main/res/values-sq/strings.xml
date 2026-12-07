@@ -216,7 +216,7 @@
     <string name="ab_version">Versioni %1$s</string>
     <string name="ab_tagline">Shënime në skedarë të thjeshtë Markdown. Një kalendar që e bëjnë datat e shënimeve të tua.</string>
     <string name="ab_privacy">Privatësia</string>
-    <string name="ab_privacy_text">Margin nuk ka llogari, analitikë apo reklama. Shënimet qëndrojnë në dosjen që zgjedh ti. Indeksi, cilësimet dhe kujtesat qëndrojnë në këtë pajisje. Aplikacioni përdor rrjetin vetëm për një gjë: aplikacioni mund të shkarkojë nga Google modelin ML Kit për njohjen e datave. Modeli pastaj punon në këtë pajisje. Asnjë tekst shënimi nuk shkon në një server. Nëse aktivizon kalendarët e pajisjes, aplikacioni i lexon dhe nuk shkruan kurrë në to.</string>
+    <string name="ab_privacy_text">Margin nuk ka llogari, analitikë apo reklama. Shënimet qëndrojnë në dosjen që zgjedh ti. Indeksi, cilësimet dhe kujtesat qëndrojnë në këtë pajisje. Aplikacioni përdor rrjetin vetëm për dy gjëra. Mund të shkarkojë nga Google modelin ML Kit për njohjen e datave, dhe modeli pastaj punon në këtë pajisje. Një herë në ditë, pyet GitHub për një version më të ri të Margin, dhe e shkarkon kur prek Përditëso. Këtë kontroll mund ta fikësh te Përditësimet. Asnjë tekst shënimi nuk shkon në një server. Nëse aktivizon kalendarët e pajisjes, aplikacioni i lexon dhe nuk shkruan kurrë në to.</string>
     <string name="ab_libraries">Libraritë</string>
     <string name="ab_fonts">Shkronjat</string>
     <string name="ab_close">Mbyll</string>
@@ -262,4 +262,22 @@
     <string name="ab_license">Licenca</string>
     <string name="ab_license_text">Copyright 2026 Stiven Gjekaj. Margin është softuer i lirë: mund ta ndash dhe ta ndryshosh sipas kushteve të GNU General Public License, versioni 3 ose më i ri. Margin nuk vjen me asnjë garanci.</string>
     <string name="ab_license_open">Lexo GNU General Public License</string>
+    <string name="up_title">Përditësimet</string>
+    <string name="up_installed">Versioni %1$s është i instaluar.</string>
+    <string name="up_checking">Aplikacioni pyet GitHub për versionin më të ri.</string>
+    <string name="up_latest">Versioni %1$s është më i riu.</string>
+    <string name="up_available">Versioni %1$s është i disponueshëm.</string>
+    <string name="up_downloading">Versioni %1$s po shkarkohet.</string>
+    <string name="up_ready">Versioni %1$s është gati për instalim.</string>
+    <string name="up_failed_network">Aplikacioni nuk arrin GitHub. Sigurohu që pajisja ka lidhje me rrjetin.</string>
+    <string name="up_failed_download">Shkarkimi nuk përfundoi.</string>
+    <string name="up_check">Kontrollo për përditësime</string>
+    <string name="up_download">Shkarko</string>
+    <string name="up_install">Instalo</string>
+    <string name="up_update">Përditëso</string>
+    <string name="up_retry">Provo përsëri</string>
+    <string name="up_later">Më vonë</string>
+    <string name="up_auto">Kontrollo për përditësime një herë në ditë</string>
+    <string name="up_dialog_title">Margin %1$s është i disponueshëm</string>
+    <string name="up_dialog_hint">Shënimet dhe cilësimet mbeten. Android të kërkon ta konfirmosh përditësimin. Herën e parë, Android të kërkon të lejosh Margin të instalojë aplikacione.</string>
 </resources>

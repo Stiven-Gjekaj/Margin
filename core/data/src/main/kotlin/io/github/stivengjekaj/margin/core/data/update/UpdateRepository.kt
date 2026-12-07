@@ -63,14 +63,14 @@ class UpdateRepository @Inject constructor(
 
     /**
      * The check on each start of the app. It runs only when the setting is on, the last check is a day old,
-     * and the build is a release build. It gives an update that the user did not skip, or null.
+     * and the build is a release build. It gives the update, or null.
      */
     suspend fun checkOnStart(now: Long = System.currentTimeMillis()): AvailableUpdate? {
         val s = settings.current()
         if (!s.updateCheck || isDebugBuild || !UpdateMath.checkIsDue(s.lastUpdateCheck, now)) return null
         val update = check() ?: return null
         settings.update { it.copy(lastUpdateCheck = now) }
-        return update.takeIf { it.version != s.skippedUpdateVersion }
+        return update
     }
 
     /** Asks GitHub for the newest release now. The user started it, or the check on start did. */
@@ -84,8 +84,6 @@ class UpdateRepository @Inject constructor(
         _state.value = if (update == null) UpdateState.UpToDate(installedVersion) else UpdateState.Available(update)
         update
     }
-
-    suspend fun skip(update: AvailableUpdate) = settings.update { it.copy(skippedUpdateVersion = update.version) }
 
     /** Downloads the APK into the cache of the app. An old download is deleted first. */
     suspend fun download(update: AvailableUpdate): File? = lock.withLock {
