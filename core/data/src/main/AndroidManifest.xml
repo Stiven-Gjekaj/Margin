@@ -10,7 +10,21 @@
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
         android:maxSdkVersion="32" />
 
+    <!-- The update check asks GitHub for the newest release, and downloads its APK. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Opens the installer of Android for a downloaded update. The user allows it in the system settings. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_paths" />
+        </provider>
         <receiver
             android:name=".reminders.ReminderReceiver"
             android:exported="false" />

@@ -42,7 +42,8 @@ class SettingsRepository internal constructor(private val store: DataStore<Prefe
 
     /**
      * Restores settings from a backup. The values that belong to this device stay the same:
-     * the notes folder, the onboarding state, the device calendar ids, the launcher icon and the index version.
+     * the notes folder, the onboarding state, the device calendar ids, the launcher icon, the index version
+     * and the state of the update check.
      */
     suspend fun importJson(text: String) {
         val incoming = json.decodeFromString(AppSettings.serializer(), text)
@@ -52,7 +53,9 @@ class SettingsRepository internal constructor(private val store: DataStore<Prefe
                 onboardingDone = now.onboardingDone,
                 hiddenSystemCalendarIds = now.hiddenSystemCalendarIds,
                 appIconAlias = now.appIconAlias,
-                extractionVersion = now.extractionVersion
+                extractionVersion = now.extractionVersion,
+                lastUpdateCheck = now.lastUpdateCheck,
+                skippedUpdateVersion = now.skippedUpdateVersion
             )
         }
     }
