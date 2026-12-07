@@ -35,7 +35,12 @@ in scope:
   must not lose a note.
 - A restore that changes data from a file that is not a Margin backup.
 - A fault that sends note text, settings, or calendar data off the device. The
-  only network use of the app is the optional ML Kit model download.
+  network use of the app is the optional ML Kit model download and the update
+  check.
+- A fault in the update inside the app. It asks GitHub only for the newest
+  release of this repository, and downloads an APK only from the releases of
+  this repository. Android installs it only when its signature is the same as
+  the installed app.
 - A widget, a notification, or a shortcut that shows note text on the lock
   screen against the settings of the device.
 - A write to a device calendar. Margin only reads them.

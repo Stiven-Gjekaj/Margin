@@ -16,7 +16,8 @@ truth, and the app index is only a cache. The app has no account, no
 analytics, and no server of its own.
 
 A pull request that adds an account, analytics, advertising, or a network
-service is refused. So is a change that keeps a note somewhere other than the
+service is refused. The only network uses are the optional ML Kit model and
+the update check on GitHub. So is a change that keeps a note somewhere other than the
 folder of the user. The reasons are in [docs/decisions.md](docs/decisions.md).
 
 ## Ways to help

@@ -48,8 +48,11 @@ deadline.
 
 ## 6. Services of other parties
 
-If you choose, the Software downloads the ML Kit date model from Google. Google
-has its own terms and its own privacy policy. Icon packs, fonts, and pictures
+If you choose, the Software downloads the ML Kit date model from Google. Once a
+day, unless you turn it off, the Software asks the GitHub API for the newest
+release of the Software, and downloads it when you choose to update. Google
+and GitHub have their own terms and their own privacy policies, and they can
+see your IP address, as any server on the internet can. Icon packs, fonts, and pictures
 that you import belong to their own authors, under their own licences.
 
 ## 7. Your data
