@@ -10,7 +10,7 @@ _Write as usual. Margin finds the dates in your notes and puts them in the calen
 ![Kotlin](https://img.shields.io/badge/kotlin-3a5ba0?style=for-the-badge&logo=kotlin&logoColor=f4efe4)
 ![Jetpack Compose](https://img.shields.io/badge/jetpack_compose-3a5ba0?style=for-the-badge&logo=jetpackcompose&logoColor=f4efe4)
 ![English and Albanian](https://img.shields.io/badge/english_%C2%B7_shqip-c2410c?style=for-the-badge&logoColor=f4efe4)
-[![MIT licence](https://img.shields.io/badge/mit_licence-1a1b1d?style=for-the-badge&logoColor=f4efe4)](LICENSE)
+[![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-1a1b1d?style=for-the-badge&logoColor=f4efe4)](LICENSE)
 
 <p align="center">
   <a href="https://github.com/Stiven-Gjekaj/Margin/releases/latest"><img src="https://img.shields.io/github/v/release/Stiven-Gjekaj/Margin?style=for-the-badge&color=c2410c&labelColor=1a1b1d&label=Download" alt="Download the newest release"/></a>
@@ -181,7 +181,10 @@ languages on each note.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The bundled fonts use the SIL Open Font License
+GNU General Public License, version 3 or later. See [LICENSE](LICENSE).
+You can use, study, share, and change Margin. A changed version that you share
+must also be free software under the GPL, with its source code. The releases
+v1.0.0 and v1.0.1 are MIT. The bundled fonts use the SIL Open Font License
 1.1, in [core/theme/src/main/assets/licenses/](core/theme/src/main/assets/licenses/).
 The app shows each library and its license in
 **Settings > About and privacy**.
