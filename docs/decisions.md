@@ -41,7 +41,8 @@ The engineering decisions of each build phase are in
 
 - The repository is public: `Stiven-Gjekaj/Margin`.
 - The licence is MIT, as for the other projects of the owner. The agent chose
-  it to match them. The owner can change it.
+  it to match them. The owner can change it. (Replaced on 2026-12-07, see
+  "Licence: GPL-3.0".)
 
 ## 2026-12-04: Releases
 
@@ -56,3 +57,12 @@ The engineering decisions of each build phase are in
   header, badges, and a navigation row.
 - The README header shows a banner in place of the icon and the title.
 - The app icon and the banner are a new design, made with Fable 5.2.
+
+## 2026-12-07: Licence: GPL-3.0
+
+- The licence is the GNU General Public License, version 3 or later.
+- The owner chose it. The releases v1.0.0 and v1.0.1 stay under the MIT
+  licence that they were released with.
+- The About page in the app shows the licence notice, as section 5(d) of the
+  GPL asks for an interactive program.
+
