@@ -66,3 +66,15 @@ The engineering decisions of each build phase are in
 - The About page in the app shows the licence notice, as section 5(d) of the
   GPL asks for an interactive program.
 
+## 2026-12-07: Updates inside the app
+
+- Margin checks GitHub for a newer release once a day, and offers it in a
+  dialog. The user can check by hand and turn off the daily check in
+  Settings, About and privacy.
+- It downloads the APK for the processor of the device, only from the
+  releases of this repository, and opens the installer of Android. Android
+  installs it only when the signature is the same.
+- The owner chose this over Obtainium, a separate app that tracks releases.
+- This is the second network use, after the ML Kit model. The privacy text in
+  the app and the documents say so.
+
