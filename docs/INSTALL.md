@@ -42,6 +42,15 @@ reminder can come late or not at all. In Margin, go to
 
 ## Update
 
+From version 1.0.3, Margin updates itself. Once a day it asks GitHub for the
+newest release. When there is one, a dialog offers it. Tap **Update**, and then
+**Install**. The first time, Android asks you to let Margin install apps: turn
+on **Allow from this source** and go back. Android then asks you to confirm
+the update. You can also check by hand in **Settings > About and privacy >
+Updates**, and turn off the daily check there.
+
+To install an update by hand:
+
 1. Build the new APK with the same release key as before.
 2. Increase `versionCode` in `app/build.gradle.kts` by 1 before the build.
    Android does not install an APK with a lower `versionCode` over a higher
