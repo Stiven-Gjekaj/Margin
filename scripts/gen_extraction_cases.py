@@ -337,6 +337,11 @@ case("en", R5, "Call tomorrow at 2:30", E("tomorrow at 2:30", "2027-10-31T02:30"
 case("en", R5, "Call in 2 days at 10", E("in 2 days at 10", "2027-11-01T10:00", "TIME"))
 case("sq", R4, "Nesër në orën 2:30", E("Nesër në orën 2:30", "2027-03-28T03:30", "TIME"))
 
+case("en", R1, "Dinner tonight at 7", E("tonight at 7", at(R1.date(), 19), "TIME"))
+case("en", R1, "Dinner at 7 tonight", E("at 7 tonight", at(R1.date(), 19), "TIME"))
+case("en", R1, "Dinner this evening at 7", E("this evening at 7", at(R1.date(), 19), "TIME"))
+case("sq", R1, "Darkë sonte në orën 8", E("sonte në orën 8", at(R1.date(), 20), "TIME"))
+
 out = "extraction/src/test/resources/margin/cases.tsv"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w", encoding="utf-8") as f:

@@ -435,3 +435,7 @@ en	2027-03-27T12:00	DMY	Call tomorrow at 9	tomorrow at 9|2027-03-28T09:00|-|TIME
 en	2027-10-30T12:00	DMY	Call tomorrow at 2:30	tomorrow at 2:30|2027-10-31T02:30|-|TIME
 en	2027-10-30T12:00	DMY	Call in 2 days at 10	in 2 days at 10|2027-11-01T10:00|-|TIME
 sq	2027-03-27T12:00	DMY	Nesër në orën 2:30	Nesër në orën 2:30|2027-03-28T03:30|-|TIME
+en	2027-03-10T09:00	DMY	Dinner tonight at 7	tonight at 7|2027-03-10T19:00|-|TIME
+en	2027-03-10T09:00	DMY	Dinner at 7 tonight	at 7 tonight|2027-03-10T19:00|-|TIME
+en	2027-03-10T09:00	DMY	Dinner this evening at 7	this evening at 7|2027-03-10T19:00|-|TIME
+sq	2027-03-10T09:00	DMY	Darkë sonte në orën 8	sonte në orën 8|2027-03-10T20:00|-|TIME

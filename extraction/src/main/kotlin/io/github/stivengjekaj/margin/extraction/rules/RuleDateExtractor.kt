@@ -546,6 +546,13 @@ private class Parse(
 
     private fun isRangeJoin(g: String): Boolean = g.trim() in lang.rangeJoin
 
+    /**
+     * A bare hour from 7 to 11 next to an evening date is an evening hour.
+     * "tonight at 7" is 19:00. An explicit time, such as "7pm" or "20:00", does not change.
+     */
+    private fun eveningTime(date: DateAtom, time: TimeAtom): LocalTime =
+        if (!time.explicitMeridiem && (date.time?.hour ?: 0) >= 12 && time.time.hour in 7..11) time.time.plusHours(12) else time.time
+
     private fun combine(atoms: List<Atom>): List<Candidate> {
         val out = ArrayList<Candidate>()
         val used = BooleanArray(atoms.size)
@@ -610,7 +617,7 @@ private class Parse(
             }
             // Date and time in either order.
             if (a is DateAtom && b is TimeAtom && gapAB != null && isGlue(gapAB) && a.granularity == Granularity.DAY) {
-                var time = b.time
+                var time = eveningTime(a, b)
                 var end = b.end
                 // "tomorrow at 8 in the evening": a day part after the time sets am or pm.
                 if (c is TimeAtom && c.vague && isGlue(gap(b.end, c.start)) && !b.explicitMeridiem) {
@@ -625,7 +632,7 @@ private class Parse(
                 continue
             }
             if (a is TimeAtom && b is DateAtom && gapAB != null && isGlue(gapAB) && b.granularity == Granularity.DAY && !(a.vague && b.time != null)) {
-                out += build(a.start, b.end, b.date.atTime(a.time), null, Granularity.TIME, maxOf(a.strength, b.strength) + 0.05f)
+                out += build(a.start, b.end, b.date.atTime(eveningTime(b, a)), null, Granularity.TIME, maxOf(a.strength, b.strength) + 0.05f)
                 used[i] = true
                 used[i + 1] = true
                 i += 2
