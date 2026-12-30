@@ -407,10 +407,15 @@ private class Parse(
         val a2 = ap2.ifEmpty { null }
         val a1 = ap1.ifEmpty { null } ?: a2?.let { second ->
             // "11-1pm" means 11 am to 1 pm. Otherwise the first time takes the meridiem of the second.
-            if (h1.toInt() > h2.toInt() && h1.toInt() < 12 && second.lowercase().startsWith("p")) "am" else second
+            val start = h1.toInt()
+            val end = h2.toInt()
+            val pm = second.lowercase().startsWith("p")
+            if (pm && start < 12 && (start > end || end == 12)) "am" else second
         }
-        val t1 = applyMeridiem(h1.toInt(), m1.ifEmpty { "0" }.toInt(), a1, null) ?: return
-        val t2 = applyMeridiem(h2.toInt(), m2.ifEmpty { "0" }.toInt(), a2, null) ?: return
+        // A range with a colon and no am or pm is a 24-hour time (D13), so the afternoon rule does not apply.
+        val clock = a1 == null && a2 == null && m1.isNotEmpty() && m2.isNotEmpty()
+        val t1 = applyMeridiem(h1.toInt(), m1.ifEmpty { "0" }.toInt(), a1, null, clock) ?: return
+        val t2 = applyMeridiem(h2.toInt(), m2.ifEmpty { "0" }.toInt(), a2, null, clock) ?: return
         add(TimeRangeAtom(range.first, range.last + 1, t1, t2, 0.85f))
     }
 
@@ -418,7 +423,7 @@ private class Parse(
      * Turns an hour into a time. With "am" or "pm", it follows them.
      * A bare hour from 1 to 6 means the afternoon, because people seldom plan at 3 in the night.
      */
-    private fun applyMeridiem(h: Int, m: Int, ap: String?, dayPart: String?): LocalTime? {
+    private fun applyMeridiem(h: Int, m: Int, ap: String?, dayPart: String?, twentyFourHour: Boolean = false): LocalTime? {
         if (h > 23 || m > 59) return null
         val a = ap?.lowercase()?.replace(".", "")
         val hour = when {
@@ -445,6 +450,8 @@ private class Parse(
             h == 0 || h > 12 -> h
 
             h == 12 -> 12
+
+            twentyFourHour -> h
 
             h <= 6 -> h + 12
 
@@ -596,7 +603,7 @@ private class Parse(
                 }
             }
             if (a is DateAtom && b is TimeRangeAtom && gapAB != null && isGlue(gapAB) && a.granularity == Granularity.DAY) {
-                out += build(a.start, b.end, a.date.atTime(b.from), a.date.atTime(b.to), Granularity.RANGE, 0.9f)
+                out += build(a.start, b.end, a.date.atTime(b.from), endDate(a.date, b.from, b.to).atTime(b.to), Granularity.RANGE, 0.9f)
                 used[i] = true
                 used[i + 1] = true
                 i += 2
@@ -705,14 +712,18 @@ private class Parse(
         val next = atoms.getOrNull(after)
         if (next is DateAtom && next.granularity == Granularity.DAY && isGlue(gap(r.end, next.start))) {
             used[after] = true
-            return build(r.start, next.end, next.date.atTime(r.from), next.date.atTime(r.to), Granularity.RANGE, 0.9f)
+            return build(r.start, next.end, next.date.atTime(r.from), endDate(next.date, r.from, r.to).atTime(r.to), Granularity.RANGE, 0.9f)
         }
         if (prev is DateAtom && prev.granularity == Granularity.DAY && isGlue(gap(prev.end, r.start))) {
             used[before] = true
-            return build(prev.start, r.end, prev.date.atTime(r.from), prev.date.atTime(r.to), Granularity.RANGE, 0.9f)
+            return build(prev.start, r.end, prev.date.atTime(r.from), endDate(prev.date, r.from, r.to).atTime(r.to), Granularity.RANGE, 0.9f)
         }
-        return build(r.start, r.end, today.atTime(r.from), today.atTime(r.to), Granularity.RANGE, 0.7f)
+        return build(r.start, r.end, today.atTime(r.from), endDate(today, r.from, r.to).atTime(r.to), Granularity.RANGE, 0.7f)
     }
+
+    /** The day the end of a range falls on: the next day when the end time is not after the start time. */
+    private fun endDate(date: java.time.LocalDate, from: LocalTime, to: LocalTime): java.time.LocalDate =
+        if (to > from) date else date.plusDays(1)
 
     private fun extendRangeStart(start: Int): Int {
         val before = lower.substring(0, start).trimEnd()
