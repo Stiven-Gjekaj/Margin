@@ -416,7 +416,10 @@ private class Parse(
         val clock = a1 == null && a2 == null && m1.isNotEmpty() && m2.isNotEmpty()
         val t1 = applyMeridiem(h1.toInt(), m1.ifEmpty { "0" }.toInt(), a1, null, clock) ?: return
         val t2 = applyMeridiem(h2.toInt(), m2.ifEmpty { "0" }.toInt(), a2, null, clock) ?: return
-        add(TimeRangeAtom(range.first, range.last + 1, t1, t2, 0.85f))
+        // "11:30-1:30" is 11:30 to 13:30, not to 01:30 on the next day. A 24-hour range that starts
+        // before 13:00 takes an end that is not after its start as the afternoon hour.
+        val afterNoon = clock && t1 < LocalTime.of(13, 0) && t2 <= t1 && t2.plusHours(12) > t1
+        add(TimeRangeAtom(range.first, range.last + 1, t1, if (afterNoon) t2.plusHours(12) else t2, 0.85f))
     }
 
     /**
