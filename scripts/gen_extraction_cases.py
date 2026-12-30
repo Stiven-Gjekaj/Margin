@@ -345,6 +345,11 @@ case("en", R1, "Party tomorrow 10pm-2am", E("tomorrow 10pm-2am", at(plus(R1, 1),
 case("en", R1, "Shift 22:00-02:00", E("22:00-02:00", at(today, 22), "RANGE", at(plus(R1, 1), 2)))
 case("en", R1, "Party from 10pm to 2am", E("from 10pm to 2am", at(today, 22), "RANGE", at(plus(R1, 1), 2)))
 
+# A 24-hour range that starts before 13:00 and ends after noon (#3).
+case("en", R1, "Lunch 11:30-1:30", E("11:30-1:30", at(today, 11, 30), "RANGE", at(today, 13, 30)))
+case("en", R1, "Call 10:30-1:00", E("10:30-1:00", at(today, 10, 30), "RANGE", at(today, 13, 0)))
+case("en", R1, "Meet 12:00-1:00", E("12:00-1:00", at(today, 12, 0), "RANGE", at(today, 13, 0)))
+
 out = "extraction/src/test/resources/margin/cases.tsv"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w", encoding="utf-8") as f:
