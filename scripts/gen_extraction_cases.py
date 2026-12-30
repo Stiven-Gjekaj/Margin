@@ -337,6 +337,14 @@ case("en", R5, "Call tomorrow at 2:30", E("tomorrow at 2:30", "2027-10-31T02:30"
 case("en", R5, "Call in 2 days at 10", E("in 2 days at 10", "2027-11-01T10:00", "TIME"))
 case("sq", R4, "Nesër në orën 2:30", E("Nesër në orën 2:30", "2027-03-28T03:30", "TIME"))
 
+# A range that ends at noon, a 24-hour range, and a range past midnight (#3).
+today = R1.date()
+case("en", R1, "Workshop 9-12pm", E("9-12pm", at(today, 9), "RANGE", at(today, 12)))
+case("en", R1, "Run 05:30-06:30", E("05:30-06:30", at(today, 5, 30), "RANGE", at(today, 6, 30)))
+case("en", R1, "Party tomorrow 10pm-2am", E("tomorrow 10pm-2am", at(plus(R1, 1), 22), "RANGE", at(plus(R1, 2), 2)))
+case("en", R1, "Shift 22:00-02:00", E("22:00-02:00", at(today, 22), "RANGE", at(plus(R1, 1), 2)))
+case("en", R1, "Party from 10pm to 2am", E("from 10pm to 2am", at(today, 22), "RANGE", at(plus(R1, 1), 2)))
+
 out = "extraction/src/test/resources/margin/cases.tsv"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w", encoding="utf-8") as f:
