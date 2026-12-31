@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateMathTest {
-    private fun asset(name: String, tag: String = "v1.0.3") = ReleaseAsset(name, "${UPDATE_DOWNLOAD_PREFIX}$tag/$name", 100)
+    private fun asset(name: String, tag: String = "v1.0.3") = ReleaseAsset(name, "https://github.com/ZeroWarnings/Margin/releases/download/$tag/$name", 100)
 
     private val allAssets = listOf(
         asset("app-arm64-v8a-release.apk"),
@@ -44,6 +44,38 @@ class UpdateMathTest {
     }
 
     @Test
+    fun acceptsTheReleasesOfThePresentAndTheOldOwner() {
+        for (owner in listOf("ZeroWarnings", "Stiven-Gjekaj")) {
+            val url = "https://github.com/$owner/Margin/releases/download/v1.0.4/app-arm64-v8a-release.apk"
+            assertEquals(url, UpdateMath.pickAsset(listOf(ReleaseAsset("app-arm64-v8a-release.apk", url, 1)), listOf("arm64-v8a"))?.url)
+        }
+    }
+
+    @Test
+    fun refusesEachAddressThatIsNotAReleaseOfThisRepository() {
+        val file = "releases/download/v1.0.4/app-arm64-v8a-release.apk"
+        val bad = listOf(
+            "https://github.com/someone/Margin/$file",
+            "https://github.com/ZeroWarnings-/Margin/$file",
+            "https://github.com/ZeroWarning/Margin/$file",
+            "https://github.com/xStiven-Gjekaj/Margin/$file",
+            "https://github.com/Stiven-Gjekaj2/Margin/$file",
+            "https://github.com/ZeroWarnings/Other/$file",
+            "https://github.com/ZeroWarnings/Margin2/$file",
+            "https://github.com/Stiven-Gjekaj/Other/$file",
+            "http://github.com/ZeroWarnings/Margin/$file",
+            "http://github.com/Stiven-Gjekaj/Margin/$file",
+            "https://github.com.evil.com/ZeroWarnings/Margin/$file",
+            "https://github.com@evil.com/ZeroWarnings/Margin/$file",
+            "https://evil.com/https://github.com/ZeroWarnings/Margin/$file",
+            "https://github.com/ZeroWarnings/Margin/releases/download.evil.com/app-arm64-v8a-release.apk"
+        )
+        for (url in bad) {
+            assertNull(url, UpdateMath.pickAsset(listOf(ReleaseAsset("app-arm64-v8a-release.apk", url, 1)), listOf("arm64-v8a")))
+        }
+    }
+
+    @Test
     fun neverPicksAnApkFromAnotherPlace() {
         val bad = listOf(ReleaseAsset("app-arm64-v8a-release.apk", "https://example.com/app-arm64-v8a-release.apk", 1))
         assertNull(UpdateMath.pickAsset(bad, listOf("arm64-v8a")))
@@ -55,7 +87,7 @@ class UpdateMathTest {
             {"tag_name":"v1.0.3","html_url":"https://github.com/$UPDATE_REPOSITORY/releases/tag/v1.0.3",
              "body":"- A fix.","draft":false,"prerelease":false,"author":{"login":"x"},
              "assets":[{"name":"app-arm64-v8a-release.apk","size":10655026,
-               "browser_download_url":"${UPDATE_DOWNLOAD_PREFIX}v1.0.3/app-arm64-v8a-release.apk"}]}
+               "browser_download_url":"https://github.com/ZeroWarnings/Margin/releases/download/v1.0.3/app-arm64-v8a-release.apk"}]}
         """.trimIndent()
         val u = UpdateMath.availableUpdate(UpdateMath.parseRelease(text), "1.0.2", listOf("arm64-v8a"))
         assertEquals("1.0.3", u?.version)

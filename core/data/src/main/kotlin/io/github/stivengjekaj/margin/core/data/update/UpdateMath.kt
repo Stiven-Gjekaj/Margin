@@ -7,8 +7,11 @@ import kotlinx.serialization.json.Json
 /** The repository that publishes the releases of Margin. */
 const val UPDATE_REPOSITORY = "ZeroWarnings/Margin"
 
-/** An APK must come from this place. Any other address is refused. */
-const val UPDATE_DOWNLOAD_PREFIX = "https://github.com/$UPDATE_REPOSITORY/releases/download/"
+/**
+ * An APK must come from one of these places. Any other address is refused. The repository moved from the account
+ * `Stiven-Gjekaj` to the organization, and GitHub gives the address of the present owner.
+ */
+private val DOWNLOAD_PREFIXES = listOf(UPDATE_REPOSITORY, "Stiven-Gjekaj/Margin").map { "https://github.com/$it/releases/download/" }
 
 @Serializable
 data class ReleaseAsset(
@@ -61,13 +64,16 @@ object UpdateMath {
         return false
     }
 
+    /** True when the address is a release file of this repository, at its present or its old owner. */
+    fun isReleaseAddress(url: String): Boolean = DOWNLOAD_PREFIXES.any { url.startsWith(it) }
+
     /**
      * The APK for the first processor type that the device supports, as the release names it, for example
      * `app-arm64-v8a-release.apk`. If the release has none of them, the universal APK.
      * An asset with an address outside the releases of the repository is never chosen.
      */
     fun pickAsset(assets: List<ReleaseAsset>, abis: List<String>): ReleaseAsset? {
-        val safe = assets.filter { it.url.startsWith(UPDATE_DOWNLOAD_PREFIX) && it.name.endsWith(".apk") }
+        val safe = assets.filter { isReleaseAddress(it.url) && it.name.endsWith(".apk") }
         for (abi in abis) {
             safe.firstOrNull { it.name == "app-$abi-release.apk" }?.let { return it }
         }

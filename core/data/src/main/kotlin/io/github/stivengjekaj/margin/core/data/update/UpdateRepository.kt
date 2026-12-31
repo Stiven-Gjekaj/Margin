@@ -87,7 +87,7 @@ class UpdateRepository @Inject constructor(
 
     /** Downloads the APK into the cache of the app. An old download is deleted first. */
     suspend fun download(update: AvailableUpdate): File? = lock.withLock {
-        require(update.apkUrl.startsWith(UPDATE_DOWNLOAD_PREFIX)) { "The APK is not from the releases of Margin." }
+        require(UpdateMath.isReleaseAddress(update.apkUrl)) { "The APK is not from the releases of Margin." }
         _state.value = UpdateState.Downloading(update, 0f)
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
