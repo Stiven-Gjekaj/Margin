@@ -41,7 +41,7 @@ You need JDK 25 and the Android SDK with platform 37.2. On macOS:
 
 Then:
 
-    git clone https://github.com/Stiven-Gjekaj/Margin
+    git clone https://github.com/ZeroWarnings/Margin
     cd Margin
     ./gradlew testDebugUnitTest assembleDebug
 

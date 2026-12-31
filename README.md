@@ -13,8 +13,8 @@ _Write as usual. Margin finds the dates in your notes and puts them in the calen
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-1a1b1d?style=for-the-badge&logoColor=f4efe4)](LICENSE)
 
 <p align="center">
-  <a href="https://github.com/Stiven-Gjekaj/Margin/releases/latest"><img src="https://img.shields.io/github/v/release/Stiven-Gjekaj/Margin?style=for-the-badge&color=c2410c&labelColor=1a1b1d&label=Download" alt="Download the newest release"/></a>
-  <a href="https://github.com/Stiven-Gjekaj/Margin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/Margin/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=1a1b1d&color=3a5ba0" alt="CI"/></a>
+  <a href="https://github.com/ZeroWarnings/Margin/releases/latest"><img src="https://img.shields.io/github/v/release/ZeroWarnings/Margin?style=for-the-badge&color=c2410c&labelColor=1a1b1d&label=Download" alt="Download the newest release"/></a>
+  <a href="https://github.com/ZeroWarnings/Margin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ZeroWarnings/Margin/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=1a1b1d&color=3a5ba0" alt="CI"/></a>
 </p>
 
 <p align="center">
@@ -97,7 +97,7 @@ There is no account and no analytics.
 ## Install
 
 Margin is not on Google Play. Download the APK from the
-[newest release](https://github.com/Stiven-Gjekaj/Margin/releases/latest):
+[newest release](https://github.com/ZeroWarnings/Margin/releases/latest):
 
 | File | Use it for |
 |---|---|

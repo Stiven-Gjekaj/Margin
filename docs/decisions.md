@@ -39,7 +39,8 @@ The engineering decisions of each build phase are in
 
 ## 2026-12-04: Public repository
 
-- The repository is public: `Stiven-Gjekaj/Margin`.
+- The repository is public: `Stiven-Gjekaj/Margin`. (Moved on 2026-12-31, see
+  "The ZeroWarnings organization".)
 - The licence is MIT, as for the other projects of the owner. The agent chose
   it to match them. The owner can change it. (Replaced on 2026-12-07, see
   "Licence: GPL-3.0".)
@@ -78,3 +79,8 @@ The engineering decisions of each build phase are in
 - This is the second network use, after the ML Kit model. The privacy text in
   the app and the documents say so.
 
+## 2026-12-31: The ZeroWarnings organization
+
+- The repository is `ZeroWarnings/Margin`. GitHub redirects the old address.
+- The application id and the signing key do not change.
+- Reason: the owner puts the public projects together in one organization.
