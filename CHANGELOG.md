@@ -12,6 +12,14 @@ number.
 A tag such as `v1.0.1` builds the signed APKs and attaches them to a release
 on GitHub. [docs/releasing.md](docs/releasing.md) has the steps.
 
+## Unreleased
+
+- The update check works again. Margin moved to the organization ZeroWarnings on
+  GitHub, and the check refused the new address of the APK. It now accepts the
+  new address and the old one, and no other address.
+- Version 1.0.3 cannot find this release by itself. Download the APK from the
+  release page one time and install it over the old version.
+
 ## 1.0.3 (2026-12-07)
 
 - Updates inside the app. Once a day, Margin asks GitHub for a newer release
