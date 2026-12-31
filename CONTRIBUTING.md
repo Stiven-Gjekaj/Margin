@@ -9,6 +9,9 @@ plain Markdown files and builds a calendar from the dates in them. Reports of a
 fault, new date phrases for the parser, corrections to the documents, and new
 code are all welcome.
 
+Read the [rules of the organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md)
+before you open a pull request.
+
 ## What this project is, and what it is not
 
 Margin is local first. The files in the folder of the user are the source of
